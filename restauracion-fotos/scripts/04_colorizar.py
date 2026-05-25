@@ -1,6 +1,6 @@
 """
-Paso 4: Colorización de fotos en blanco y negro.
-Usa OpenCV DNN con modelo DeOldify-compatible o FLUX para colorizar.
+Paso 4: Colorizacion de fotos en blanco y negro.
+Usa OpenCV para mejora de contraste local, y GPT Images 2.0 para colorizacion completa con IA.
 """
 import os
 import sys
@@ -44,7 +44,7 @@ def colorizar_opencv(ruta: Path) -> Path:
     cv2.imwrite(str(destino), img_mejorada, [cv2.IMWRITE_JPEG_QUALITY, 95])
 
     print(f"  Mejorada (contraste LAB): {destino.name}")
-    print("  Para colorización completa con IA, usa el script 03 con BFL_API_KEY")
+    print("  Para colorizacion completa con IA, usa el script 03 con OPENAI_API_KEY")
     return destino
 
 
@@ -73,8 +73,8 @@ def main():
         colorizar_opencv(foto)
 
     print(f"\nResultados en: {GENERADAS_DIR}")
-    print("\nPara colorización completa con IA (mucho mejor calidad):")
-    print("  export BFL_API_KEY=tu_clave")
+    print("\nPara colorizacion completa con GPT Images 2.0 (mucho mejor calidad):")
+    print("  export OPENAI_API_KEY=tu_clave")
     print("  python scripts/03_generar_con_ia.py")
 
 

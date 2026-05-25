@@ -34,9 +34,9 @@ echo ""
 echo "COMPLETADO. Abre reports/reporte_visual.html para ver resultados."
 echo ""
 
-if [ -n "$BFL_API_KEY" ]; then
-    echo "BFL_API_KEY detectada. Ejecutando mejora con IA..."
+if [ -n "$OPENAI_API_KEY" ]; then
+    echo "OPENAI_API_KEY detectada. Ejecutando mejora con GPT Images 2.0..."
     python scripts/03_generar_con_ia.py
 else
-    echo "Para mejora con IA: export BFL_API_KEY=tu_clave && bash restaurar.sh"
+    echo "Para mejora con IA: export OPENAI_API_KEY=tu_clave && bash restaurar.sh"
 fi

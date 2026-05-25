@@ -1,22 +1,18 @@
 """
-Paso 3: Generación / mejora de fotos con IA (FLUX via API BFL).
-Usa las fotos restauradas como referencia para generar versiones mejoradas o colorizar.
-Requiere: BFL_API_KEY en variable de entorno.
+Paso 3: Generacion / mejora de fotos con GPT Images 2.0 (gpt-image-1).
+Usa las fotos restauradas como referencia para generar versiones mejoradas.
+Requiere: OPENAI_API_KEY en variable de entorno.
 """
 import os
-import sys
-import json
-import time
 import base64
-import requests
 from pathlib import Path
+from openai import OpenAI
 
 RESTAURADAS_DIR = Path(__file__).parent.parent / "fotos_restauradas"
 GENERADAS_DIR = Path(__file__).parent.parent / "fotos_generadas"
 GENERADAS_DIR.mkdir(exist_ok=True)
 
-BFL_API_KEY = os.getenv("BFL_API_KEY", "")
-BFL_API_URL = "https://api.bfl.ml/v1"
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 
 
 def imagen_a_base64(ruta: Path) -> str:
@@ -24,84 +20,94 @@ def imagen_a_base64(ruta: Path) -> str:
         return base64.b64encode(f.read()).decode()
 
 
-def generar_con_flux(prompt: str, imagen_referencia: Path = None, nombre_salida: str = "generada") -> Path | None:
-    if not BFL_API_KEY:
-        print("ERROR: Configura BFL_API_KEY=tu_clave en variables de entorno")
-        print("Obtén tu clave en: https://api.bfl.ml")
-        return None
+def editar_con_gpt_images(foto: Path, nombre_salida: str) -> Path | None:
+    """Usa gpt-image-1 con la foto como referencia para restaurar/mejorar."""
+    client = OpenAI(api_key=OPENAI_API_KEY)
 
-    headers = {"x-key": BFL_API_KEY, "Content-Type": "application/json"}
-    payload = {
-        "prompt": prompt,
-        "width": 1024,
-        "height": 1024,
-        "num_inference_steps": 28,
-        "guidance": 3.5,
-    }
+    prompt = (
+        "Restore and enhance this family photograph: fix exposure, improve contrast, "
+        "sharpen facial details, correct color balance, remove scratches, fading and noise. "
+        "Preserve the original composition and people exactly. "
+        "Output: high-quality, natural, timeless portrait."
+    )
 
-    if imagen_referencia and imagen_referencia.exists():
-        payload["image_prompt"] = imagen_a_base64(imagen_referencia)
-        payload["image_prompt_strength"] = 0.3
-        endpoint = f"{BFL_API_URL}/flux-pro-1.1"
-    else:
-        endpoint = f"{BFL_API_URL}/flux-pro-1.1"
+    print(f"  Enviando a GPT Images 2.0 (gpt-image-1)...")
+    with open(foto, "rb") as img_file:
+        response = client.images.edit(
+            model="gpt-image-1",
+            image=img_file,
+            prompt=prompt,
+            size="1024x1024",
+            quality="high",
+        )
 
-    print(f"  Enviando a FLUX: {prompt[:60]}...")
-    response = requests.post(endpoint, json=payload, headers=headers)
+    # Decodificar imagen resultado (base64)
+    imagen_b64 = response.data[0].b64_json
+    imagen_bytes = base64.b64decode(imagen_b64)
 
-    if response.status_code != 200:
-        print(f"  Error API: {response.status_code} - {response.text}")
-        return None
+    destino = GENERADAS_DIR / f"{nombre_salida}_gpt.png"
+    with open(destino, "wb") as f:
+        f.write(imagen_bytes)
 
-    data = response.json()
-    request_id = data.get("id")
-    if not request_id:
-        print(f"  Sin ID de tarea: {data}")
-        return None
+    print(f"  Guardada: {destino.name}")
+    return destino
 
-    # Esperar resultado
-    for _ in range(30):
-        time.sleep(3)
-        poll = requests.get(f"{BFL_API_URL}/get_result?id={request_id}", headers=headers)
-        result = poll.json()
-        status = result.get("status", "")
-        if status == "Ready":
-            image_url = result["result"]["sample"]
-            img_data = requests.get(image_url).content
-            destino = GENERADAS_DIR / f"{nombre_salida}.jpg"
-            with open(destino, "wb") as f:
-                f.write(img_data)
-            print(f"  Guardada: {destino}")
-            return destino
-        elif status in ("Error", "Content Moderated"):
-            print(f"  Fallo: {status}")
-            return None
 
-    print("  Timeout esperando resultado")
-    return None
+def generar_con_gpt_images(prompt_extra: str, nombre_salida: str) -> Path | None:
+    """Genera imagen nueva con gpt-image-1 sin referencia."""
+    client = OpenAI(api_key=OPENAI_API_KEY)
+
+    prompt = (
+        "High quality restored family photograph, natural skin tones, "
+        "sharp details, professional portrait photography, warm lighting, "
+        f"clear faces, timeless style. {prompt_extra}"
+    )
+
+    print(f"  Generando con GPT Images 2.0...")
+    response = client.images.generate(
+        model="gpt-image-1",
+        prompt=prompt,
+        size="1024x1024",
+        quality="high",
+        n=1,
+    )
+
+    imagen_b64 = response.data[0].b64_json
+    imagen_bytes = base64.b64decode(imagen_b64)
+
+    destino = GENERADAS_DIR / f"{nombre_salida}_gpt_gen.png"
+    with open(destino, "wb") as f:
+        f.write(imagen_bytes)
+
+    print(f"  Guardada: {destino.name}")
+    return destino
 
 
 def main():
+    if not OPENAI_API_KEY:
+        print("ERROR: Configura OPENAI_API_KEY=tu_clave en variables de entorno")
+        print("Obtén tu clave en: https://platform.openai.com/api-keys")
+        return
+
     fotos = sorted(RESTAURADAS_DIR.glob("*_restaurada.jpg"))
 
     if not fotos:
         print("No hay fotos en fotos_restauradas/. Ejecuta primero el script 02.")
         return
 
-    print(f"Generando versiones mejoradas con IA para {len(fotos)} fotos...\n")
+    print(f"Mejorando {len(fotos)} fotos con GPT Images 2.0 (gpt-image-1)...\n")
 
     for foto in fotos:
         nombre = foto.stem.replace("_restaurada", "")
         print(f"\n→ {foto.name}")
-
-        # Prompt para mejorar foto familiar vintage
-        prompt = (
-            "High quality family photograph, restored and enhanced, "
-            "natural skin tones, sharp details, professional photography, "
-            "warm lighting, clear faces, timeless portrait style"
-        )
-
-        generar_con_flux(prompt, foto, f"{nombre}_ia")
+        try:
+            editar_con_gpt_images(foto, nombre)
+        except Exception as e:
+            print(f"  Error con edicion, intentando generacion: {e}")
+            try:
+                generar_con_gpt_images("vintage family portrait", nombre)
+            except Exception as e2:
+                print(f"  Error generacion: {e2}")
 
     print(f"\nFotos generadas en: {GENERADAS_DIR}")
 
