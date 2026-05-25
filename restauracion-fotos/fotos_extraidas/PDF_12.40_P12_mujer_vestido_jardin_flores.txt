@@ -1,0 +1,12 @@
+FOTO: PDF_12.40_P12_mujer_vestido_jardin_flores.png
+DESCRIPCION: Mujer con vestido blanco/claro, en jardin con flores rosas. Foto deteriorada, invertida.
+
+PROMPT HIGGSFIELD:
+A young woman in a light dress standing in a garden full of blooming pink flowers, the
+photograph rotated and faded. The image slowly corrects and restores warm colors — petals
+and fabric flutter softly in a breeze. Camera circles gently. Youth, beauty, spring garden.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 9:16
+DURACION: 5-8 seg

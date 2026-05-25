@@ -1,0 +1,12 @@
+FOTO: PDF_12.43_P03_mujer_jardin_flores_rosas_casa_v2.png
+DESCRIPCION: Segunda version de la misma escena. Mujer en jardin, angulo ligeramente diferente.
+
+PROMPT HIGGSFIELD:
+A woman in her beloved garden, pink flowers blooming all around, captured from a slightly
+different angle. Warm sunlight through the foliage. Camera slowly pans across the flowers
+to rest on her proud smile. The photograph's warmth is restored with each passing second.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 1:1
+DURACION: 5-8 seg

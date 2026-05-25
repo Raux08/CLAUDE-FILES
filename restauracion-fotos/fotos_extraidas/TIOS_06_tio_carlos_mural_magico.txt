@@ -1,0 +1,12 @@
+FOTO: TIOS_06_tio_carlos_mural_magico.jpg
+DESCRIPCION: Hombre con gorra gris, parado frente a mural magico colorido de bosque con hongos
+
+PROMPT HIGGSFIELD:
+A man in a grey cap standing before a vivid magical forest mural. The painted mushrooms and
+fairy-tale creatures behind him slowly begin to glow and shimmer as if coming to life. Camera
+gently zooms out to reveal the full fantastical mural. Playful, colorful, wonder.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: spectacle
+ASPECT: 9:16
+DURACION: 5-8 seg

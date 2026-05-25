@@ -1,0 +1,12 @@
+FOTO: PDF_12.40_P02_siluetas_plastico_deteriorado.png
+DESCRIPCION: Foto bajo plastico muy deteriorado. Se distinguen 2-3 siluetas de personas de pie.
+
+PROMPT HIGGSFIELD:
+Ghost-like silhouettes of people standing together, visible beneath layers of deteriorated
+plastic and time damage. The image slowly clarifies to reveal a family standing proudly.
+Ethereal, haunting beauty emerging from decay. Soft dreamlike light.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: drama
+ASPECT: 1:1
+DURACION: 5-8 seg

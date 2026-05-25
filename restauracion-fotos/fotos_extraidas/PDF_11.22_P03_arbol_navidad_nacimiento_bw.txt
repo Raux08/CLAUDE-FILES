@@ -1,0 +1,12 @@
+FOTO: PDF_11.22_P03_arbol_navidad_nacimiento_bw.png
+DESCRIPCION: Foto en blanco y negro/sepia. Arbol navideno exterior con nacimiento. Casa de tablas de madera.
+
+PROMPT HIGGSFIELD:
+A humble Christmas tree decorated with simple ornaments stands outside a wooden plank house,
+a nativity scene arranged at its base. Black and white photograph slowly transitions to warm
+sepia tones. Camera gently zooms in on the nativity. Nostalgic, humble, sacred holiday memory.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 1:1
+DURACION: 5-8 seg

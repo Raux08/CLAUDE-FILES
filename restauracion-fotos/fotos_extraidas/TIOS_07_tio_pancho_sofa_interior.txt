@@ -1,0 +1,12 @@
+FOTO: TIOS_07_tio_pancho_sofa_interior.jpeg
+DESCRIPCION: Hombre mayor, cabello blanco corto, barba gris, tanktop morado, sofa colorido, interior
+
+PROMPT HIGGSFIELD:
+A weathered elderly man with short white hair seated in a colorful home interior. Afternoon
+window light catches his silver hair and beard. Camera slowly moves in toward his expressive
+face. Warm intimate light, colorful textile sofa softly blurred behind him. Honest portrait.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 9:16
+DURACION: 5-8 seg

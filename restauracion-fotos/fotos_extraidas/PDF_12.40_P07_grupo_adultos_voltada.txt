@@ -1,0 +1,12 @@
+FOTO: PDF_12.40_P07_grupo_adultos_voltada.png
+DESCRIPCION: Varios adultos de pie juntos. Foto voltada 180 grados. Muy deteriorada con manchas.
+
+PROMPT HIGGSFIELD:
+A group of adults standing together for a family portrait, the deteriorated photograph
+slowly righting itself and restoring color. Their faces emerge from the damage — warm smiles,
+family ties. Camera slowly reveals each face. Nostalgic reunion, strength in togetherness.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: drama
+ASPECT: 1:1
+DURACION: 5-8 seg

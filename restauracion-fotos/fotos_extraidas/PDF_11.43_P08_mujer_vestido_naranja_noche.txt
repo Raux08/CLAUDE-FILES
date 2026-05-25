@@ -1,0 +1,12 @@
+FOTO: PDF_11.43_P08_mujer_vestido_naranja_noche.png
+DESCRIPCION: Mujer joven en vestido largo naranja/coral brillante, de noche. Fondo oscuro. Anos 70s-80s.
+
+PROMPT HIGGSFIELD:
+A young woman wearing a striking long coral-orange dress, standing tall at night with confidence.
+The bright dress glows warmly against the dark background. Camera slowly circles around her,
+capturing the flowing fabric. Vibrant, bold, celebratory 1970s Latin American evening.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: spectacle
+ASPECT: 9:16
+DURACION: 5-8 seg

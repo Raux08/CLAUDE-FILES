@@ -1,0 +1,12 @@
+FOTO: PDF_11.43_P09_foto_destruida.png
+DESCRIPCION: Solo se ve textura de papel danado. Imagen practicamente irreconocible.
+
+PROMPT HIGGSFIELD:
+An ancient family photograph slowly emerges from extreme deterioration — ghostly shapes of
+people appear and dissolve as the camera drifts across the damaged surface. Dust and film grain.
+The memory of family, barely surviving time. Poetic, melancholic, archival.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: drama
+ASPECT: 1:1
+DURACION: 5-8 seg

@@ -1,0 +1,12 @@
+FOTO: PDF_11.43_P03_hombre_a_caballo_tropical.png
+DESCRIPCION: Hombre adulto montado a caballo, paisaje rural tropical. Foto muy deteriorada.
+
+PROMPT HIGGSFIELD:
+A man proudly riding a horse in a lush tropical rural landscape. The heavily deteriorated
+photograph gradually restores its warm colors — the brown horse, green foliage, and blue sky
+emerge from decay. Camera slowly pans across the scene. Rugged, proud, countryside spirit.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: drama
+ASPECT: 1:1
+DURACION: 5-8 seg

@@ -1,0 +1,12 @@
+FOTO: PDF_12.40_P04_bebe_vestido_rojo_rosa.png
+DESCRIPCION: Bebe en ropa rojo/rosa viva, acostado. Foto muy deteriorada pero reconocible.
+
+PROMPT HIGGSFIELD:
+A baby dressed in a bright red and pink outfit, lying peacefully. The deteriorated photograph
+slowly restores its warm colors — the vivid red dress blooms against a soft background. Camera
+gently zooms in on the baby's face. Tender, loving, new life captured in time.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 1:1
+DURACION: 5-8 seg

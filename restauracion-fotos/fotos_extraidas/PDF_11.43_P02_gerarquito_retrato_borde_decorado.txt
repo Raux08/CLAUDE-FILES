@@ -1,0 +1,12 @@
+FOTO: PDF_11.43_P02_gerarquito_retrato_borde_decorado.png
+DESCRIPCION: Foto con borde tipo serrucho decorado, nino acostado mirando a camara. Nombre escrito a mano: "Gerarquito".
+
+PROMPT HIGGSFIELD:
+A small portrait photograph of a young boy nicknamed "Gerarquito" lying down and looking at
+the camera with gentle eyes, framed by a decorative scalloped border. The faded image slowly
+restores warmth and sharpness. Camera moves in softly. Tender, intimate, loving family memory.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 1:1
+DURACION: 5-8 seg

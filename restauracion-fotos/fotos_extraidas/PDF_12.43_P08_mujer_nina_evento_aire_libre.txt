@@ -1,0 +1,12 @@
+FOTO: PDF_12.43_P08_mujer_nina_evento_aire_libre.png
+DESCRIPCION: Mujer en blusa rosa y falda verde larga con nina pequena en vestido blanco. Tarima con gente al fondo.
+
+PROMPT HIGGSFIELD:
+A woman in a pink blouse, long green skirt and hat poses with a little girl in a white dress
+at an outdoor community event. A stage with performers visible in the background. Camera
+gently pulls back to reveal the festive scene. Proud mother, community celebration, Latin joy.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 9:16
+DURACION: 5-8 seg

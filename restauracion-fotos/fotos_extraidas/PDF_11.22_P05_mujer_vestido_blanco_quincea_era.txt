@@ -1,0 +1,12 @@
+FOTO: PDF_11.22_P05_mujer_vestido_blanco_quincea_era.png
+DESCRIPCION: Mujer joven en vestido largo blanco, flores blancas en mano. Probable quinceanera o primera comunion.
+
+PROMPT HIGGSFIELD:
+A young woman in a long white formal dress, holding white flowers, standing in a dignified
+pose for a formal portrait, likely a quinceañera or first communion. The heavily damaged
+photograph gradually restores its warmth and detail. Camera slowly zooms in. Timeless elegance.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 1:1
+DURACION: 5-8 seg

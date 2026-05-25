@@ -1,0 +1,12 @@
+FOTO: PDF_11.43_P06_dos_personas_abanico_voltada_v1.png
+DESCRIPCION: Mujer con abanico decorado y hombre a su lado. Foto voltada 180 grados. Primera version del escaneo.
+
+PROMPT HIGGSFIELD:
+Two people sharing a joyful moment — a woman holding a decorative fan and a man beside her.
+Vintage photograph slowly rights itself and restores color. The ornate fan unfolds gently in
+a warm breeze. Camera reveals the full scene as colors bloom from sepia to warm vintage tones.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 1:1
+DURACION: 5-8 seg

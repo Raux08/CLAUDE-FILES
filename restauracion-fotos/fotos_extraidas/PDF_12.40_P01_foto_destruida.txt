@@ -1,0 +1,12 @@
+FOTO: PDF_12.40_P01_foto_destruida.png
+DESCRIPCION: Solo textura y manchas. Sin imagen reconocible.
+
+PROMPT HIGGSFIELD:
+A completely destroyed vintage photograph — only paper texture and water damage stains remain.
+The camera drifts slowly across the surface as if searching for a face hidden beneath the decay.
+Melancholic, archival, a memory lost to time. Soft ethereal light.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: drama
+ASPECT: 1:1
+DURACION: 5-8 seg

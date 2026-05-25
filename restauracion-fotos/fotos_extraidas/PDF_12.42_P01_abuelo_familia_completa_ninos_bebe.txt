@@ -1,0 +1,13 @@
+FOTO: PDF_12.42_P01_abuelo_familia_completa_ninos_bebe.png
+DESCRIPCION: Hombre mayor al centro con varios ninos y un bebe. Interior con decoracion festiva. Anos 70s-80s.
+
+PROMPT HIGGSFIELD:
+A proud grandfather surrounded by his children and grandchildren in a warm family home,
+celebrating together. The faded photograph gradually restores to vivid color as the camera
+pans lovingly across each face. Festive decorations in background, joyful expressions all
+around. Golden family memory, warmth and love overflowing.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 1:1
+DURACION: 5-8 seg

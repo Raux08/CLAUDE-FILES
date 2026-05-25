@@ -1,0 +1,12 @@
+FOTO: PDF_11.22_P01_familia_grupo_vintage_60s.png
+DESCRIPCION: Varios miembros de familia, foto muy deteriorada, orientacion incorrecta. Anos 60-70s.
+
+PROMPT HIGGSFIELD:
+A vintage Latin American family gathering outdoors in the 1960s. The faded photograph slowly
+restores to full warm color as the camera pans across their faces. Film grain, dust, old photo
+texture dissolving into vibrant life. Nostalgic, emotional family reunion.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: drama
+ASPECT: 1:1
+DURACION: 5-8 seg

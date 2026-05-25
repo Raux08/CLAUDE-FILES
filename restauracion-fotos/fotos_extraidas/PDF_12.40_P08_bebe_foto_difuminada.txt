@@ -1,0 +1,12 @@
+FOTO: PDF_12.40_P08_bebe_foto_difuminada.png
+DESCRIPCION: Foto muy desenfocada/difusa. Se distingue apenas la cara de un bebe/nino pequeno.
+
+PROMPT HIGGSFIELD:
+An extremely faded photograph of a baby's face, barely visible through layers of time and
+light damage. The camera slowly moves in as the image gently clarifies — a soft innocent
+face emerging from the mist of memory. Dreamlike, tender, fragile.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 1:1
+DURACION: 5-8 seg

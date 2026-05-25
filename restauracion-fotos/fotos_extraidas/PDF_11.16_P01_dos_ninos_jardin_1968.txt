@@ -1,0 +1,13 @@
+FOTO: PDF_11.16_P01_dos_ninos_jardin_1968.png
+DESCRIPCION: Dos ninos con ropa amarilla parados juntos en jardin. Fecha impresa: JUL 68. Foto muy deteriorada.
+
+PROMPT HIGGSFIELD:
+Two young children dressed in matching yellow outfits standing together in a lush garden,
+circa 1968. Warm vintage Kodachrome palette, soft sunlight through the trees. Film grain and
+dust particles visible. Camera drifts gently from wide shot to close-up of their faces.
+Nostalgic, innocent, golden summer childhood memory.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 1:1
+DURACION: 5-8 seg

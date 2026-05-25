@@ -1,0 +1,12 @@
+FOTO: TIOS_08_tio_quique_palmera.jpeg
+DESCRIPCION: Hombre mayor, barba gris, camiseta negra/blanca, palmera, angulo bajo hacia el cielo
+
+PROMPT HIGGSFIELD:
+A large imposing man with a grey beard, shot from a low angle. A tall palm tree arches
+dramatically above him against a bright blue sky. Camera rises slowly from chest level up
+to reveal the sky. Cinematic, powerful, natural light. Tropical garden in background.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: drama
+ASPECT: 9:16
+DURACION: 5-8 seg

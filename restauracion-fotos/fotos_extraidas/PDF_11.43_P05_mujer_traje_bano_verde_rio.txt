@@ -1,0 +1,12 @@
+FOTO: PDF_11.43_P05_mujer_traje_bano_verde_rio.png
+DESCRIPCION: Mujer en traje de bano verde con detalles rosa, parada en ribera de rio natural. Arboles al fondo.
+
+PROMPT HIGGSFIELD:
+A woman in a green and pink swimsuit standing confidently at the edge of a calm river,
+surrounded by lush green trees. Sunlight sparkles on the water surface. Camera circles around
+her slowly. Warm summer afternoon, peaceful nature escape, vintage Kodachrome color palette.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 1:1
+DURACION: 5-8 seg

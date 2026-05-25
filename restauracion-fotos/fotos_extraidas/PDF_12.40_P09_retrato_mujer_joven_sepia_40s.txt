@@ -1,0 +1,12 @@
+FOTO: PDF_12.40_P09_retrato_mujer_joven_sepia_40s.png
+DESCRIPCION: Mujer joven mirando ligeramente de lado, foto formal sepia. Anos 40-50s.
+
+PROMPT HIGGSFIELD:
+A formal sepia portrait of a young woman from the 1940s or 1950s, her gaze slightly to
+one side, elegant and composed. The faded photograph slowly restores warmth and sharp detail.
+Camera slowly zooms in on her timeless face. Graceful, dignified, a woman of her era.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 1:1
+DURACION: 5-8 seg

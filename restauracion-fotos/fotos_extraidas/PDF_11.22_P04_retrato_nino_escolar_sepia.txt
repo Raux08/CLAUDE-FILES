@@ -1,0 +1,12 @@
+FOTO: PDF_11.22_P04_retrato_nino_escolar_sepia.png
+DESCRIPCION: Retrato formal de nino, cara danada con manchas de humedad. Foto sepia. Probable foto escolar.
+
+PROMPT HIGGSFIELD:
+A young boy's formal school portrait, sepia-toned photograph slowly restoring to natural warm
+tones. The camera gradually pushes in on his earnest young face. Gentle soft light, innocent
+childhood expression. Film grain texture, old photograph feeling dissolving into clarity.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 1:1
+DURACION: 5-8 seg

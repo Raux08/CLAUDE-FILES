@@ -1,0 +1,12 @@
+FOTO: PDF_12.40_P05_dos_personas_local_voltada.png
+DESCRIPCION: Dos personas en interior de local con muebles. Foto voltada 90 grados. Tonos turquesa/verde.
+
+PROMPT HIGGSFIELD:
+Two people inside a local establishment, the vintage photograph tilted and faded. The image
+slowly corrects orientation and restores its colors — warm indoor light, a candid moment
+between two people in a shop or café. Nostalgic everyday life, 1970s Latin America.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 1:1
+DURACION: 5-8 seg

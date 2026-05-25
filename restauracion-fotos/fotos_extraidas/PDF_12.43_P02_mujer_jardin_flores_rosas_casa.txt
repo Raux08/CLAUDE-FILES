@@ -1,0 +1,12 @@
+FOTO: PDF_12.43_P02_mujer_jardin_flores_rosas_casa.png
+DESCRIPCION: Mujer parada en jardin exterior, flores rosas/rojas alrededor, fachada de casa al fondo.
+
+PROMPT HIGGSFIELD:
+A woman standing in her flowering garden, vibrant pink and red blooms surrounding her in
+front of a family home. The deteriorated photograph slowly restores warm natural light and
+vivid colors. Camera gently moves in. Pride of home, love of nature, peaceful domestic life.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 1:1
+DURACION: 5-8 seg

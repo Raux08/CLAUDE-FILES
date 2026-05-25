@@ -1,0 +1,12 @@
+FOTO: PDF_12.43_P01_mujer_sombrero_flores_pantalon_blanco_70s.png
+DESCRIPCION: Mujer de pie exterior, blusa rosa con mangas campana, sombrero con flores blancas, pantalon blanco acampanado. Anos 70s.
+
+PROMPT HIGGSFIELD:
+An elegant mature woman standing tall in a lush garden, wearing white wide-leg trousers and
+a pink ruffled blouse with a flower hat, circa 1975. Camera slowly zooms out to reveal the
+tropical garden around her. Warm afternoon light, dignified and graceful. Vintage Kodachrome.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 9:16
+DURACION: 5-8 seg

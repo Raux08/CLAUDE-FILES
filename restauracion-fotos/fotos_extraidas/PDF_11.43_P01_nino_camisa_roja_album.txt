@@ -1,0 +1,12 @@
+FOTO: PDF_11.43_P01_nino_camisa_roja_album.png
+DESCRIPCION: Foto pequena pegada en album de argollas, nino con camisa roja, muy deteriorada.
+
+PROMPT HIGGSFIELD:
+A small vintage photograph of a young child in a bright red shirt, mounted in an old ring
+album. The faded image slowly sharpens and restores color. Camera zooms into the photograph
+within the album frame. Nostalgic, warm, childhood summer memory emerging from decay.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 1:1
+DURACION: 5-8 seg

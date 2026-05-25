@@ -1,0 +1,12 @@
+FOTO: PDF_12.43_P05_mujer_blusa_roja_caballo_gris_rural.png
+DESCRIPCION: Mujer joven con blusa roja y jeans, parada junto a caballo gris amarrado a arbol. Zona rural abierta.
+
+PROMPT HIGGSFIELD:
+A young woman in a red blouse and jeans standing proudly next to a grey horse tied to a
+tree in an open rural landscape. Dappled light through the tree canopy. Camera slowly circles
+the woman and horse. Wind moves her hair gently. Free spirit, countryside life, natural beauty.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: drama
+ASPECT: 9:16
+DURACION: 5-8 seg

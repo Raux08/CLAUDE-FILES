@@ -1,0 +1,12 @@
+FOTO: TIOS_04_tio_armando_retrato_selva.jpeg
+DESCRIPCION: Hombre mayor, barba blanca, camisa negra, expresion intensa, fondo selva tropical
+
+PROMPT HIGGSFIELD:
+A powerful elderly man with a full white beard standing before a lush tropical jungle. Palm
+trees sway gently behind him. Golden late afternoon light cuts through foliage and illuminates
+his weathered face. Slow dramatic push-in. Cinematic, epic, patriarch energy.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: drama
+ASPECT: 9:16
+DURACION: 5-8 seg

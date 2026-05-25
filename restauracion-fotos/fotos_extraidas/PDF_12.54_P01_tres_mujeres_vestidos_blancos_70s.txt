@@ -1,0 +1,13 @@
+FOTO: PDF_12.54_P01_tres_mujeres_vestidos_blancos_70s.png
+DESCRIPCION: Tres mujeres jovenes de pie, dos en vestido blanco largo maxi, una con blusa rosa al centro. Interior anos 70s.
+
+PROMPT HIGGSFIELD:
+Three elegant young women dressed in long white maxi dresses and a pink blouse, standing
+together in a festive Latin American home interior, circa 1975. The faded photograph slowly
+restores full warm color. Camera pans lovingly from left to right across their proud joyful
+faces. Celebration, friendship, timeless elegance.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 9:16
+DURACION: 5-8 seg

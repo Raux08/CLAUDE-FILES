@@ -1,0 +1,12 @@
+FOTO: TIOS_01_tia_mari_jardin_bugambilias.jpeg
+DESCRIPCION: Mujer con sombrero de paja, blusa blanca, buganvilias rosas y rojas, jardin exterior
+
+PROMPT HIGGSFIELD:
+A cheerful woman in a wide straw hat and white blouse standing in a vibrant tropical garden
+full of pink and red bougainvillea. A gentle breeze moves the flowers and her hat ribbon.
+Camera slowly orbits around her. Bright natural daylight, joyful warm atmosphere.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 9:16
+DURACION: 5-8 seg

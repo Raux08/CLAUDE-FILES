@@ -1,0 +1,12 @@
+FOTO: PDF_12.43_P07_mujer_sombrero_negro_looney_calle_90s.png
+DESCRIPCION: Mujer estilosa con sombrero negro, lentes de sol y playera rayada de Silvestre. Posando en calle urbana. Anos 90s.
+
+PROMPT HIGGSFIELD:
+A stylish confident woman wearing a black hat, sunglasses and a Looney Tunes striped t-shirt,
+posing on a city street with office signs behind her, circa 1993. Camera slowly circles as she
+holds her pose with attitude. Bold personality, urban 90s Latin America, full of character.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: spectacle
+ASPECT: 9:16
+DURACION: 5-8 seg

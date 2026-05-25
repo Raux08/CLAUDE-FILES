@@ -1,0 +1,12 @@
+FOTO: PDF_11.22_P02_mujer_bikini_playa_tropical.png
+DESCRIPCION: Mujer joven y sonriente en bikini negro y verde, pose segura en playa tropical con montana al fondo.
+
+PROMPT HIGGSFIELD:
+A young confident woman in a black and teal bikini standing on a tropical beach, hands on
+hips with a bright smile. Waves lap gently at the shore behind her. Warm vintage film look,
+slight color grade restore. Camera slowly circles from front to a slight side angle. Summer joy.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 1:1
+DURACION: 5-8 seg

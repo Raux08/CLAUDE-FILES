@@ -1,0 +1,12 @@
+FOTO: PDF_12.43_P04_foto_difuminada.png
+DESCRIPCION: Solo se distinguen manchas de color azul y rojo. Sin forma reconocible.
+
+PROMPT HIGGSFIELD:
+An abstract dreamscape of faded blue and red tones — the remnants of a family photograph
+lost to extreme deterioration. Camera drifts slowly as soft shapes pulse gently. A memory
+that exists only as color and feeling now. Poetic, melancholic, impressionistic.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: drama
+ASPECT: 1:1
+DURACION: 5-8 seg

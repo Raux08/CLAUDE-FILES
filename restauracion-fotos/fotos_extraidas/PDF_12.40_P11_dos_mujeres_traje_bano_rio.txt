@@ -1,0 +1,12 @@
+FOTO: PDF_12.40_P11_dos_mujeres_traje_bano_rio.png
+DESCRIPCION: Dos mujeres en traje de bano de una pieza junto a rio natural con roca. Anos 70s-80s.
+
+PROMPT HIGGSFIELD:
+Two women in one-piece swimsuits standing side by side at a rocky riverbank, surrounded by
+lush green trees. The vintage photograph slowly restores Kodachrome colors. Camera pulls back
+to reveal the natural river setting. Summer freedom, women's friendship, nature escape.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 1:1
+DURACION: 5-8 seg

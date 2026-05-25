@@ -1,0 +1,12 @@
+FOTO: PDF_12.40_P10_ninos_acostados_familia.png
+DESCRIPCION: 4-5 ninos de diferentes edades acostados juntos mirando a camara, foto tipo pila/juego. Anos 80s-90s.
+
+PROMPT HIGGSFIELD:
+Four or five children of different ages piled together laughing at the camera in a playful
+family photo. The faded Polaroid slowly restores vivid colors. Camera captures their joyful
+chaos from above. Warm afternoon light, childhood laughter, pure family happiness.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 1:1
+DURACION: 5-8 seg

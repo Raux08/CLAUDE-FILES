@@ -1,0 +1,12 @@
+FOTO: PDF_11.43_P04_mama_dos_ninas_arbol_navidad.png
+DESCRIPCION: Mujer joven con dos ninas pequenas frente a arbol de navidad decorado con adornos rojos y verdes. Interior. Anos 80s-90s.
+
+PROMPT HIGGSFIELD:
+A young mother with two little girls standing next to a beautifully decorated Christmas tree
+with red and green ornaments, ribbons and tinsel. Warm indoor holiday light. Camera slowly
+pulls back to reveal the full festive scene. Joy, love, family tradition, Christmas magic.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 9:16
+DURACION: 5-8 seg

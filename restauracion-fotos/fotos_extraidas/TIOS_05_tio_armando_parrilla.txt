@@ -1,0 +1,12 @@
+FOTO: TIOS_05_tio_armando_parrilla.jpg
+DESCRIPCION: Hombre mayor junto a asador exterior, sosteniendo bandeja de comida, arbol de mango arriba
+
+PROMPT HIGGSFIELD:
+An elderly man proudly standing next to a smoky charcoal grill outdoors, holding a food tray.
+Smoke rises gently around him, sunlight filters through the mango tree canopy above. Camera
+pans from the grill to his proud face. Warm summer day, family gathering energy.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 9:16
+DURACION: 5-8 seg

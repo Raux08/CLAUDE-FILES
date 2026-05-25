@@ -1,0 +1,12 @@
+FOTO: MAMA_01_retrato_nocturno_ciudad.jpeg
+DESCRIPCION: Mujer mayor recostada, luz azul noche urbana, vista de ciudad por ventana, ropa naranja
+
+PROMPT HIGGSFIELD:
+A woman resting peacefully, warm golden light softly replacing cold blue tones. City lights glow
+through the window behind her. Slow gentle push-in toward her face. Soft bokeh skyline.
+Tender, intimate, cinematic. Warm candlelight ambiance replaces harsh room light.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 9:16
+DURACION: 5-8 seg

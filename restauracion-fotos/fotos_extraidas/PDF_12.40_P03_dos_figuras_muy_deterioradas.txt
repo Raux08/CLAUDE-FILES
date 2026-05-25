@@ -1,0 +1,12 @@
+FOTO: PDF_12.40_P03_dos_figuras_muy_deterioradas.png
+DESCRIPCION: Dos personas visibles a medias. Foto con dano extremo de humedad.
+
+PROMPT HIGGSFIELD:
+Two figures barely visible through extreme photograph deterioration — the image slowly
+restores as the camera gazes at the fragile remnants. Warm sepia tones emerge from the
+damage. A tender moment preserved against all odds.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: drama
+ASPECT: 1:1
+DURACION: 5-8 seg

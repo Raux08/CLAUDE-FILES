@@ -1,0 +1,12 @@
+FOTO: TIOS_03_tia_tania_rosa_roja.jpg
+DESCRIPCION: Mujer con pelo rizado oscuro, rosa roja en mano, sonriente, fondo turquesa hierro forjado
+
+PROMPT HIGGSFIELD:
+A beautiful woman with curly dark hair and a warm smile, holding a vivid red rose close to
+her chest. Turquoise iron gate glows behind her. Her curls sway gently in a warm breeze.
+Camera slowly pulls back to reveal the full scene. Vibrant romantic colors, joyful mood.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 9:16
+DURACION: 5-8 seg

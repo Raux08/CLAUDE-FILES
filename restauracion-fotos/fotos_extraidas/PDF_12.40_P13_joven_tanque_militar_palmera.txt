@@ -1,0 +1,12 @@
+FOTO: PDF_12.40_P13_joven_tanque_militar_palmera.png
+DESCRIPCION: Joven hombre en camiseta blanca recostado sobre un tanque militar grande. Palmera tropical al fondo.
+
+PROMPT HIGGSFIELD:
+A young man in a white t-shirt leaning casually on a large military tank, a tall palm tree
+visible in the background. The vintage Polaroid restores its colors slowly. Camera pulls back
+to frame the striking contrast of youth and military machinery. Bold, proud, a moment in time.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: drama
+ASPECT: 1:1
+DURACION: 5-8 seg

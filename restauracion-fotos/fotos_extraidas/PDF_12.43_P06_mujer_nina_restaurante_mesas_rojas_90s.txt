@@ -1,0 +1,12 @@
+FOTO: PDF_12.43_P06_mujer_nina_restaurante_mesas_rojas_90s.png
+DESCRIPCION: Mujer con gorra negra y playera de Tweety Bird con una nina pequena en restaurante con mesas rojas. Anos 90s.
+
+PROMPT HIGGSFIELD:
+A woman in a black cap and Tweety Bird t-shirt sharing a moment with a little girl at a
+diner with red tables and chairs, circa 1990. Warm indoor light, casual family outing.
+Camera slowly pushes in on the two of them. Everyday tenderness, 90s nostalgia, city life.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 1:1
+DURACION: 5-8 seg

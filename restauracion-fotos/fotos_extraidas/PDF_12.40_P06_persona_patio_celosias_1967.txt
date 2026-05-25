@@ -1,0 +1,12 @@
+FOTO: PDF_12.40_P06_persona_patio_celosias_1967.png
+DESCRIPCION: Persona sentada en terraza/patio con celosias decorativas blancas. Fecha: OCT 67.
+
+PROMPT HIGGSFIELD:
+A person seated peacefully in a shaded patio with decorative white lattice screens, October
+1967. The vintage sepia photograph slowly restores warm afternoon light. Camera drifts across
+the architectural details. Quiet, elegant domestic life, mid-century Latin America.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 1:1
+DURACION: 5-8 seg

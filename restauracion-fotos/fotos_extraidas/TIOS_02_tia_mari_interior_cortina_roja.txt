@@ -1,0 +1,12 @@
+FOTO: TIOS_02_tia_mari_interior_cortina_roja.jpeg
+DESCRIPCION: Selfie interior, cortina roja al fondo, blusa floral rosa, cabello gris recogido
+
+PROMPT HIGGSFIELD:
+A mature woman with silver hair in a floral pink blouse. Soft warm light gradually illuminates
+her face. The red curtain behind becomes a rich elegant drape. Slow subtle zoom-in to her eyes.
+Cinematic portrait, warm tones, peaceful dignified expression.
+
+MODELO: Cinema Studio Video 3.0
+GENRE: intimate
+ASPECT: 9:16
+DURACION: 5-8 seg
