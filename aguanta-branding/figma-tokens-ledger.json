@@ -1,0 +1,40 @@
+{
+  "runId": "aguanta-2026-001",
+  "fileKey": "YBnbKWvNyAYbGaw8K8WwOV",
+  "phase": "phase2",
+  "entities": {
+    "collections": {
+      "01 Nucleo": "VariableCollectionId:4:2",
+      "02 Campana": "VariableCollectionId:4:3",
+      "03 Superficie": "VariableCollectionId:4:4",
+      "04 Semantica": "VariableCollectionId:4:5"
+    },
+    "variables": {
+      "core/amarillo": "VariableID:4:6",
+      "core/negro": "VariableID:4:7",
+      "core/blanco": "VariableID:4:8",
+      "camp/material/oxido": "VariableID:4:9",
+      "camp/material/patina": "VariableID:4:10",
+      "camp/material/plano": "VariableID:4:11",
+      "camp/neutro/cal": "VariableID:4:12",
+      "camp/neutro/grafito": "VariableID:4:13",
+      "sem/editorial/lienzo": "VariableID:5:9",
+      "sem/editorial/acento": "VariableID:5:10",
+      "sem/tactico/lienzo": "VariableID:5:11",
+      "sem/tactico/acento": "VariableID:5:12",
+      "sem/tinta/principal": "VariableID:5:13",
+      "sem/tinta/inversa": "VariableID:5:14",
+      "sem/tinta/secundaria": "VariableID:5:15",
+      "sem/estructura/junta": "VariableID:5:16",
+      "sem/categoria/pisos": "VariableID:5:17",
+      "sem/categoria/cocina": "VariableID:5:18",
+      "sem/categoria/bano": "VariableID:5:19",
+      "sem/categoria/paredes": "VariableID:5:20"
+    }
+  },
+  "notes": {
+    "planLimit": "Starter = 1 modo por coleccion. Registros y canales van como ramas de nombre; suben a modos en plan pago.",
+    "fontSubstitution": "Roboto Condensed / Roboto sustituyen a Helvetica Neue LT Std. Helvetica no existe server-side en Figma."
+  },
+  "completedSteps": ["phase0", "phase1"]
+}
