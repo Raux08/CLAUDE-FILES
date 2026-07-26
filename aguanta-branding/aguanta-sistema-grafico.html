@@ -1,0 +1,1589 @@
+<title>AGUANTA — Sistema Gráfico · Cochez Feria de Acabados 2026</title>
+
+<style>
+/* ============================================================
+   AGUANTA — Sistema Gráfico
+   Cochez · Feria de Acabados 2026
+   ============================================================ */
+
+:root{
+  /* --- Núcleo de marca (invariable, Manual Cochez) --- */
+  --cochez-amarillo:#FFEE00;
+  --cochez-negro:#231F20;
+  --cochez-blanco:#FFFFFF;
+
+  /* --- Paleta material AGUANTA (propuesta) --- */
+  --mat-oxido:#9C3D24;
+  --mat-patina:#3A5750;
+  --mat-plano:#2E4A6B;
+  --neu-cal:#E2DFD5;
+  --neu-grafito:#494A46;
+
+  /* --- Tokens de superficie (light) --- */
+  --ground:#E2DFD5;
+  --surface:#FFFFFF;
+  --surface-2:#EDEAE2;
+  --ink:#231F20;
+  --ink-muted:#494A46;
+  --ink-faint:#7C7C76;
+  --rule:#231F20;
+  --rule-faint:rgba(35,31,32,.18);
+  --senal:#FFEE00;
+  --senal-ink:#231F20;
+
+  /* --- Tipografía --- */
+  --f-display:"Helvetica Neue","Arial Narrow",Helvetica,Arial,sans-serif;
+  --f-body:"Helvetica Neue",Helvetica,Arial,sans-serif;
+
+  /* --- Métrica --- */
+  --gut:clamp(16px,2.2vw,28px);
+  --pad:clamp(20px,5vw,72px);
+  --maxw:1320px;
+  --measure:66ch;
+}
+
+@media (prefers-color-scheme:dark){
+  :root{
+    --ground:#1A1718;
+    --surface:#231F20;
+    --surface-2:#2C2829;
+    --ink:#E2DFD5;
+    --ink-muted:#A8A49C;
+    --ink-faint:#7C7872;
+    --rule:#E2DFD5;
+    --rule-faint:rgba(226,223,213,.20);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#1A1718;
+  --surface:#231F20;
+  --surface-2:#2C2829;
+  --ink:#E2DFD5;
+  --ink-muted:#A8A49C;
+  --ink-faint:#7C7872;
+  --rule:#E2DFD5;
+  --rule-faint:rgba(226,223,213,.20);
+}
+:root[data-theme="light"]{
+  --ground:#E2DFD5;
+  --surface:#FFFFFF;
+  --surface-2:#EDEAE2;
+  --ink:#231F20;
+  --ink-muted:#494A46;
+  --ink-faint:#7C7C76;
+  --rule:#231F20;
+  --rule-faint:rgba(35,31,32,.18);
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:clamp(15px,1.02vw,16.5px);
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* ---------- Primitivas tipográficas ---------- */
+.display{
+  font-family:var(--f-display);
+  font-stretch:condensed;
+  font-weight:900;
+  text-transform:uppercase;
+  line-height:.84;
+  letter-spacing:-.022em;
+  margin:0;
+  text-wrap:balance;
+}
+.headline{
+  font-family:var(--f-display);
+  font-stretch:condensed;
+  font-weight:700;
+  text-transform:uppercase;
+  line-height:.94;
+  letter-spacing:-.012em;
+  margin:0;
+  text-wrap:balance;
+}
+.label{
+  font-family:var(--f-body);
+  font-weight:500;
+  text-transform:uppercase;
+  font-size:.7rem;
+  letter-spacing:.14em;
+  line-height:1.3;
+  color:var(--ink-muted);
+  margin:0;
+}
+.lede{
+  font-size:clamp(1.05rem,1.5vw,1.32rem);
+  line-height:1.5;
+  max-width:min(var(--measure),100%);
+  margin:0;
+  color:var(--ink);
+}
+p{margin:0;max-width:min(var(--measure),100%);}
+strong{font-weight:700;}
+em{font-style:normal;background:var(--senal);color:var(--senal-ink);padding:0 .18em;}
+a{color:inherit;}
+sup{font-size:.62em;vertical-align:super;line-height:0;letter-spacing:.04em;}
+
+/* ---------- Estructura ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad);}
+
+section{border-top:2px solid var(--rule);}
+section:first-of-type{border-top:0;}
+
+.sec-head{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--gut);
+  padding-block:clamp(38px,5.5vw,72px) clamp(20px,2.6vw,32px);
+}
+@media(min-width:860px){
+  .sec-head{grid-template-columns:112px minmax(0,1fr);}
+}
+.sec-ref{
+  font-family:var(--f-display);
+  font-stretch:condensed;
+  font-weight:700;
+  font-size:.82rem;
+  letter-spacing:.1em;
+  color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+  padding-top:.5em;
+  white-space:nowrap;
+}
+.sec-title{
+  font-size:clamp(2.1rem,5.4vw,3.9rem);
+  max-width:18ch;
+}
+.sec-intro{
+  margin-top:clamp(14px,1.6vw,20px);
+  color:var(--ink-muted);
+  font-size:clamp(1rem,1.25vw,1.12rem);
+  line-height:1.55;
+}
+.sec-body{padding-bottom:clamp(46px,6.5vw,92px);display:flex;flex-direction:column;gap:clamp(28px,3.6vw,52px);}
+@media(min-width:860px){
+  .sec-body{padding-left:calc(112px + var(--gut));}
+}
+
+.block{display:flex;flex-direction:column;gap:clamp(12px,1.4vw,18px);}
+.block-title{
+  font-family:var(--f-display);
+  font-stretch:condensed;
+  font-weight:700;
+  text-transform:uppercase;
+  font-size:clamp(1.12rem,1.7vw,1.4rem);
+  letter-spacing:-.005em;
+  line-height:1.05;
+  margin:0;
+  padding-bottom:.5em;
+  border-bottom:2px solid var(--rule);
+}
+.stack{display:flex;flex-direction:column;gap:1em;}
+
+/* ============================================================
+   HERO — la mecánica del concepto demostrada
+   ============================================================ */
+.hero{
+  position:relative;
+  background:var(--cochez-negro);
+  color:var(--neu-cal);
+  border-top:0;
+  overflow:hidden;
+  padding-block:clamp(34px,5vw,54px) clamp(40px,6vw,70px);
+}
+.hero-top{
+  display:flex;flex-wrap:wrap;gap:14px 26px;
+  align-items:baseline;justify-content:space-between;
+  padding-bottom:clamp(28px,4.5vw,54px);
+}
+.hero-top .label{color:rgba(226,223,213,.62);}
+.hero-brand{
+  display:inline-flex;align-items:center;gap:.5em;
+  background:var(--cochez-amarillo);color:var(--cochez-negro);
+  font-family:var(--f-display);font-stretch:condensed;font-weight:900;
+  text-transform:uppercase;letter-spacing:-.01em;
+  font-size:.98rem;line-height:1;
+  padding:.42em .72em .38em;border-radius:.42em;
+  border:2px solid var(--cochez-negro);
+  box-shadow:0 0 0 2px var(--cochez-amarillo);
+}
+
+/* La palabra que sostiene: se revela desde la oclusión */
+.kv{position:relative;}
+.kv-word{
+  display:block;
+  font-family:var(--f-display);
+  font-stretch:condensed;
+  font-weight:900;
+  text-transform:uppercase;
+  font-size:clamp(4.2rem,20.5vw,17rem);
+  line-height:.78;
+  letter-spacing:-.035em;
+  color:var(--neu-cal);
+  margin:0;
+  white-space:nowrap;
+}
+.kv-word .oc{
+  display:inline-block;
+  clip-path:inset(0 0 0 0);
+  animation:reveal 1.15s cubic-bezier(.2,.75,.25,1) both;
+}
+.kv-word .oc:nth-child(1){animation-delay:.05s;}
+.kv-word .oc:nth-child(2){animation-delay:.13s;}
+.kv-word .oc:nth-child(3){animation-delay:.21s;}
+.kv-word .oc:nth-child(4){animation-delay:.29s;}
+.kv-word .oc:nth-child(5){animation-delay:.37s;}
+.kv-word .oc:nth-child(6){animation-delay:.45s;}
+.kv-word .oc:nth-child(7){animation-delay:.53s;}
+@keyframes reveal{
+  from{clip-path:inset(0 0 100% 0);transform:translateY(.14em);}
+  to{clip-path:inset(0 0 0 0);transform:none;}
+}
+/* La "viga": el elemento que la palabra sostiene / que la ocluye */
+.kv-beam{
+  height:12px;background:var(--cochez-amarillo);
+  margin-top:clamp(10px,1.4vw,18px);
+  transform-origin:left center;
+  animation:beam 1s cubic-bezier(.2,.75,.25,1) .6s both;
+}
+@keyframes beam{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+
+.hero-foot{
+  display:grid;gap:var(--gut);
+  padding-top:clamp(22px,3vw,34px);
+}
+@media(min-width:800px){.hero-foot{grid-template-columns:1.35fr 1fr;align-items:end;}}
+.hero-foot p{color:rgba(226,223,213,.82);max-width:52ch;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{
+  font-family:var(--f-display);font-stretch:condensed;font-weight:700;
+  text-transform:uppercase;font-size:.74rem;letter-spacing:.06em;
+  padding:.42em .7em .36em;border:1.5px solid rgba(226,223,213,.4);
+  color:rgba(226,223,213,.9);white-space:nowrap;
+}
+
+@media(prefers-reduced-motion:reduce){
+  .kv-word .oc,.kv-beam{animation:none;clip-path:none;transform:none;}
+}
+
+/* ============================================================
+   Componentes de contenido
+   ============================================================ */
+
+/* Grid genérico */
+.grid{display:grid;gap:var(--gut);}
+.g2{grid-template-columns:1fr;}
+.g3{grid-template-columns:1fr;}
+.g4{grid-template-columns:repeat(2,1fr);}
+@media(min-width:700px){
+  .g2{grid-template-columns:repeat(2,1fr);}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  .g4{grid-template-columns:repeat(4,1fr);}
+}
+
+/* Ficha / card sobre junta */
+.ficha{
+  border-top:2px solid var(--rule);
+  padding-top:.85em;
+  display:flex;flex-direction:column;gap:.5em;
+}
+.ficha h4{
+  font-family:var(--f-display);font-stretch:condensed;font-weight:700;
+  text-transform:uppercase;font-size:1.06rem;letter-spacing:-.005em;
+  line-height:1.06;margin:0;
+}
+.ficha p{font-size:.93rem;line-height:1.52;color:var(--ink-muted);max-width:42ch;}
+.ficha .label{font-size:.64rem;color:var(--ink-faint);}
+
+/* Color */
+.swatches{display:grid;gap:var(--gut);grid-template-columns:repeat(auto-fit,minmax(158px,1fr));}
+.sw{display:flex;flex-direction:column;gap:.6em;}
+.sw-chip{
+  aspect-ratio:4/3;border:2px solid var(--rule);
+  display:flex;align-items:flex-end;padding:.6em;
+  font-family:var(--f-display);font-stretch:condensed;font-weight:900;
+  text-transform:uppercase;font-size:1.5rem;line-height:.9;letter-spacing:-.02em;
+}
+.sw dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.1em .8em;font-size:.78rem;}
+.sw dt{color:var(--ink-faint);text-transform:uppercase;letter-spacing:.08em;font-size:.66rem;align-self:center;}
+.sw dd{margin:0;font-variant-numeric:tabular-nums;color:var(--ink-muted);}
+.sw-name{
+  font-family:var(--f-display);font-stretch:condensed;font-weight:700;
+  text-transform:uppercase;font-size:1rem;line-height:1;margin:0;
+}
+.sw-role{font-size:.8rem;color:var(--ink-muted);line-height:1.45;max-width:32ch;}
+
+/* Tablas */
+.tbl-scroll{overflow-x:auto;border-top:2px solid var(--rule);}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.86rem;}
+caption{text-align:left;padding:.7em 0;color:var(--ink-faint);font-size:.76rem;
+  text-transform:uppercase;letter-spacing:.1em;caption-side:bottom;}
+th,td{text-align:left;padding:.62em .8em .58em 0;border-bottom:1px solid var(--rule-faint);vertical-align:top;}
+th{
+  font-family:var(--f-display);font-stretch:condensed;font-weight:700;
+  text-transform:uppercase;font-size:.76rem;letter-spacing:.06em;
+  color:var(--ink-muted);white-space:nowrap;
+}
+td{color:var(--ink-muted);}
+td:first-child{color:var(--ink);font-weight:500;}
+.num{font-variant-numeric:tabular-nums;text-align:right;padding-right:1.2em;white-space:nowrap;}
+.pass{color:var(--mat-patina);font-weight:700;}
+.fail{color:var(--mat-oxido);font-weight:700;}
+:root[data-theme="dark"] .pass,:root[data-theme="dark"] .fail{color:var(--ink);}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .pass{color:#8FBFA6;}
+  :root:not([data-theme="light"]) .fail{color:#E08A6B;}
+}
+:root[data-theme="dark"] .pass{color:#8FBFA6;}
+:root[data-theme="dark"] .fail{color:#E08A6B;}
+
+/* Escala tipográfica */
+.type-row{
+  display:grid;gap:.3em var(--gut);
+  border-top:2px solid var(--rule);padding-top:.7em;padding-bottom:.5em;
+  align-items:baseline;
+}
+@media(min-width:820px){.type-row{grid-template-columns:190px minmax(0,1fr);}}
+.type-spec{display:flex;flex-direction:column;gap:.15em;}
+.type-spec .n{
+  font-family:var(--f-display);font-stretch:condensed;font-weight:700;
+  text-transform:uppercase;font-size:.92rem;line-height:1.1;
+}
+.type-spec .d{font-size:.74rem;color:var(--ink-faint);line-height:1.4;font-variant-numeric:tabular-nums;}
+.type-demo{overflow:hidden;}
+
+/* Registros */
+.registro{border:2px solid var(--rule);padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:.8em;}
+.registro h4{
+  font-family:var(--f-display);font-stretch:condensed;font-weight:900;
+  text-transform:uppercase;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:.95;margin:0;letter-spacing:-.015em;
+}
+.registro ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:.35em;}
+.registro li{font-size:.88rem;color:var(--ink-muted);line-height:1.5;}
+
+/* Journey */
+.fase{
+  display:grid;gap:.6em var(--gut);
+  border-top:2px solid var(--rule);padding-top:.85em;padding-bottom:clamp(14px,1.8vw,22px);
+}
+@media(min-width:880px){.fase{grid-template-columns:132px 1.1fr 1fr;}}
+.fase-n{
+  font-family:var(--f-display);font-stretch:condensed;font-weight:900;
+  text-transform:uppercase;font-size:.86rem;letter-spacing:.06em;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+.fase h4{
+  font-family:var(--f-display);font-stretch:condensed;font-weight:700;
+  text-transform:uppercase;font-size:clamp(1.1rem,1.9vw,1.35rem);line-height:1.02;margin:0;
+}
+.fase-desc{font-size:.9rem;color:var(--ink-muted);line-height:1.55;margin-top:.35em;}
+.fase-piezas{display:flex;flex-wrap:wrap;gap:6px;align-content:start;}
+.pz{
+  font-size:.72rem;padding:.34em .6em .3em;border:1.5px solid var(--rule-faint);
+  color:var(--ink-muted);white-space:nowrap;line-height:1.2;
+}
+.pz.key{background:var(--senal);color:var(--senal-ink);border-color:var(--cochez-negro);font-weight:700;}
+
+/* Tokens */
+.tok{border-top:2px solid var(--rule);padding-top:.8em;display:flex;flex-direction:column;gap:.55em;}
+.tok-cap{
+  font-family:var(--f-display);font-stretch:condensed;font-weight:900;text-transform:uppercase;
+  font-size:1.24rem;line-height:1;margin:0;
+}
+.tok code,code{
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  font-size:.8em;background:var(--surface-2);padding:.12em .38em;
+  border:1px solid var(--rule-faint);white-space:nowrap;
+}
+.tok ul{margin:0;padding-left:1.05em;display:flex;flex-direction:column;gap:.32em;}
+.tok li{font-size:.85rem;color:var(--ink-muted);line-height:1.5;}
+
+/* Nota / advertencia */
+.nota{
+  border-left:6px solid var(--senal);
+  background:var(--surface);
+  padding:clamp(14px,1.8vw,20px) clamp(16px,2vw,24px);
+  display:flex;flex-direction:column;gap:.55em;
+}
+.nota .label{color:var(--ink);}
+.nota p{font-size:.92rem;color:var(--ink-muted);line-height:1.55;max-width:64ch;}
+
+/* ============================================================
+   Constructor de lockup (interactivo)
+   ============================================================ */
+.lockup-tool{display:flex;flex-direction:column;gap:var(--gut);}
+.lockup-stage{
+  border:2px solid var(--rule);
+  aspect-ratio:16/9;min-height:230px;
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(18px,3.2vw,44px);
+  background:var(--cochez-negro);
+  transition:background .32s ease;
+}
+.lockup-stage .lk-word{
+  font-family:var(--f-display);font-stretch:condensed;font-weight:900;
+  text-transform:uppercase;line-height:.8;letter-spacing:-.035em;
+  font-size:clamp(2.6rem,10.5vw,7.2rem);
+  margin:0;transition:color .32s ease;
+}
+.lockup-stage .lk-2{padding-left:clamp(18px,6vw,90px);}
+.lk-rule{height:8px;margin:clamp(10px,1.4vw,18px) 0;transition:background .32s ease;}
+.lk-claim{
+  font-family:var(--f-body);font-weight:500;font-size:clamp(.76rem,1.15vw,.95rem);
+  letter-spacing:.02em;line-height:1.4;margin:0;max-width:44ch;
+  transition:color .32s ease;
+}
+.lk-badge{
+  position:absolute;top:clamp(14px,2vw,22px);right:clamp(14px,2vw,22px);
+  font-family:var(--f-display);font-stretch:condensed;font-weight:900;
+  text-transform:uppercase;font-size:.72rem;letter-spacing:.04em;
+  background:var(--cochez-amarillo);color:var(--cochez-negro);
+  border:2px solid var(--cochez-negro);box-shadow:0 0 0 2px var(--cochez-amarillo);
+  padding:.4em .6em .34em;border-radius:.4em;line-height:1;
+}
+.ctrl-group{display:flex;flex-direction:column;gap:.6em;}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:7px;}
+button.opt{
+  font-family:var(--f-display);font-stretch:condensed;font-weight:700;
+  text-transform:uppercase;font-size:.82rem;letter-spacing:.04em;
+  padding:.5em .8em .44em;line-height:1;
+  background:transparent;color:var(--ink);
+  border:2px solid var(--rule);cursor:pointer;
+  transition:background .16s ease,color .16s ease;
+}
+button.opt:hover{background:var(--rule-faint);}
+button.opt[aria-pressed="true"]{background:var(--cochez-negro);color:var(--neu-cal);}
+:root[data-theme="dark"] button.opt[aria-pressed="true"]{background:var(--neu-cal);color:var(--cochez-negro);}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) button.opt[aria-pressed="true"]{background:var(--neu-cal);color:var(--cochez-negro);}
+}
+button.opt:focus-visible,.theme-btn:focus-visible{outline:3px solid var(--cochez-amarillo);outline-offset:2px;}
+
+.theme-btn{
+  position:fixed;right:14px;bottom:14px;z-index:50;
+  font-family:var(--f-display);font-stretch:condensed;font-weight:700;
+  text-transform:uppercase;font-size:.74rem;letter-spacing:.06em;
+  padding:.6em .82em .54em;line-height:1;cursor:pointer;
+  background:var(--cochez-amarillo);color:var(--cochez-negro);
+  border:2px solid var(--cochez-negro);
+}
+
+/* Footer */
+.foot{
+  border-top:2px solid var(--rule);
+  padding-block:clamp(30px,4vw,52px) clamp(40px,5vw,70px);
+  display:flex;flex-direction:column;gap:.7em;
+}
+.foot p{font-size:.82rem;color:var(--ink-faint);max-width:70ch;}
+
+/* Bandas de categoría a sangre */
+.banda{
+  display:grid;gap:0;
+  border-top:2px solid var(--rule);
+  grid-template-columns:repeat(2,1fr);
+}
+@media(min-width:760px){.banda{grid-template-columns:repeat(4,1fr);}}
+.banda-cel{
+  padding:clamp(16px,2.4vw,28px);
+  display:flex;flex-direction:column;gap:.4em;min-height:clamp(130px,15vw,180px);
+  justify-content:flex-end;
+}
+.banda-cel h4{
+  font-family:var(--f-display);font-stretch:condensed;font-weight:900;
+  text-transform:uppercase;font-size:clamp(1.25rem,2.4vw,1.75rem);
+  line-height:.94;margin:0;letter-spacing:-.015em;
+}
+.banda-cel span{font-size:.78rem;line-height:1.4;opacity:.88;}
+</style>
+
+<button class="theme-btn" id="themeBtn" type="button">Tema</button>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="hero-brand">Cochez</span>
+      <p class="label">Feria de Acabados 2026 · Sistema Gráfico de Campaña · v1.0</p>
+    </div>
+
+    <div class="kv">
+      <h1 class="kv-word" aria-label="AGUANTA"><span class="oc" aria-hidden="true">A</span><span class="oc" aria-hidden="true">G</span><span class="oc" aria-hidden="true">U</span><span class="oc" aria-hidden="true">A</span><span class="oc" aria-hidden="true">N</span><span class="oc" aria-hidden="true">T</span><span class="oc" aria-hidden="true">A</span></h1>
+      <div class="kv-beam" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero-foot">
+      <p>En Panamá una sola palabra dice que algo dura, que vale la pena, que responde, que conviene y que superó lo que esperabas. Este documento convierte esa palabra en un sistema gráfico: reglas de color, tipografía, composición y aplicación a lo largo de todo el journey de la Feria de Acabados.</p>
+      <div class="hero-meta">
+        <span class="chip">Moodboard</span>
+        <span class="chip">Paleta</span>
+        <span class="chip">Tipografía</span>
+        <span class="chip">Lockup</span>
+        <span class="chip">Grilla</span>
+        <span class="chip">Journey</span>
+        <span class="chip">Tokens</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     00 — PUNTO DE PARTIDA
+     ============================================================ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-ref">00 / LECTURA</p>
+      <div>
+        <h2 class="sec-title headline">Punto de partida</h2>
+        <p class="sec-intro">Lo que dicen los materiales, y la tensión que el sistema tiene que resolver.</p>
+      </div>
+    </div>
+
+    <div class="sec-body">
+      <div class="block">
+        <h3 class="block-title">Lo que ya está definido</h3>
+        <div class="grid g3">
+          <div class="ficha">
+            <p class="label">Marca</p>
+            <h4>Disciplina cromática total</h4>
+            <p>Manual cerrado a tres colores: amarillo Pantone Yellow 102, negro y blanco. Sin secundarios. La pastilla nunca va sin el descriptor «Materiales · Acabados · Ferretería». Cien años de trayectoria como argumento de confianza.</p>
+          </div>
+          <div class="ficha">
+            <p class="label">Concepto aprobado</p>
+            <h4>Una palabra, modular</h4>
+            <p>AGUANTA más un «apellido» panameño: BUCO, RANTAN, TO'O, FINO, DEMASIADO, UFF. Emocional, elástico y CTA a la vez. Cada variante engancha con un beneficio distinto de la Feria.</p>
+          </div>
+          <div class="ficha">
+            <p class="label">Referencias de estilo</p>
+            <h4>Editorial, no promocional</h4>
+            <p>El moodboard aportado está dominado por La Redoute Intérieurs «Vivre le beau», más catálogos de mobiliario de autor y editorial de diseño holandés. Titular ingenioso, tipografía partida, producto real en espacio real.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nota">
+        <p class="label">La tensión que hay que resolver</p>
+        <p>Cochez comunica históricamente liderando con el número: precio, porcentaje, cuotas. Las referencias que eligieron para AGUANTA vienen del extremo opuesto — retail editorial europeo, donde el titular es un juego de palabras y el precio es una línea de crédito de seis puntos al pie.</p>
+        <p><strong>Ninguno de los dos registros se puede sacrificar.</strong> La Feria de Acabados necesita el aire editorial para elevar la categoría de acabados, y necesita la contundencia táctica para mover volumen. Por eso este sistema no elige: define <strong>dos registros dentro de una misma gramática</strong>, con reglas explícitas de cuándo se usa cada uno. Es la decisión de arquitectura más importante del documento y está desarrollada en la sección 07.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     01 — MOODBOARD / DIRECCIÓN
+     ============================================================ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-ref">01 / MOODBOARD</p>
+      <div>
+        <h2 class="sec-title headline">Dirección de arte</h2>
+        <p class="sec-intro">Lectura de las 21 referencias aportadas y su traducción a decisiones concretas.</p>
+      </div>
+    </div>
+
+    <div class="sec-body">
+      <div class="block">
+        <h3 class="block-title">Lo que hay en la carpeta</h3>
+        <div class="grid g2">
+          <div class="ficha">
+            <p class="label">Referencia dominante · 6 piezas</p>
+            <h4>La Redoute Intérieurs — «Vivre le beau»</h4>
+            <p>Campaña de prensa francesa. Titular corto y con doble sentido («La place to be.», «Juste brillante.», «Confortable aussi pour les yeux.»). Un solo producto héroe fotografiado en interior real. El logotipo se parte en bloques apilados —<strong>LA RE / DOU / TE</strong>, <strong>Inté- / rieurs</strong>— con guión visible. Ficha de producto en cuerpo mínimo. Firma constante al pie.</p>
+          </div>
+          <div class="ficha">
+            <p class="label">Catálogo de autor · 4 piezas</p>
+            <h4>Alena Rudkovskaya · Silvana Collection</h4>
+            <p>Retícula editorial de producto indexado, secciones numeradas, adjetivos sueltos como sistema («Simple. Modern. Stylish.», «Creativity. Functionality.»). El producto se cataloga, no se vende.</p>
+          </div>
+          <div class="ficha">
+            <p class="label">Retail contundente · 3 piezas</p>
+            <h4>Sofa 2 Go · Nestura</h4>
+            <p>Caja alta pesada, beneficio dicho sin rodeos («Delivered in one box», «Ready in minutes»), acento cromático único y saturado. Aquí está el permiso para el registro táctico.</p>
+          </div>
+          <div class="ficha">
+            <p class="label">Editorial de diseño · resto</p>
+            <h4>Prensa de interiorismo</h4>
+            <p>Spreads de revista de diseño con crédito de foto, fecha y precio en una línea. Producto tratado como pieza de colección. Refuerza el registro editorial.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 class="block-title">Traducción a decisiones</h3>
+        <div class="tbl-scroll">
+          <table>
+            <caption>Cada decisión de este sistema tiene una referencia trazable en la carpeta aportada.</caption>
+            <thead>
+              <tr><th>De la referencia</th><th>Se toma</th><th>Se descarta</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Palabra partida con guión</td>
+                <td>El corte silábico como firma del sistema. En una feria de acabados el guión lee además como <strong>junta</strong>: la línea entre dos piezas.</td>
+                <td>El apilado en tres bloques de La Redoute — demasiado ligado a su marca.</td>
+              </tr>
+              <tr>
+                <td>Titular corto con doble sentido</td>
+                <td>La estructura AGUANTA + apellido ya es exactamente eso. Se formaliza como gramática cerrada.</td>
+                <td>El tono aspiracional francés. Aquí el registro es panameño y coloquial.</td>
+              </tr>
+              <tr>
+                <td>Producto héroe en espacio real</td>
+                <td>Interiores completos y habitados, luz natural, ningún acabado recortado sobre fondo plano.</td>
+                <td>El minimalismo vacío. Los espacios se ven usados, no de showroom.</td>
+              </tr>
+              <tr>
+                <td>Serifas y cremas del retail europeo</td>
+                <td>Nada.</td>
+                <td>Todo. Cochez tiene un amarillo industrial y una Helvetica condensada; la elegancia se busca por composición, no importando una paleta ajena.</td>
+              </tr>
+              <tr>
+                <td>Ficha técnica al pie</td>
+                <td>Crédito de producto en cuerpo mínimo bajo cada acabado. Da autoridad de catálogo y resuelve el requisito legal de precio.</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     02 — PRINCIPIO RECTOR
+     ============================================================ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-ref">02 / PRINCIPIO</p>
+      <div>
+        <h2 class="sec-title headline">La palabra sostiene</h2>
+        <p class="sec-intro">El principio único del que se deriva todo lo demás.</p>
+      </div>
+    </div>
+
+    <div class="sec-body">
+      <div class="block">
+        <p class="lede">En el guion del video héroe la palabra no está sobre la imagen: está <strong>dentro del espacio</strong>. Aparece integrada a la pared detrás del lavamanos, se descubre al hacer zoom out, la ocluyen los objetos reales de la escena. Ese hallazgo del guion es el sistema entero.</p>
+        <p><em>AGUANTA no se rotula: se construye.</em></p>
+        <p>La palabra se comporta como un elemento estructural — una viga, un muro, un zócalo, una junta. Nunca flota. Siempre está apoyada en algo, o algo está apoyado en ella, o la ocluye. Y el verbo lo dice literalmente: aguantar es sostener. Una palabra sobre integridad estructural, tratada como estructura.</p>
+        <p>De ahí salen las tres conductas que puede tener la palabra. Todo el sistema es una de estas tres, siempre.</p>
+      </div>
+
+      <div class="grid g3">
+        <div class="registro">
+          <p class="label">Conducta 01</p>
+          <h4>Estructura</h4>
+          <p style="font-size:.9rem;color:var(--ink-muted);">La palabra es arquitectura. Sangrada, cortada por el borde, ocluida por elementos reales del espacio. Vive en el mismo plano de profundidad que el acabado fotografiado.</p>
+          <ul>
+            <li>KV maestro, OOH gran formato, video héroe</li>
+            <li>Extra Black Condensed, cuerpo máximo</li>
+            <li>Siempre en fotografía, nunca sobre plano</li>
+          </ul>
+        </div>
+        <div class="registro">
+          <p class="label">Conducta 02</p>
+          <h4>Marco</h4>
+          <p style="font-size:.9rem;color:var(--ink-muted);">La palabra contiene. Se convierte en banda, caja o regla que literalmente sostiene el precio, la oferta o el producto. Es el registro táctico.</p>
+          <ul>
+            <li>Piezas de precio, digital performance, PDV</li>
+            <li>Bold Condensed sobre amarillo o negro</li>
+            <li>El precio comparte tipografía con la palabra</li>
+          </ul>
+        </div>
+        <div class="registro">
+          <p class="label">Conducta 03</p>
+          <h4>Voz</h4>
+          <p style="font-size:.9rem;color:var(--ink-muted);">La palabra es pura interjección. Partida, apilada, sin foto. Es el registro más ligero y el que mejor funciona en formato corto y vertical.</p>
+          <ul>
+            <li>Stories, reels, teaser, señalética</li>
+            <li>Corte silábico obligatorio: AGUAN- / TA</li>
+            <li>Fondo pleno de un color del sistema</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     03 — COLOR
+     ============================================================ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-ref">03 / COLOR</p>
+      <div>
+        <h2 class="sec-title headline">Núcleo y paleta material</h2>
+        <p class="sec-intro">Tres colores intocables, más cinco que vienen de los acabados que Cochez vende.</p>
+      </div>
+    </div>
+
+    <div class="sec-body">
+      <div class="block">
+        <h3 class="block-title">Núcleo — no se toca</h3>
+        <div class="swatches">
+          <div class="sw">
+            <div class="sw-chip" style="background:#FFEE00;color:#231F20;">Aa</div>
+            <p class="sw-name">Amarillo Cochez</p>
+            <dl><dt>HEX</dt><dd>#FFEE00</dd><dt>Pantone</dt><dd>Yellow 102</dd><dt>CMYK</dt><dd>0 · 0 · 100 · 0</dd></dl>
+            <p class="sw-role">Señal. Es lo que marca, nunca lo que acompaña.</p>
+          </div>
+          <div class="sw">
+            <div class="sw-chip" style="background:#231F20;color:#E2DFD5;">Aa</div>
+            <p class="sw-name">Negro Cochez</p>
+            <dl><dt>HEX</dt><dd>#231F20</dd><dt>Pantone</dt><dd>Black</dd><dt>CMYK</dt><dd>0 · 0 · 0 · 100</dd></dl>
+            <p class="sw-role">Estructura. El color por defecto de la palabra.</p>
+          </div>
+          <div class="sw">
+            <div class="sw-chip" style="background:#FFFFFF;color:#231F20;border-color:#231F20;">Aa</div>
+            <p class="sw-name">Blanco</p>
+            <dl><dt>HEX</dt><dd>#FFFFFF</dd><dt>Pantone</dt><dd>White</dd><dt>CMYK</dt><dd>0 · 0 · 0 · 0</dd></dl>
+            <p class="sw-role">Aire. Fondo de ficha técnica y papelería.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 class="block-title">Paleta material — propuesta nueva</h3>
+        <p>El manual no tiene complementarios y prohíbe introducirlos sin aprobación. La propuesta no inventa colores decorativos: <strong>los saca del catálogo de acabados</strong>. Cada tono tiene un referente material real y queda asignado a una categoría de la Feria, de modo que el color hace trabajo de señalética, no de decoración.</p>
+        <div class="swatches">
+          <div class="sw">
+            <div class="sw-chip" style="background:#9C3D24;color:#E2DFD5;">Aa</div>
+            <p class="sw-name">Óxido</p>
+            <dl><dt>HEX</dt><dd>#9C3D24</dd><dt>RGB</dt><dd>156 · 61 · 36</dd><dt>CMYK≈</dt><dd>22 · 82 · 95 · 12</dd></dl>
+            <p class="sw-role">Barro cocido, porcelanato, ladrillo. Categoría: <strong>Pisos y porcelanato</strong>.</p>
+          </div>
+          <div class="sw">
+            <div class="sw-chip" style="background:#3A5750;color:#E2DFD5;">Aa</div>
+            <p class="sw-name">Pátina</p>
+            <dl><dt>HEX</dt><dd>#3A5750</dd><dt>RGB</dt><dd>58 · 87 · 80</dd><dt>CMYK≈</dt><dd>75 · 45 · 58 · 30</dd></dl>
+            <p class="sw-role">Bronce oxidado, verde de grifería envejecida. Categoría: <strong>Cocina y topes</strong>.</p>
+          </div>
+          <div class="sw">
+            <div class="sw-chip" style="background:#2E4A6B;color:#E2DFD5;">Aa</div>
+            <p class="sw-name">Plano</p>
+            <dl><dt>HEX</dt><dd>#2E4A6B</dd><dt>RGB</dt><dd>46 · 74 · 107</dd><dt>CMYK≈</dt><dd>88 · 68 · 35 · 20</dd></dl>
+            <p class="sw-role">Azul de plano técnico y acero galvanizado. Categoría: <strong>Baño y plomería</strong>.</p>
+          </div>
+          <div class="sw">
+            <div class="sw-chip" style="background:#E2DFD5;color:#231F20;border-color:#231F20;">Aa</div>
+            <p class="sw-name">Cal</p>
+            <dl><dt>HEX</dt><dd>#E2DFD5</dd><dt>RGB</dt><dd>226 · 223 · 213</dd><dt>CMYK≈</dt><dd>11 · 9 · 15 · 0</dd></dl>
+            <p class="sw-role">Mortero, estuco, cal. Categoría: <strong>Paredes, pintura y molduras</strong>. Es el lienzo del registro editorial.</p>
+          </div>
+          <div class="sw">
+            <div class="sw-chip" style="background:#494A46;color:#E2DFD5;">Aa</div>
+            <p class="sw-name">Grafito</p>
+            <dl><dt>HEX</dt><dd>#494A46</dd><dt>RGB</dt><dd>73 · 74 · 70</dd><dt>CMYK≈</dt><dd>62 · 50 · 58 · 28</dd></dl>
+            <p class="sw-role">Cemento pulido. Neutro de trabajo: texto secundario, fichas, capas técnicas. No es un color de campaña.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="banda">
+        <div class="banda-cel" style="background:#9C3D24;color:#E2DFD5;">
+          <h4>Aguanta<br>el paso</h4>
+          <span>Pisos y porcelanato · Óxido</span>
+        </div>
+        <div class="banda-cel" style="background:#3A5750;color:#E2DFD5;">
+          <h4>Aguanta<br>el trajín</h4>
+          <span>Cocina y topes · Pátina</span>
+        </div>
+        <div class="banda-cel" style="background:#2E4A6B;color:#E2DFD5;">
+          <h4>Aguanta<br>el agua</h4>
+          <span>Baño y plomería · Plano</span>
+        </div>
+        <div class="banda-cel" style="background:#E2DFD5;color:#231F20;">
+          <h4>Aguanta<br>el tiempo</h4>
+          <span>Paredes y pintura · Cal</span>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 class="block-title">Regla de contraste</h3>
+        <p>La paleta se validó completa contra WCAG 2.1. El resultado salió simétrico, lo que permite reducir todo el gobierno del color a una sola regla memorizable:</p>
+        <p class="lede"><em>Amarillo y Cal son fondos claros: solo aceptan tinta oscura. Negro, Óxido, Pátina y Plano son fondos oscuros: solo aceptan tinta clara. El amarillo nunca toca blanco ni cal; el negro nunca toca grafito ni los materiales.</em></p>
+
+        <div class="tbl-scroll">
+          <table>
+            <caption>Ratio de contraste WCAG 2.1. AA = 4.5:1 para texto normal · lg = 3:1 solo para texto grande (24px+ o 19px+ bold).</caption>
+            <thead>
+              <tr><th>Fondo</th><th class="num">+ Blanco</th><th class="num">+ Negro</th><th class="num">+ Amarillo</th><th class="num">+ Cal</th><th class="num">+ Grafito</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Negro Cochez</td><td class="num pass">16.30 AA</td><td class="num">—</td><td class="num pass">13.57 AA</td><td class="num pass">12.22 AA</td><td class="num fail">1.83 ✗</td></tr>
+              <tr><td>Blanco</td><td class="num">—</td><td class="num pass">16.30 AA</td><td class="num fail">1.20 ✗</td><td class="num fail">1.33 ✗</td><td class="num pass">8.93 AA</td></tr>
+              <tr><td>Óxido</td><td class="num pass">6.76 AA</td><td class="num fail">2.41 ✗</td><td class="num pass">5.63 AA</td><td class="num pass">5.07 AA</td><td class="num fail">1.32 ✗</td></tr>
+              <tr><td>Pátina</td><td class="num pass">7.90 AA</td><td class="num fail">2.06 ✗</td><td class="num pass">6.57 AA</td><td class="num pass">5.92 AA</td><td class="num fail">1.13 ✗</td></tr>
+              <tr><td>Plano</td><td class="num pass">9.10 AA</td><td class="num fail">1.79 ✗</td><td class="num pass">7.57 AA</td><td class="num pass">6.82 AA</td><td class="num fail">1.02 ✗</td></tr>
+              <tr><td>Cal</td><td class="num fail">1.33 ✗</td><td class="num pass">12.22 AA</td><td class="num fail">1.11 ✗</td><td class="num">—</td><td class="num pass">6.70 AA</td></tr>
+              <tr><td>Amarillo Cochez</td><td class="num fail">1.20 ✗</td><td class="num pass">13.57 AA</td><td class="num">—</td><td class="num fail">1.11 ✗</td><td class="num pass">7.44 AA</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 class="block-title">Proporción</h3>
+        <div class="grid g3">
+          <div class="ficha">
+            <p class="label">Registro editorial</p>
+            <h4>Cal domina · amarillo firma</h4>
+            <p>60% Cal o fotografía · 30% Negro · 10% Amarillo. El amarillo aparece solo en la pastilla, en la junta o en un dato. Nunca como fondo de composición.</p>
+          </div>
+          <div class="ficha">
+            <p class="label">Registro táctico</p>
+            <h4>Amarillo domina · negro estructura</h4>
+            <p>Se invierte: 60% Amarillo · 30% Negro · 10% blanco o material. Es el territorio histórico de Cochez y aquí el amarillo sí manda.</p>
+          </div>
+          <div class="ficha">
+            <p class="label">Material</p>
+            <h4>Un solo color por pieza</h4>
+            <p>Óxido, Pátina y Plano nunca conviven en una misma pieza. Uno por pieza, determinado por la categoría de acabado. En piezas multicategoría se usa Cal o Negro.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nota">
+        <p class="label">Requiere aprobación de cliente</p>
+        <p>El Manual de Marca es explícito: «No introducir colores secundarios sin aprobación del cliente», y muestra el rojo como ejemplo prohibido. Óxido es un rojo desaturado y va a ser el punto de fricción de esta propuesta. El argumento a sostener es que <strong>ninguno de los cinco toca el logotipo</strong>: la pastilla se mantiene siempre amarilla con wordmark negro y descriptor completo. Los materiales viven en el fondo y en la señalética de categoría, jerárquicamente por debajo de la marca.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     04 — TIPOGRAFÍA
+     ============================================================ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-ref">04 / TIPOGRAFÍA</p>
+      <div>
+        <h2 class="sec-title headline">Una familia, tres anchos</h2>
+        <p class="sec-intro">Helvetica Neue LT Std haciendo todo el trabajo, tal como manda el manual.</p>
+      </div>
+    </div>
+
+    <div class="sec-body">
+      <div class="block">
+        <p>El manual pide Helvetica Neue LT Std «en la mayor forma posible para generar identidad de marca», con condensadas como pesos predominantes. El sistema no agrega ninguna familia: usa la variación de <strong>ancho</strong> como recurso expresivo, que es exactamente para lo que se diseñó esta familia. Condensada grita, normal habla, extendida ordena.</p>
+      </div>
+
+      <div class="block">
+        <h3 class="block-title">Escala</h3>
+
+        <div class="type-row">
+          <div class="type-spec">
+            <span class="n">Palabra</span>
+            <span class="d">87 Extra Black Cond<br>Tracking −3.5% · Line 0.78<br>Caja alta</span>
+          </div>
+          <div class="type-demo">
+            <p class="display" style="font-size:clamp(2.6rem,8.5vw,5.6rem);letter-spacing:-.035em;line-height:.78;">Aguanta</p>
+          </div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-spec">
+            <span class="n">Apellido</span>
+            <span class="d">87 Extra Black Cond<br>0.42 × cuerpo de Palabra<br>Caja alta</span>
+          </div>
+          <div class="type-demo">
+            <p class="display" style="font-size:clamp(1.1rem,3.6vw,2.35rem);letter-spacing:-.02em;">Buco · Rantan · To'o · Fino · Uff</p>
+          </div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-spec">
+            <span class="n">Titular</span>
+            <span class="d">77 Bold Condensed<br>Tracking −1.2% · Line 0.94</span>
+          </div>
+          <div class="type-demo">
+            <p class="headline" style="font-size:clamp(1.4rem,3.4vw,2.2rem);">Todo gran acabado empieza por una buena base</p>
+          </div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-spec">
+            <span class="n">Bajada</span>
+            <span class="d">47 Light Condensed<br>Tracking 0 · Line 1.18<br>Caja baja</span>
+          </div>
+          <div class="type-demo">
+            <p style="font-family:var(--f-display);font-stretch:condensed;font-weight:300;font-size:clamp(1.15rem,2.3vw,1.6rem);line-height:1.18;max-width:30ch;">Instalación profesional de lo que compres, con la red de profesionales más grande de Panamá.</p>
+          </div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-spec">
+            <span class="n">Texto</span>
+            <span class="d">55 Roman · ancho normal<br>Line 1.55 · máx. 66 caracteres</span>
+          </div>
+          <div class="type-demo">
+            <p style="font-size:.98rem;">La condensada no se usa para leer. Todo texto corrido de más de dos líneas va en ancho normal: bases legales, fichas de producto, cuerpo de email, descripciones de e-commerce.</p>
+          </div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-spec">
+            <span class="n">Ficha</span>
+            <span class="d">45 Light · ancho normal<br>Tracking +2% · 8/10 pt</span>
+          </div>
+          <div class="type-demo">
+            <p style="font-size:.76rem;color:var(--ink-muted);letter-spacing:.02em;max-width:48ch;">Porcelanato rectificado 60×60 cm, acabado mate antideslizante. Ref. 4471-092. Precio por m². Instalación disponible vía MiPRO. Consulta disponibilidad por sucursal.</p>
+          </div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-spec">
+            <span class="n">Precio</span>
+            <span class="d">87 Extra Black Cond<br>Cifras tabulares<br>Nunca menor a 0.5 × Palabra</span>
+          </div>
+          <div class="type-demo">
+            <p class="display" style="font-size:clamp(2rem,6vw,3.6rem);font-variant-numeric:tabular-nums;">$19<sup>97</sup> <span style="font-weight:700;font-size:.34em;letter-spacing:.06em;vertical-align:.62em;">m²</span></p>
+          </div>
+        </div>
+
+        <div class="type-row">
+          <div class="type-spec">
+            <span class="n">Etiqueta</span>
+            <span class="d">65 Medium · ancho normal<br>Tracking +14% · Caja alta</span>
+          </div>
+          <div class="type-demo">
+            <p class="label" style="font-size:.78rem;">Feria de Acabados · 4 al 20 de septiembre · Todas las sucursales</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 class="block-title">Reglas</h3>
+        <div class="grid g2">
+          <div class="ficha">
+            <h4>La palabra siempre en Extra Black Condensed</h4>
+            <p>AGUANTA no cambia de peso jamás. Es el único elemento del sistema con peso fijo. Si el espacio no alcanza, se recorta o se sangra — nunca se aligera.</p>
+          </div>
+          <div class="ficha">
+            <h4>El precio comparte tipografía con la palabra</h4>
+            <p>Mismo corte, mismo peso, cifras tabulares. Es lo que une el registro editorial con el táctico y evita que la pieza de precio parezca de otra campaña.</p>
+          </div>
+          <div class="ficha">
+            <h4>Nunca condensada bajo 14 px / 10 pt</h4>
+            <p>Por debajo de ese cuerpo la condensada pierde legibilidad. Ficha, legal y cuerpo van en ancho normal, siempre.</p>
+          </div>
+          <div class="ficha">
+            <h4>Sin oblicuas ni versalitas falsas</h4>
+            <p>La familia trae oblicuas reales para cada corte. No se usa la inclinación sintética del software ni se simulan versalitas con reducción de caja alta.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nota">
+        <p class="label">Decisión pendiente · licencia digital</p>
+        <p>Los archivos entregados son <code>.otf</code> y <code>.ttf</code> de escritorio. Esa licencia <strong>no cubre webfont</strong>, y el journey incluye web, app, CRM y email. Hay tres caminos y conviene resolverlo antes de producir digital:</p>
+        <p><strong>1 · Licenciar webfont</strong> — Helvetica Now Display Condensed vía Monotype o Adobe Fonts. Es la opción fiel y la recomendada si el presupuesto de campaña lo permite.<br>
+        <strong>2 · Sustituta libre</strong> — Archivo Narrow o Barlow Condensed para digital, manteniendo Helvetica Neue en ATL y print. Riesgo: el corte Extra Black Condensed no tiene equivalente exacto y AGUANTA perdería fuerza justo donde más se repite.<br>
+        <strong>3 · Palabra como vector</strong> — AGUANTA se produce siempre como SVG desde el corte real, y solo el texto de apoyo usa una sustituta. Es la solución de compromiso más segura: la firma del sistema nunca se degrada y el costo de licencia se evita.</p>
+        <p>Recomendación: <strong>camino 3 como piso, camino 1 como objetivo.</strong></p>
+      </div>
+
+      <div class="nota">
+        <p class="label">Nota de render de este documento</p>
+        <p>Esta página llama a Helvetica Neue por stack de sistema. En un Mac con la familia instalada — la que entregaste — se ve con los cortes reales. En otros equipos cae a Arial Narrow o Helvetica y las condensadas se aproximan. Las muestras tipográficas de arriba son indicativas de jerarquía y proporción, no pruebas de impresión.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     05 — LOCKUP (interactivo)
+     ============================================================ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-ref">05 / LOCKUP</p>
+      <div>
+        <h2 class="sec-title headline">Construcción del lockup</h2>
+        <p class="sec-intro">La gramática modular, armable. Cambia el apellido y la categoría para ver cómo se recompone.</p>
+      </div>
+    </div>
+
+    <div class="sec-body">
+      <div class="lockup-tool">
+        <div class="lockup-stage" id="stage">
+          <span class="lk-badge">Cochez</span>
+          <p class="lk-word" id="lkA">Aguan—</p>
+          <p class="lk-word lk-2" id="lkB">Ta buco</p>
+          <div class="lk-rule" id="lkRule"></div>
+          <p class="lk-claim" id="lkClaim">Todo gran acabado empieza por una buena base.</p>
+        </div>
+
+        <div class="grid g2">
+          <div class="ctrl-group">
+            <p class="label">Apellido</p>
+            <div class="ctrl-row" id="ctrlApellido" role="group" aria-label="Apellido del lockup"></div>
+          </div>
+          <div class="ctrl-group">
+            <p class="label">Categoría · color material</p>
+            <div class="ctrl-row" id="ctrlCat" role="group" aria-label="Categoría de acabado"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 class="block-title">Reglas de construcción</h3>
+        <div class="grid g2">
+          <div class="ficha">
+            <p class="label">Corte</p>
+            <h4>El guión es obligatorio y silábico</h4>
+            <p>AGUAN— / TA. Siempre ese corte, nunca otro. El guión es una raya em del mismo grosor que la junta, no el guión tipográfico corto. Es la firma que hace reconocible al sistema a cinco metros.</p>
+          </div>
+          <div class="ficha">
+            <p class="label">Sangría</p>
+            <h4>La segunda línea entra</h4>
+            <p>La línea que arranca con TA entra un módulo respecto de la primera. Esa sangría es lo que produce la sensación de peldaño, de pieza apoyada sobre otra.</p>
+          </div>
+          <div class="ficha">
+            <p class="label">Apellido</p>
+            <h4>Va pegado, no debajo</h4>
+            <p>El apellido continúa en la misma línea de TA, con un espacio de palabra. Nunca en una tercera línea: eso rompe el bloque y convierte la firma en lista.</p>
+          </div>
+          <div class="ficha">
+            <p class="label">Excepción</p>
+            <h4>Sin corte solo en horizontal extremo</h4>
+            <p>En formatos muy apaisados — banner 970×90, valla panorámica, cintillo de PDV — la palabra va en una sola línea sin guión. Es la única excepción admitida.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 class="block-title">Diccionario modular</h3>
+        <div class="tbl-scroll">
+          <table>
+            <caption>Cada apellido está asignado a un beneficio. No se usa un apellido fuera de su territorio: es lo que mantiene el sistema legible campaña tras campaña.</caption>
+            <thead><tr><th>Lockup</th><th>Territorio</th><th>Claim de apoyo</th></tr></thead>
+            <tbody>
+              <tr><td>Aguanta To'o</td><td>CMF · financiamiento</td><td>Paga fácil, a cuotas y sin abono inicial.</td></tr>
+              <tr><td>Aguanta Rantan</td><td>Acabados · durabilidad</td><td>Acabados hechos para verse bien hoy y dentro de diez años.</td></tr>
+              <tr><td>Aguanta Buco</td><td>Variedad de producto</td><td>Todo gran acabado empieza por una buena base.</td></tr>
+              <tr><td>Aguanta Fino</td><td>MiPRO · instalación</td><td>Instalación profesional de lo que compres.</td></tr>
+              <tr><td>Aguanta Demasiado</td><td>Surtido · disponibilidad</td><td>Encuentra el acabado que imagines, aquí.</td></tr>
+              <tr><td>Aguanta Uff</td><td>Promoción · precio</td><td>Reservado para el pico promocional de la Feria.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     06 — GRILLA
+     ============================================================ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-ref">06 / GRILLA</p>
+      <div>
+        <h2 class="sec-title headline">La junta</h2>
+        <p class="sec-intro">Una feria de acabados se compone como se instala un piso: por módulo y por junta.</p>
+      </div>
+    </div>
+
+    <div class="sec-body">
+      <div class="block">
+        <p>El sistema de composición no usa una retícula de columnas abstracta. Usa la lógica de instalación de un acabado: <strong>módulos que se apoyan sobre juntas</strong>. La junta es una regla negra de grosor fijo que atraviesa la pieza de sangre a sangre. Todo se apoya en ella. Nada flota entre dos juntas.</p>
+      </div>
+
+      <div class="grid g2">
+        <div class="ficha">
+          <p class="label">Módulo</p>
+          <h4>Base 8 · retícula de 12</h4>
+          <p>Unidad base de 8 px en digital, y su equivalente proporcional en print. Doce columnas en formatos apaisados, seis en verticales, cuatro en cuadrados. El margen exterior siempre equivale a una columna completa.</p>
+        </div>
+        <div class="ficha">
+          <p class="label">Junta</p>
+          <h4>Grosor proporcional al formato</h4>
+          <p>2 px en digital estándar, 4 px en gran formato digital, 1.5 mm en print, 3 cm en OOH. Se calcula como 1/240 del lado mayor de la pieza y se redondea al valor producible más cercano.</p>
+        </div>
+        <div class="ficha">
+          <p class="label">Apoyo</p>
+          <h4>Todo se apoya, nada flota</h4>
+          <p>Titular, precio, pastilla y ficha se alinean a una junta por su base. Es lo que traduce el principio «la palabra sostiene» a una regla de diagramación verificable.</p>
+        </div>
+        <div class="ficha">
+          <p class="label">Sangrado</p>
+          <h4>La palabra sale del cuadro</h4>
+          <p>En registro editorial AGUANTA se corta por al menos un borde. Sangrar no es un accidente de composición: es lo que dice que la palabra es más grande que la pieza.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 class="block-title">Formatos maestros</h3>
+        <div class="tbl-scroll">
+          <table>
+            <caption>Se diagraman estos siete y todo lo demás se deriva. Evita rediseñar por formato.</caption>
+            <thead><tr><th>Formato</th><th>Medida</th><th>Conducta</th><th>Junta</th></tr></thead>
+            <tbody>
+              <tr><td>Valla / OOH</td><td>Panorámico 3:1</td><td>Estructura, sin corte</td><td>3 cm</td></tr>
+              <tr><td>Mupi / paleta</td><td>Vertical 1:2</td><td>Estructura, con corte</td><td>1.5 cm</td></tr>
+              <tr><td>Prensa / revista</td><td>Página completa</td><td>Estructura editorial</td><td>1.5 mm</td></tr>
+              <tr><td>Feed social</td><td>4:5</td><td>Estructura o Marco</td><td>4 px</td></tr>
+              <tr><td>Story / reel</td><td>9:16</td><td>Voz</td><td>4 px</td></tr>
+              <tr><td>Banner display</td><td>970×90 · 300×250</td><td>Marco</td><td>2 px</td></tr>
+              <tr><td>PDV · cenefa</td><td>Cintillo horizontal</td><td>Marco, sin corte</td><td>2 cm</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     07 — REGISTROS
+     ============================================================ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-ref">07 / REGISTROS</p>
+      <div>
+        <h2 class="sec-title headline">Editorial y táctico</h2>
+        <p class="sec-intro">Cómo conviven el aire de las referencias y el precio que Cochez necesita mover.</p>
+      </div>
+    </div>
+
+    <div class="sec-body">
+      <div class="grid g2">
+        <div class="registro">
+          <p class="label">Registro A</p>
+          <h4>Editorial</h4>
+          <p style="font-size:.92rem;color:var(--ink-muted);">Eleva la categoría. Construye el significado de AGUANTA antes de pedir nada. Es lo que las referencias piden y lo que Cochez nunca ha hecho.</p>
+          <ul>
+            <li><strong>Conducta:</strong> Estructura o Voz</li>
+            <li><strong>Color:</strong> Cal o fotografía dominante, amarillo solo como firma</li>
+            <li><strong>Foto:</strong> ambiente completo, luz natural, espacio habitado</li>
+            <li><strong>Copy:</strong> el lockup y un claim. Sin precio, o precio en ficha al pie</li>
+            <li><strong>Dónde:</strong> teaser, OOH de lanzamiento, prensa, video héroe, portada de feed</li>
+            <li><strong>Proporción del plan:</strong> ~35% de las piezas</li>
+          </ul>
+        </div>
+        <div class="registro">
+          <p class="label">Registro B</p>
+          <h4>Táctico</h4>
+          <p style="font-size:.92rem;color:var(--ink-muted);">Convierte. Hereda el territorio histórico de Cochez y lo ordena con la gramática nueva, para que no parezca otra campaña.</p>
+          <ul>
+            <li><strong>Conducta:</strong> Marco</li>
+            <li><strong>Color:</strong> amarillo dominante, negro estructural</li>
+            <li><strong>Foto:</strong> producto recortado admitido, sobre plano de color</li>
+            <li><strong>Copy:</strong> lockup + beneficio + precio + condición CMF</li>
+            <li><strong>Dónde:</strong> performance, feed promocional, PDV, catálogo, e-commerce</li>
+            <li><strong>Proporción del plan:</strong> ~65% de las piezas</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 class="block-title">Lo que los mantiene unidos</h3>
+        <p>Un registro editorial y uno táctico se separan solo si no comparten anclas. Estas cinco son obligatorias en ambos y son las que hacen que la campaña se lea como una sola:</p>
+        <div class="grid g3">
+          <div class="ficha"><p class="label">Ancla 01</p><h4>El corte AGUAN— / TA</h4><p>Idéntico en los dos registros, sin excepción de peso ni de tracking.</p></div>
+          <div class="ficha"><p class="label">Ancla 02</p><h4>La junta</h4><p>Misma proporción respecto del formato, mismo negro, siempre a sangre.</p></div>
+          <div class="ficha"><p class="label">Ancla 03</p><h4>El precio en Extra Black Cond</h4><p>El número usa la tipografía de la palabra. Une el catálogo con el manifiesto.</p></div>
+          <div class="ficha"><p class="label">Ancla 04</p><h4>La pastilla intacta</h4><p>Amarilla, wordmark negro, descriptor completo. Mismo tamaño relativo y misma posición en la retícula.</p></div>
+          <div class="ficha"><p class="label">Ancla 05</p><h4>El color de categoría</h4><p>Un porcelanato es Óxido en la valla editorial y en el banner de precio. El color no cambia de registro a registro.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     08 — FOTOGRAFÍA
+     ============================================================ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-ref">08 / FOTOGRAFÍA</p>
+      <div>
+        <h2 class="sec-title headline">Espacios habitados</h2>
+        <p class="sec-intro">Dirección de foto y video, derivada del guion aprobado.</p>
+      </div>
+    </div>
+
+    <div class="sec-body">
+      <div class="grid g2">
+        <div class="ficha">
+          <p class="label">Encuadre</p>
+          <h4>El zoom out es la gramática</h4>
+          <p>El guion del video héroe abre cerrado sobre un detalle de acabado y abre hasta descubrir el ambiente completo con la palabra integrada. La gráfica fija toma el mismo movimiento congelado: encuadre amplio, la palabra ya presente en el espacio, un detalle de acabado en primer plano que la ocluye parcialmente.</p>
+        </div>
+        <div class="ficha">
+          <p class="label">Luz</p>
+          <h4>Natural, lateral, de tarde</h4>
+          <p>Luz de ventana con dirección clara, sombras largas y definidas. Las sombras son las que dan volumen al acabado y las que permiten que la palabra parezca estar físicamente en la pared. Nada de luz plana de catálogo.</p>
+        </div>
+        <div class="ficha">
+          <p class="label">Casting de espacio</p>
+          <h4>Panamá real, no render</h4>
+          <p>Apartamentos y casas panameñas reconocibles, no interiorismo escandinavo genérico. Se admiten y se buscan señales de uso: una silla corrida, un vaso sobre el tope, una planta. El espacio se ve vivido porque el argumento es que el acabado aguanta la vida real.</p>
+        </div>
+        <div class="ficha">
+          <p class="label">Integración de la palabra</p>
+          <h4>Oclusión, no superposición</h4>
+          <p>Al menos un elemento real del espacio pasa por delante de la palabra. Sin oclusión el efecto se cae y la pieza vuelve a ser un rótulo sobre una foto. Es el detalle de producción más importante y el más fácil de perder en adaptación.</p>
+        </div>
+        <div class="ficha">
+          <p class="label">Color de escena</p>
+          <h4>La escena aporta el material</h4>
+          <p>El color material de la pieza sale del acabado fotografiado, no se impone. Se selecciona el espacio en función del color de categoría que le toca, o se corrige en post hacia ese tono.</p>
+        </div>
+        <div class="ficha">
+          <p class="label">Producto recortado</p>
+          <h4>Solo en registro táctico</h4>
+          <p>Recorte limpio sobre plano de color, sombra de contacto suave y real. Nunca sombra proyectada falsa ni degradado radial detrás del producto.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     09 — JOURNEY
+     ============================================================ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-ref">09 / JOURNEY</p>
+      <div>
+        <h2 class="sec-title headline">Cómo vive la campaña</h2>
+        <p class="sec-intro">Seis fases, de la intriga a la postventa. Cada una con su conducta, su registro y sus piezas.</p>
+      </div>
+    </div>
+
+    <div class="sec-body">
+      <div class="block">
+        <div class="fase">
+          <p class="fase-n">F1 · Intriga</p>
+          <div>
+            <h4>Aguanta, sin explicar</h4>
+            <p class="fase-desc">Dos semanas antes. Solo la palabra, ocluida en un espacio, sin logo visible salvo la pastilla al pie. Nadie sabe de qué se trata. Explota que «aguanta» ya es lenguaje cotidiano panameño: la calle completa la frase sola.</p>
+          </div>
+          <div class="fase-piezas">
+            <span class="pz key">Conducta: Estructura</span><span class="pz">Registro editorial</span>
+            <span class="pz">Vallas sin marca</span><span class="pz">Mupis</span><span class="pz">Feed 4:5</span>
+            <span class="pz">Stories</span><span class="pz">Sonido de locución en radio</span>
+          </div>
+        </div>
+
+        <div class="fase">
+          <p class="fase-n">F2 · Lanzamiento</p>
+          <div>
+            <h4>La palabra se revela y se abre en apellidos</h4>
+            <p class="fase-desc">Sale el video héroe con el zoom out y la locución alargada. La misma semana entran los seis lockups modulares, cada uno atado a su beneficio. Es el único momento del plan en que se ven los seis juntos.</p>
+          </div>
+          <div class="fase-piezas">
+            <span class="pz key">Conducta: Estructura</span><span class="pz">Registro editorial</span>
+            <span class="pz">Video héroe TV / OLV</span><span class="pz">OOH masivo</span><span class="pz">Prensa página completa</span>
+            <span class="pz">Carrusel de apellidos</span><span class="pz">Landing de Feria</span>
+          </div>
+        </div>
+
+        <div class="fase">
+          <p class="fase-n">F3 · Conversión</p>
+          <div>
+            <h4>Aguanta con precio</h4>
+            <p class="fase-desc">El grueso del plan. Cada apellido se activa con su oferta concreta. Aquí el amarillo pasa a dominar y la palabra se convierte en marco que sostiene el número. El territorio natural de Cochez, ordenado con la gramática nueva.</p>
+          </div>
+          <div class="fase-piezas">
+            <span class="pz key">Conducta: Marco</span><span class="pz">Registro táctico</span>
+            <span class="pz">Display y performance</span><span class="pz">Feed promocional</span><span class="pz">Email CRM</span>
+            <span class="pz">Landing por categoría</span><span class="pz">Ficha e-commerce</span><span class="pz">Encarte</span>
+          </div>
+        </div>
+
+        <div class="fase">
+          <p class="fase-n">F4 · Tienda</p>
+          <div>
+            <h4>La palabra ordena el piso de venta</h4>
+            <p class="fase-desc">En sucursal el sistema hace trabajo de señalética: el color material identifica la zona de acabado y la palabra funciona como wayfinding. Aguanta el paso lleva a pisos; aguanta el agua lleva a baño. El cliente navega la tienda con el mismo lenguaje del anuncio.</p>
+          </div>
+          <div class="fase-piezas">
+            <span class="pz key">Conducta: Marco</span><span class="pz">Registro táctico</span>
+            <span class="pz">Cenefas de góndola</span><span class="pz">Colgantes de zona</span><span class="pz">Exhibidores</span>
+            <span class="pz">Vinilo de piso</span><span class="pz">Talonario de precio</span><span class="pz">Uniforme de asesor</span>
+          </div>
+        </div>
+
+        <div class="fase">
+          <p class="fase-n">F5 · Feria</p>
+          <div>
+            <h4>La palabra se vuelve física</h4>
+            <p class="fase-desc">En el evento el principio se cumple literalmente: AGUANTA construida en material real —porcelanato, madera, perfilería— sosteniendo algo. Un arco de entrada que se apoya en las letras, una banca hecha con la palabra. Es la pieza fotografiable de la Feria y el activo social de la fase.</p>
+          </div>
+          <div class="fase-piezas">
+            <span class="pz key">Conducta: Estructura</span><span class="pz">Registro editorial</span>
+            <span class="pz">Instalación de entrada</span><span class="pz">Ambientaciones por categoría</span><span class="pz">Señalética direccional</span>
+            <span class="pz">Photo opportunity</span><span class="pz">Charlas RedPro</span><span class="pz">Merch</span>
+          </div>
+        </div>
+
+        <div class="fase">
+          <p class="fase-n">F6 · Postventa</p>
+          <div>
+            <h4>Aguanta se vuelve promesa de servicio</h4>
+            <p class="fase-desc">Terminada la Feria la plataforma sobrevive en servicio: la instalación aguanta, la garantía aguanta, el financiamiento aguanta. Es lo que convierte AGUANTA de campaña estacional en activo de marca y lo que justifica la arquitectura multicampaña.</p>
+          </div>
+          <div class="fase-piezas">
+            <span class="pz key">Conducta: Voz</span><span class="pz">Ambos registros</span>
+            <span class="pz">Confirmación de compra</span><span class="pz">Agenda de instalación MiPRO</span><span class="pz">Estado de cuenta CMF</span>
+            <span class="pz">Comunicación RedPro</span><span class="pz">Notificación de app</span><span class="pz">Garantía extendida</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nota">
+        <p class="label">Dos audiencias, un sistema</p>
+        <p>Cochez atiende al hogar y al profesional con la misma marca. AGUANTA funciona en los dos registros sin cambiar de gramática, solo de apellido y de prueba: al hogar se le argumenta con el ambiente terminado, al contratista de RedPro con la especificación, la disponibilidad y el volumen. <strong>Mismo lockup, misma junta, distinta evidencia.</strong> En piezas RedPro el registro es siempre táctico y el color por defecto es Plano.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     10 — TOKENS
+     ============================================================ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-ref">10 / TOKENS</p>
+      <div>
+        <h2 class="sec-title headline">Arquitectura multicampaña</h2>
+        <p class="sec-intro">Tres capas, para que la próxima campaña no obligue a rehacer el sistema.</p>
+      </div>
+    </div>
+
+    <div class="sec-body">
+      <div class="block">
+        <p>El encargo pide un sistema que sirva a más de una campaña. Eso se resuelve separando lo que es de la marca, lo que es de la campaña y lo que es del canal. Cada capa solo consume la de arriba: la campaña nunca redefine un token de marca, y el canal nunca inventa un color.</p>
+      </div>
+
+      <div class="grid g3">
+        <div class="tok">
+          <p class="label">Capa 1 · permanente</p>
+          <h4 class="tok-cap">Núcleo</h4>
+          <ul>
+            <li><code>core/amarillo</code> · #FFEE00</li>
+            <li><code>core/negro</code> · #231F20</li>
+            <li><code>core/blanco</code> · #FFFFFF</li>
+            <li><code>core/type/display</code> · HN 87 XBlack Cond</li>
+            <li><code>core/type/texto</code> · HN 55 Roman</li>
+            <li><code>core/logo/*</code> · pastilla y descriptor</li>
+          </ul>
+          <p style="font-size:.82rem;color:var(--ink-faint);">No se modifica nunca. Es el Manual de Marca traducido a variables.</p>
+        </div>
+
+        <div class="tok">
+          <p class="label">Capa 2 · rota por campaña</p>
+          <h4 class="tok-cap">Campaña</h4>
+          <ul>
+            <li><code>camp/material/oxido</code> · #9C3D24</li>
+            <li><code>camp/material/patina</code> · #3A5750</li>
+            <li><code>camp/material/plano</code> · #2E4A6B</li>
+            <li><code>camp/neutro/cal</code> · #E2DFD5</li>
+            <li><code>camp/neutro/grafito</code> · #494A46</li>
+            <li><code>camp/lockup/corte</code> · AGUAN— / TA</li>
+            <li><code>camp/junta/ratio</code> · 1/240 del lado mayor</li>
+          </ul>
+          <p style="font-size:.82rem;color:var(--ink-faint);">La próxima campaña sustituye esta capa entera y hereda el resto sin tocar nada.</p>
+        </div>
+
+        <div class="tok">
+          <p class="label">Capa 3 · por canal</p>
+          <h4 class="tok-cap">Superficie</h4>
+          <ul>
+            <li><code>surf/ooh/junta</code> · 3 cm</li>
+            <li><code>surf/print/junta</code> · 1.5 mm</li>
+            <li><code>surf/digital/junta</code> · 2 px</li>
+            <li><code>surf/*/escala</code> · multiplicador de cuerpo</li>
+            <li><code>surf/*/margen</code> · 1 columna</li>
+            <li><code>surf/digital/fallback</code> · sustituta web</li>
+          </ul>
+          <p style="font-size:.82rem;color:var(--ink-faint);">Solo resuelve producción. Nunca introduce color ni tipografía nueva.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 class="block-title">Tokens semánticos</h3>
+        <p>Sobre las tres capas van los alias que usa quien diseña. Se pide un rol, no un color — así el cambio de campaña es una sola sustitución.</p>
+        <div class="tbl-scroll">
+          <table>
+            <caption>Estos son los nombres que van a aparecer en la librería de Figma como variables.</caption>
+            <thead><tr><th>Alias</th><th>Rol</th><th>Resuelve a (AGUANTA)</th></tr></thead>
+            <tbody>
+              <tr><td><code>fondo/editorial</code></td><td>Lienzo del registro A</td><td>camp/neutro/cal</td></tr>
+              <tr><td><code>fondo/tactico</code></td><td>Lienzo del registro B</td><td>core/amarillo</td></tr>
+              <tr><td><code>fondo/categoria</code></td><td>Banda de categoría</td><td>camp/material/{cat}</td></tr>
+              <tr><td><code>tinta/principal</code></td><td>Palabra, titular</td><td>core/negro sobre claro · cal sobre oscuro</td></tr>
+              <tr><td><code>tinta/secundaria</code></td><td>Ficha, legal</td><td>camp/neutro/grafito</td></tr>
+              <tr><td><code>senal</code></td><td>Destaque, junta viva, dato</td><td>core/amarillo</td></tr>
+              <tr><td><code>estructura/junta</code></td><td>Regla de apoyo</td><td>core/negro · surf/{canal}/junta</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     11 — QUÉ SIGUE
+     ============================================================ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-ref">11 / SIGUIENTE</p>
+      <div>
+        <h2 class="sec-title headline">Qué sigue</h2>
+        <p class="sec-intro">Lo que hay que decidir y lo que hay que producir.</p>
+      </div>
+    </div>
+
+    <div class="sec-body">
+      <div class="grid g2">
+        <div class="ficha">
+          <p class="label">Decisión · cliente</p>
+          <h4>Aprobación de la paleta material</h4>
+          <p>Es el único punto que contradice el manual vigente. Sin esta aprobación el sistema funciona igual pero pierde la señalética de categoría y el registro editorial queda apoyado solo en Cal y fotografía.</p>
+        </div>
+        <div class="ficha">
+          <p class="label">Decisión · producción</p>
+          <h4>Licencia webfont</h4>
+          <p>Definir entre licenciar Helvetica Now Condensed, usar sustituta libre en digital, o producir AGUANTA siempre como vector. Bloquea el arranque de web, app y CRM.</p>
+        </div>
+        <div class="ficha">
+          <p class="label">Producción</p>
+          <h4>Librería de Figma</h4>
+          <p>Variables de las tres capas, estilos de texto de la escala completa, componentes de lockup con propiedad de apellido y de categoría, y los siete formatos maestros como plantillas.</p>
+        </div>
+        <div class="ficha">
+          <p class="label">Producción</p>
+          <h4>Los siete formatos maestros</h4>
+          <p>Diagramar uno de cada uno con contenido real de la Feria. Es lo que convierte este documento en un sistema verificable y lo que va a la reunión de aprobación.</p>
+        </div>
+        <div class="ficha">
+          <p class="label">Pendiente del guion</p>
+          <h4>Ajuste del video héroe</h4>
+          <p>El storyboard aportado marca «pendiente ajustar» en las cuatro escenas. La dirección de foto de la sección 08 es la base para cerrarlo.</p>
+        </div>
+        <div class="ficha">
+          <p class="label">Verificación</p>
+          <h4>Prueba de color impreso</h4>
+          <p>Los CMYK de la paleta material son conversiones aproximadas. Antes de cerrar OOH y encarte hay que sacar prueba física y ajustar contra Pantone Yellow 102 en el mismo pliego.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="label">AGUANTA · Sistema Gráfico de Campaña</p>
+    <p>Cochez y Cía, S.A. · Feria de Acabados 2026 · Documento de trabajo v1.0</p>
+    <p>Construido sobre el Manual de Marca Cochez, el PRD de Marca y Producto, la presentación de concepto aprobado y las 21 referencias de estilo aportadas. La paleta material y el sistema de lockup son propuesta nueva y están sujetos a aprobación de cliente.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Tema ---------- */
+  var btn = document.getElementById('themeBtn');
+  btn.addEventListener('click', function(){
+    var root = document.documentElement;
+    var cur = root.getAttribute('data-theme');
+    if(!cur){
+      cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    root.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+  });
+
+  /* ---------- Constructor de lockup ---------- */
+  var APELLIDOS = [
+    {k:'Buco',      claim:'Todo gran acabado empieza por una buena base.'},
+    {k:'Rantan',    claim:'Acabados hechos para verse bien hoy y dentro de diez años.'},
+    {k:"To'o",      claim:'Paga fácil, a cuotas y sin abono inicial.'},
+    {k:'Fino',      claim:'Instalación profesional de lo que compres.'},
+    {k:'Demasiado', claim:'Encuentra el acabado que imagines, aquí.'},
+    {k:'Uff',       claim:'Los precios de Feria que solo aguantan hasta el domingo.'}
+  ];
+
+  var CATS = [
+    {k:'Pisos',   bg:'#9C3D24', ink:'#E2DFD5', rule:'#FFEE00', name:'Óxido'},
+    {k:'Cocina',  bg:'#3A5750', ink:'#E2DFD5', rule:'#FFEE00', name:'Pátina'},
+    {k:'Baño',    bg:'#2E4A6B', ink:'#E2DFD5', rule:'#FFEE00', name:'Plano'},
+    {k:'Paredes', bg:'#E2DFD5', ink:'#231F20', rule:'#231F20', name:'Cal'},
+    {k:'Marca',   bg:'#231F20', ink:'#E2DFD5', rule:'#FFEE00', name:'Negro'}
+  ];
+
+  var state = {ap:0, cat:4};
+
+  var stage  = document.getElementById('stage');
+  var lkB    = document.getElementById('lkB');
+  var lkA    = document.getElementById('lkA');
+  var lkRule = document.getElementById('lkRule');
+  var lkClaim= document.getElementById('lkClaim');
+
+  function render(){
+    var a = APELLIDOS[state.ap];
+    var c = CATS[state.cat];
+    lkB.textContent   = 'Ta ' + a.k;
+    lkClaim.textContent = a.claim;
+    stage.style.background = c.bg;
+    lkA.style.color = c.ink;
+    lkB.style.color = c.ink;
+    lkClaim.style.color = c.ink;
+    lkRule.style.background = c.rule;
+    Array.prototype.forEach.call(
+      document.querySelectorAll('#ctrlApellido button'),
+      function(b,i){ b.setAttribute('aria-pressed', i === state.ap ? 'true':'false'); }
+    );
+    Array.prototype.forEach.call(
+      document.querySelectorAll('#ctrlCat button'),
+      function(b,i){ b.setAttribute('aria-pressed', i === state.cat ? 'true':'false'); }
+    );
+  }
+
+  function build(containerId, items, labelFn, onPick){
+    var host = document.getElementById(containerId);
+    items.forEach(function(item,i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.textContent = labelFn(item);
+      b.setAttribute('aria-pressed','false');
+      b.addEventListener('click', function(){ onPick(i); render(); });
+      host.appendChild(b);
+    });
+  }
+
+  build('ctrlApellido', APELLIDOS, function(x){ return x.k; }, function(i){ state.ap = i; });
+  build('ctrlCat', CATS, function(x){ return x.k + ' · ' + x.name; }, function(i){ state.cat = i; });
+
+  render();
+})();
+</script>
