@@ -435,7 +435,11 @@ td:first-child{color:var(--ink);font-weight:500;}
   font-size:clamp(2.6rem,10.5vw,7.2rem);
   margin:0;transition:color .32s ease;
 }
-.lockup-stage .lk-2{padding-left:clamp(18px,6vw,90px);}
+.lockup-stage .lk-2{
+  padding-left:clamp(18px,6vw,90px);
+  display:flex;align-items:baseline;gap:.12em;
+}
+.lockup-stage .lk-ap{font-size:.42em;letter-spacing:-.02em;}
 .lk-rule{height:8px;margin:clamp(10px,1.4vw,18px) 0;transition:background .32s ease;}
 .lk-claim{
   font-family:var(--f-body);font-weight:500;font-size:clamp(.76rem,1.15vw,.95rem);
@@ -901,10 +905,10 @@ button.opt:focus-visible,.theme-btn:focus-visible{outline:3px solid var(--cochez
         <div class="type-row">
           <div class="type-spec">
             <span class="n">Apellido</span>
-            <span class="d">87 Extra Black Cond<br>0.42 × cuerpo de Palabra<br>Caja alta</span>
+            <span class="d">87 Extra Black Cond<br>0.42 × cuerpo de Palabra<br>Alineado por línea de base</span>
           </div>
           <div class="type-demo">
-            <p class="display" style="font-size:clamp(1.1rem,3.6vw,2.35rem);letter-spacing:-.02em;">Buco · Rantan · To'o · Fino · Uff</p>
+            <p class="display" style="font-size:clamp(2.6rem,8.5vw,5.6rem);letter-spacing:-.035em;line-height:.78;display:flex;align-items:baseline;gap:.12em;flex-wrap:wrap;"><span>Ta</span><span style="font-size:.42em;">Demasiado</span></p>
           </div>
         </div>
 
@@ -1026,7 +1030,7 @@ button.opt:focus-visible,.theme-btn:focus-visible{outline:3px solid var(--cochez
         <div class="lockup-stage" id="stage">
           <span class="lk-badge">Cochez</span>
           <p class="lk-word" id="lkA">Aguan—</p>
-          <p class="lk-word lk-2" id="lkB">Ta buco</p>
+          <p class="lk-word lk-2" id="lkB"><span>Ta</span><span class="lk-ap" id="lkAp">Buco</span></p>
           <div class="lk-rule" id="lkRule"></div>
           <p class="lk-claim" id="lkClaim">Todo gran acabado empieza por una buena base.</p>
         </div>
@@ -1058,8 +1062,8 @@ button.opt:focus-visible,.theme-btn:focus-visible{outline:3px solid var(--cochez
           </div>
           <div class="ficha">
             <p class="label">Apellido</p>
-            <h4>Va pegado, no debajo</h4>
-            <p>El apellido continúa en la misma línea de TA, con un espacio de palabra. Nunca en una tercera línea: eso rompe el bloque y convierte la firma en lista.</p>
+            <h4>Misma línea, cuerpo contrastado</h4>
+            <p>El apellido continúa en la línea de TA, alineado por línea de base y a <strong>0.42 × el cuerpo de la palabra</strong>. Nunca en una tercera línea. El contraste de cuerpo no es decorativo: dice que AGUANTA es la constante y el apellido la variable — y es lo que permite que entre DEMASIADO sin recortarse.</p>
           </div>
           <div class="ficha">
             <p class="label">Excepción</p>
@@ -1475,9 +1479,14 @@ button.opt:focus-visible,.theme-btn:focus-visible{outline:3px solid var(--cochez
           <p>Definir entre licenciar Helvetica Now Condensed, usar sustituta libre en digital, o producir AGUANTA siempre como vector. Bloquea el arranque de web, app y CRM.</p>
         </div>
         <div class="ficha">
-          <p class="label">Producción</p>
+          <p class="label">Hecho</p>
           <h4>Librería de Figma</h4>
-          <p>Variables de las tres capas, estilos de texto de la escala completa, componentes de lockup con propiedad de apellido y de categoría, y los siete formatos maestros como plantillas.</p>
+          <p>Archivo creado con 4 colecciones, 27 variables aliaseadas, 8 estilos de texto y el componente de lockup con 5 variantes de categoría más propiedades de apellido y claim. Falta diagramar los siete formatos maestros.</p>
+        </div>
+        <div class="ficha">
+          <p class="label">Bloqueo · plan Figma</p>
+          <h4>Starter no publica librerías</h4>
+          <p>El plan actual limita a 3 páginas y 1 modo por colección, y no permite publicar el archivo como librería compartida. Hasta que suban a Professional el sistema funciona como archivo de trabajo, no como librería a la que el equipo se suscribe.</p>
         </div>
         <div class="ficha">
           <p class="label">Producción</p>
@@ -1544,6 +1553,7 @@ button.opt:focus-visible,.theme-btn:focus-visible{outline:3px solid var(--cochez
 
   var stage  = document.getElementById('stage');
   var lkB    = document.getElementById('lkB');
+  var lkAp   = document.getElementById('lkAp');
   var lkA    = document.getElementById('lkA');
   var lkRule = document.getElementById('lkRule');
   var lkClaim= document.getElementById('lkClaim');
@@ -1551,7 +1561,7 @@ button.opt:focus-visible,.theme-btn:focus-visible{outline:3px solid var(--cochez
   function render(){
     var a = APELLIDOS[state.ap];
     var c = CATS[state.cat];
-    lkB.textContent   = 'Ta ' + a.k;
+    lkAp.textContent  = a.k;
     lkClaim.textContent = a.claim;
     stage.style.background = c.bg;
     lkA.style.color = c.ink;
