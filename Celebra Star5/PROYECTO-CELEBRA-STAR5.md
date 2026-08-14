@@ -55,6 +55,8 @@ persona) · **sin foto del colaborador** (la tipografía es el hero) · el anive
 | Secciones | 7 bloques + agenda | 1 hero + mensaje + firma |
 | Protagonista | La noticia | **El nombre de la persona** |
 | Header | Bloque negro con logo y fecha | **El mismo bloque negro, sin fecha** |
+| Formato | Bandas a sangre, 640px llenos | **Paneles redondeados sobre marco blanco** |
+| Fondo del hero | Foto del mes | **Gradiente noise de marca** |
 | Frecuencia | Mensual, armado a mano | Automático por fecha |
 
 **El header es idéntico al del boletín** — bloque negro, franja fina de color arriba, logo
@@ -65,6 +67,14 @@ Lo que separa a las dos familias empieza justo después del header: **el hero**.
 boletín es una foto con titular; acá es color pleno o negro, sin imagen, con el nombre de
 la persona a 44px Georgia 900 como único protagonista. Eso, más lo corta que es la pieza,
 es toda la diferenciación que hace falta.
+
+**El marco blanco.** Los bloques dejaron de ser bandas a sangre: ahora son paneles con
+esquinas redondeadas flotando sobre blanco, con 20px de aire en los cuatro costados. El
+header y el hero forman un solo panel; el footer, otro. El blanco predomina y los paneles
+quedan como objetos.
+
+**El gradiente noise.** El hero ya no es color plano sino un gradiente de malla con grano,
+en la paleta de marca. Se generan como imagen — CSS no sirve para esto en email.
 
 > Una versión anterior usaba una franja arcoíris de 24px como gesto de celebración entre
 > header y hero. Se descartó al unificar el header con el del boletín.
@@ -82,6 +92,8 @@ Nomenclatura consistente con `SISTEMA-LAYOUTS.md`. Son reutilizables en el bolet
 | `P-FIRMA` | Tarjeta gris con acento de color a la izquierda (4px) | Cierre de ambas |
 | `L-SOLO` | Layout de pieza única centrada, sin columnas | Toda la familia |
 | `P-HEADER` | Bloque negro, logo blanco a la izquierda, hairline blanca de 1px | Cabecera de ambas piezas |
+| `P-PANEL` | Panel de esquinas redondeadas (20px) sobre marco blanco de 20px | Header+hero y footer |
+| `P-GRADIENT` | Fondo de gradiente noise: imagen + VML + respaldo sólido | Hero de ambas piezas |
 
 ---
 
@@ -91,14 +103,24 @@ Ambas plantillas se generan del **mismo esqueleto**: lo único que cambia es el 
 Eso es lo que las hace sistema y no dos diseños distintos.
 
 ```
-Franja arcoíris 6px
-Header NEGRO  ·  logo Star5 Connect blanco, a la izquierda
-Hairline blanca 1px
-HERO                                    <- unico bloque que cambia entre variantes
-Mensaje  ·  blanco  (apertura serif + 3 parrafos)
-Firma  ·  tarjeta gris con acento de color
-Footer  ·  negro, logo + redes + legal
-Franja arcoíris 4px
+marco blanco 20px
++--------------------------------------------------+  PANEL, radio 20px
+| Franja arcoíris 6px                              |
+| Header NEGRO · logo blanco a la izquierda        |
+| Hairline blanca 1px                              |
+| HERO · gradiente noise      <- lo unico que      |
+|                                cambia entre      |
+|                                variantes         |
++--------------------------------------------------+
+
+  Mensaje  ·  sobre blanco (apertura serif + 3 parrafos)
+  Firma    ·  tarjeta gris redondeada con acento
+
++--------------------------------------------------+  PANEL, radio 20px
+| Footer NEGRO · logo + redes + legal              |
+| Franja arcoíris 4px                              |
++--------------------------------------------------+
+marco blanco 20px
 ```
 
 **Bloques `mc:edit`:** `hero`, `mensaje`, `firma`. Todo editable en modo visual de
@@ -126,16 +148,44 @@ El fondo del hero se cambia entre los **seis colores oficiales de Star5**. Puede
 ciclo del mes — mismo orden de rueda que el boletín, así la pieza de cada mes **rima con el
 boletín de ese mes** — o quedarse fijo en uno todo el año.
 
-| Color | Fondo | Texto | Contraste | Mes del ciclo |
-|---|---|---|---|---|
-| Morado | `#7C109A` | Blanco | 8.76:1 | Ene · Jun · Nov |
-| Rosa | `#F04D98` | **Negro** | 6.19:1 | Feb · Jul · Dic |
-| Rojo | `#E00034` | Blanco | 4.98:1 | Mar · Ago |
-| Naranja | `#E98300` | **Negro** | 7.67:1 | Abr · Sep |
-| Amarillo | `#FCD900` | **Negro** | 14.99:1 | May · Oct |
-| Negro | `#040000` | Blanco | 20.89:1 | Alternativa sobria |
+| Gradiente | Archivo | Respaldo | Texto | Peor contraste | Mes del ciclo |
+|---|---|---|---|---|---|
+| Morado | `hero-gradient-morado.jpg` | `#872A9D` | Blanco | 5.41:1 | Ene · Jun · Nov |
+| Rosa | `hero-gradient-rosa.jpg` | `#C9668F` | **Negro** | 5.07:1 | Feb · Jul · Dic |
+| Rojo | `hero-gradient-rojo.jpg` | `#A32446` | Blanco | 5.58:1 | Mar · Ago |
+| Naranja | `hero-gradient-naranja.jpg` | `#D89C52` | **Negro** | 5.37:1 | Abr · Sep |
+| Amarillo | `hero-gradient-amarillo.jpg` | `#ECD259` | **Negro** | 8.71:1 | May · Oct |
+| Negro | `hero-gradient-negro.jpg` | `#310A2A` | Blanco | 12.30:1 | Aniversario y alternativa sobria |
 
-**La plantilla se entrega en morado.**
+**"Peor contraste" no es un promedio.** Es el píxel menos favorable de toda la franja donde
+cae el texto, medido sobre la imagen final ya con grano. Un gradiente que promedia bien
+puede reprobar en una esquina; por eso se mide el mínimo.
+
+### Cómo se generan
+
+Los gradientes salen de un script, no a mano, para que se puedan regenerar y volver a
+verificar. Técnica: glows radiales sobre una base — aditivos en las variantes oscuras,
+sustractivos sobre blanco en las claras — con **domain warping** (el campo de coordenadas
+se deforma con ruido de baja frecuencia antes de medir la distancia a cada blob, que es lo
+que rompe la forma circular), desaturación al 66% y grano fino de luma y croma.
+
+Tres cosas que se ajustaron probando:
+
+- **La frecuencia del warping tiene que ser baja.** Con ruido de frecuencia alta el
+  resultado se vuelve nublado y moteado, no orgánico.
+- **Cada variante lleva su propia semilla.** Con una sola, las seis repiten la misma
+  silueta — y una semilla concreta puede formar una figura reconocible sin querer.
+- **El grano se queda moderado.** Mailchimp re-comprime las imágenes: mucho grano se
+  vuelve blotchy, pero nada de grano produce banding en los degradados suaves.
+
+Después el script aplica **compresión de luminancia**: una curva asintótica que empuja cada
+píxel del lado correcto del umbral escalando el RGB de forma proporcional. Se eligió eso en
+vez de un velo negro o blanco encima, que habría apagado el color. Al final hay una pasada
+exacta por bisección, porque la aproximación del exponente sRGB se queda corta en colores
+muy saturados — fue lo que dejaba rosa en 4.27:1.
+
+**La plantilla se entrega en morado.** Cada gradiente trae su color de respaldo, que
+es lo que se ve si el cliente bloquea imágenes.
 
 > La misma tabla está copiada como comentario dentro de `celebra-cumpleanos.html`, arriba
 > del hero, para que el archivo se explique solo sin tener que abrir este doc.
@@ -402,8 +452,12 @@ grep -o 'mc:edit="[^"]*"' celebra-cumpleanos.html
 
 ## 12. Placeholders a reemplazar
 
-**No queda ninguno.** Las dos piezas están completas: `grep -c '\[URL-CDN'` da 0 en ambas
-y todas las imágenes apuntan a `mcusercontent.com`.
+Quedan **3 por pieza**, todos la misma URL de gradiente (va en `background`, en el `style`
+y en el VML). Los badges y los logos ya están cableados.
+
+| Placeholder | Qué va |
+|---|---|
+| `[URL-CDN-GRAD-MORADO]` … `-NEGRO` | URL del gradiente, después de subirlo al content studio |
 
 ### Inventario de imágenes por pieza
 
@@ -411,11 +465,12 @@ Base del CDN: `https://mcusercontent.com/e598ccd5eddc011cbe96be124/images/`
 
 | Uso | Medida (attr) | ID |
 |---|---|---|
-| Logo del header (sobre negro) | 173×49 | `7f0cb00e-3f3f-f87b-ec4c-8dd7d888b7d8` |
-| Logo del footer (sobre negro) | 134×38 | `7f0cb00e-…` (mismo asset, servido más chico) |
+| Logo del header (sobre negro) | 150×42 | `7f0cb00e-3f3f-f87b-ec4c-8dd7d888b7d8` |
+| Logo del footer (sobre negro) | 126×35 | `7f0cb00e-…` (mismo asset, servido más chico) |
+| Gradiente del hero | 1120×720 | **por subir** — 6 archivos, ver §5 |
 | Badge de aniversario | 240 × auto | sale con el de 5 años, ver tabla §6 |
 
-Cumpleaños = 2 imágenes (el mismo logo dos veces). Aniversario = 3 (las 2 anteriores + el badge).
+Cumpleaños = 3 imágenes (logo ×2 + gradiente). Aniversario = 4 (las 3 anteriores + el badge).
 
 > ⚠️ **Un solo logo, sin verificar.** Se usa `7f0cb00e` en los dos lugares, asumiendo que es
 > la versión de tinta blanca (así está documentada en el boletín: *"oscuro / footer"*). No

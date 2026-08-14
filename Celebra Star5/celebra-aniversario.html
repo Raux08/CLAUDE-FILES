@@ -1,5 +1,5 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,6 +7,7 @@
 <meta name="supported-color-schemes" content="light dark" />
 <title>&#161;Feliz aniversario! &#8212; Star5</title>
 <!--[if mso]>
+<xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml>
 <style type="text/css">
  body,table,td,p,a,span{font-family:Arial,Helvetica,sans-serif !important;}
 </style>
@@ -21,16 +22,17 @@
  /* ---- RESPONSIVE ---- */
  @media only screen and (max-width:620px){
    .w640{width:100% !important; max-width:100% !important;}
-   .px{padding-left:24px !important; padding-right:24px !important;}
-   .stack{display:block !important; width:100% !important; max-width:100% !important;}
+   .mx{padding-left:12px !important; padding-right:12px !important;}
+   .pad{padding-left:22px !important; padding-right:22px !important;}
+   .tx{padding-left:34px !important; padding-right:34px !important;}
    .name-xl{font-size:34px !important; line-height:38px !important;}
    .hero-pad{padding-top:40px !important; padding-bottom:40px !important;}
-   .badge{width:180px !important; max-width:180px !important;}
+   .badge{width:170px !important; max-width:170px !important;}
  }
 
  /* ---- DARK MODE ----
-    Regla del sistema: el HERO no se invierte nunca (su fondo es color de marca por
-    diseno). Solo se adaptan las zonas blancas y grises. */
+    El hero no se invierte nunca: su fondo es una imagen de marca. Solo se
+    adaptan las zonas blancas y grises. */
  @media (prefers-color-scheme: dark){
    .dm-bg{background-color:#0F0F0F !important;}
    .dm-card{background-color:#1A1A1A !important;}
@@ -53,70 +55,92 @@ Gracias por ser parte de nuestra historia.
 
 <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" class="w640" style="width:640px; max-width:640px; border-collapse:collapse;">
 
-  <!-- ============ FRANJA ARCOIRIS SUPERIOR (6px) ============ -->
+  <!-- margen blanco superior -->
+  <tr><td height="20" style="height:20px; line-height:20px; font-size:0;">&#160;</td></tr>
+
+  <!-- ==================================================================
+       PANEL SUPERIOR - franja + header + hero, como una sola unidad
+       redondeada. border-radius no existe en Outlook de escritorio: ahi el
+       panel sale cuadrado y todo lo demas se mantiene igual.
+       ================================================================== -->
   <tr>
-    <td style="padding:0;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+    <td class="mx" style="padding:0 20px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate; border-radius:20px;">
+
+      <!-- franja arcoiris 6px -->
       <tr>
-        <td width="20%" height="6" bgcolor="#7C109A" style="height:6px; line-height:6px; font-size:0; background-color:#7C109A;">&#160;</td>
+        <td style="padding:0;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">
+      <tr>
+        <td width="20%" height="6" bgcolor="#7C109A" style="height:6px; line-height:6px; font-size:0; background-color:#7C109A; border-radius:20px 0 0 0;">&#160;</td>
         <td width="20%" height="6" bgcolor="#F04D98" style="height:6px; line-height:6px; font-size:0; background-color:#F04D98;">&#160;</td>
         <td width="20%" height="6" bgcolor="#E00034" style="height:6px; line-height:6px; font-size:0; background-color:#E00034;">&#160;</td>
         <td width="20%" height="6" bgcolor="#E98300" style="height:6px; line-height:6px; font-size:0; background-color:#E98300;">&#160;</td>
-        <td width="20%" height="6" bgcolor="#FCD900" style="height:6px; line-height:6px; font-size:0; background-color:#FCD900;">&#160;</td>
+        <td width="20%" height="6" bgcolor="#FCD900" style="height:6px; line-height:6px; font-size:0; background-color:#FCD900; border-radius:0 20px 0 0;">&#160;</td>
       </tr>
       </table>
+        </td>
+      </tr>
+
+      <!-- header negro, logo blanco a la izquierda -->
+      <tr>
+        <td align="left" bgcolor="#040000" class="pad" style="background-color:#040000; padding:24px 36px 24px 36px;">
+          <img src="https://mcusercontent.com/e598ccd5eddc011cbe96be124/images/7f0cb00e-3f3f-f87b-ec4c-8dd7d888b7d8.png" width="150" height="42" alt="Star5 Connect" style="display:block; width:150px; height:42px; border:0;" />
+        </td>
+      </tr>
+
+      <!-- hairline blanca -->
+      <tr>
+        <td height="1" bgcolor="#FFFFFF" style="height:1px; line-height:1px; font-size:0; background-color:#FFFFFF;">&#160;</td>
+      </tr>
+
+  <!-- ============ HERO - gradiente noise ============
+       Fondo: imagen + VML (Outlook) + #310A2A solido si las imagenes
+       estan bloqueadas. El texto vive en una tabla anidada para que el bloque
+       mc:edit no contenga el VML: si Mailchimp reescribe el bloque al editarlo
+       en visual, el fondo no se pierde. -->
+  <tr>
+    <td background="[URL-CDN-GRAD-NEGRO]" bgcolor="#310A2A" class="hero-cell" style="background-image:url('[URL-CDN-GRAD-NEGRO]'); background-position:center center; background-size:cover; background-repeat:no-repeat; background-color:#310A2A; border-radius:0 0 20px 20px;">
+      <!--[if gte mso 9]>
+      <v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px; height:520px;">
+      <v:fill type="frame" src="[URL-CDN-GRAD-NEGRO]" color="#310A2A" />
+      <v:textbox inset="0,0,0,0">
+      <![endif]-->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+      <tr>
+        <td align="center" mc:edit="hero" class="pad hero-pad" style="padding:52px 36px 52px 36px;">
+          <p style="margin:0 0 26px 0; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:14px; font-weight:bold; letter-spacing:3px; text-transform:uppercase; color:#FFFFFF;">
+            Hoy celebramos tu historia
+          </p>
+
+          <!-- BADGE - se cambia en el editor VISUAL de Mailchimp segun el hito.
+               Los 8 badges (5 a 40) ya estan en el content studio de la cuenta. -->
+          <img class="badge" src="https://mcusercontent.com/e598ccd5eddc011cbe96be124/images/cd292d01-1e52-8d1b-1d61-1cbd1d645903.png" width="220" alt="Insignia de aniversario en Star5" style="display:block; width:220px; max-width:220px; height:auto; border:0; margin:0 auto 26px auto;" />
+
+          <p style="margin:0 0 6px 0; font-family:Georgia,'Times New Roman',Times,serif; font-size:22px; line-height:28px; color:#FFFFFF;">
+            &#161;Feliz aniversario,
+          </p>
+
+          <p class="name-xl" style="margin:0; font-family:Georgia,'Times New Roman',Times,serif; font-size:44px; line-height:48px; font-weight:900; word-wrap:break-word; color:#FFFFFF;">
+            *|IF:FNAME|**|FNAME|**|ELSE:|*equipo*|END:IF|*! &#127881;
+          </p>
+        </td>
+      </tr>
+      </table>
+      <!--[if gte mso 9]>
+      </v:textbox>
+      </v:rect>
+      <![endif]-->
     </td>
   </tr>
 
-  <!-- ============ HEADER ============
-       Mismo bloque que el boletin: fondo negro, logo blanco a la izquierda,
-       franja fina de color arriba y hairline blanca abajo. Sin fecha ni eyebrow:
-       eso es del boletin, no de las felicitaciones.
-       NO cambia en dark mode - el bloque ya es oscuro por diseno, asi que no
-       lleva par logo-light / logo-dark. Solo se usa la version blanca del logo. -->
-  <tr>
-    <td align="left" bgcolor="#040000" class="px" style="background-color:#040000; padding:26px 40px 26px 40px;">
-      <img src="https://mcusercontent.com/e598ccd5eddc011cbe96be124/images/7f0cb00e-3f3f-f87b-ec4c-8dd7d888b7d8.png" width="173" height="49" alt="Star5 Connect" style="display:block; width:173px; height:49px; border:0;" />
-    </td>
-  </tr>
-
-  <!-- ============ HAIRLINE BLANCA (1px) ============
-       Cierra el bloque del header y lo separa del hero. -->
-  <tr>
-    <td height="1" bgcolor="#FFFFFF" style="height:1px; line-height:1px; font-size:0; background-color:#FFFFFF;">&#160;</td>
-  </tr>
-
-  <!-- ============ HERO - P-BADGE + P-NOMBRE ============
-       Fondo negro fijo: el hito es institucional, no estacional.
-       El badge va con height:auto - regla de arte del sistema: NUNCA se recorta.
-       EL BLOQUE DEL BADGE ES BORRABLE: va en anios quinquenales (5 a 40) y se
-       elimina en los demas anios. El hero aguanta sin el porque el nombre es el hero. -->
-  <tr>
-    <td align="center" bgcolor="#040000" mc:edit="hero" class="px hero-pad" style="background-color:#040000; padding:50px 40px 50px 40px;">
-
-      <p style="margin:0 0 28px 0; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:14px; font-weight:bold; letter-spacing:3px; text-transform:uppercase; color:#FFFFFF;">
-        Hoy celebramos tu historia
-      </p>
-
-      <!-- BADGE - se cambia en el editor VISUAL de Mailchimp segun el hito.
-           Los 8 badges (5 a 40) ya estan en el content studio de la cuenta.
-           Si cambias el badge, ajusta tambien el alt si quieres precision. -->
-      <img class="badge" src="https://mcusercontent.com/e598ccd5eddc011cbe96be124/images/cd292d01-1e52-8d1b-1d61-1cbd1d645903.png" width="240" alt="Insignia de aniversario en Star5" style="display:block; width:240px; max-width:240px; height:auto; border:0; margin:0 auto 30px auto;" />
-
-      <p style="margin:0 0 6px 0; font-family:Georgia,'Times New Roman',Times,serif; font-size:22px; line-height:28px; color:#FFFFFF;">
-        &#161;Feliz aniversario,
-      </p>
-
-      <p class="name-xl" style="margin:0; font-family:Georgia,'Times New Roman',Times,serif; font-size:44px; line-height:48px; font-weight:900; word-wrap:break-word; color:#FFFFFF;">
-        *|IF:FNAME|**|FNAME|**|ELSE:|*equipo*|END:IF|*! &#127881;
-      </p>
-
+      </table>
     </td>
   </tr>
 
   <!-- ============ MENSAJE ============ -->
   <tr>
-    <td bgcolor="#FFFFFF" mc:edit="mensaje" class="px dm-bg" style="background-color:#FFFFFF; padding:44px 40px 8px 40px;">
+    <td bgcolor="#FFFFFF" mc:edit="mensaje" class="tx dm-bg" style="background-color:#FFFFFF; padding:40px 56px 8px 56px;">
 
       <p class="dm-text" style="margin:0 0 22px 0; font-family:Georgia,'Times New Roman',Times,serif; font-size:19px; line-height:29px; color:#040000;">
         Hoy tienes una raz&#243;n especial para celebrar: cumples un a&#241;o m&#225;s siendo parte de Star5, y queremos aprovechar este momento para reconocerlo contigo.
@@ -137,14 +161,14 @@ Gracias por ser parte de nuestra historia.
     </td>
   </tr>
 
-  <!-- ============ FIRMA - P-FIRMA ============ -->
+  <!-- ============ FIRMA ============ -->
   <tr>
-    <td bgcolor="#FFFFFF" class="px dm-bg" style="background-color:#FFFFFF; padding:24px 40px 44px 40px;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" mc:edit="firma" style="border-collapse:collapse;">
+    <td bgcolor="#FFFFFF" class="tx dm-bg" style="background-color:#FFFFFF; padding:18px 56px 36px 56px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" mc:edit="firma" style="border-collapse:separate; border-radius:14px;">
       <tr>
-        <!-- [4] ACENTO - mismo color que el fondo del hero -->
-        <td width="4" bgcolor="#E00034" style="width:4px; background-color:#E00034; font-size:0; line-height:0;">&#160;</td>
-        <td bgcolor="#F4F4F4" class="dm-card" style="background-color:#F4F4F4; padding:24px 26px 24px 26px;">
+        <!-- acento - mismo color que el respaldo del hero -->
+        <td width="4" bgcolor="#310A2A" style="width:4px; background-color:#310A2A; font-size:0; line-height:0; border-radius:14px 0 0 14px;">&#160;</td>
+        <td bgcolor="#F4F4F4" class="dm-card" style="background-color:#F4F4F4; padding:22px 24px 22px 24px; border-radius:0 14px 14px 0;">
           <p class="dm-text" style="margin:0 0 8px 0; font-family:Georgia,'Times New Roman',Times,serif; font-size:18px; line-height:27px; color:#040000;">
             &#161;Feliz aniversario! &#127881; Que sigamos creciendo, aprendiendo y celebrando muchos logros m&#225;s juntos. &#128640;
           </p>
@@ -157,51 +181,60 @@ Gracias por ser parte de nuestra historia.
     </td>
   </tr>
 
-  <!-- ============ FOOTER ============ -->
+  <!-- ============ PANEL FOOTER ============ -->
   <tr>
-    <td align="center" bgcolor="#040000" class="px" style="background-color:#040000; padding:34px 40px 30px 40px;">
-
-      <img src="https://mcusercontent.com/e598ccd5eddc011cbe96be124/images/7f0cb00e-3f3f-f87b-ec4c-8dd7d888b7d8.png" width="134" height="38" alt="Star5 Connect" style="display:block; width:134px; height:38px; border:0; margin:0 auto 20px auto;" />
-
-      <p style="margin:0 0 14px 0; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:20px; color:#B5B5B5;">
-        <a href="https://portal.star5.com.pa/" style="color:#B5B5B5; text-decoration:none;">Intranet</a>
-        &#160;&#183;&#160;
-        <a href="https://star5.com.pa/" style="color:#B5B5B5; text-decoration:none;">Web</a>
-        &#160;&#183;&#160;
-        <a href="https://www.behance.net/star5creative" style="color:#B5B5B5; text-decoration:none;">Behance</a>
-        &#160;&#183;&#160;
-        <a href="https://www.instagram.com/star5creative" style="color:#B5B5B5; text-decoration:none;">Instagram</a>
-        &#160;&#183;&#160;
-        <a href="https://www.linkedin.com/company/star-5-creative" style="color:#B5B5B5; text-decoration:none;">LinkedIn</a>
-      </p>
-
-      <p style="margin:0 0 14px 0; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:20px; color:#B5B5B5;">
-        <a href="mailto:gestionhumana@star5.com.pa" style="color:#B5B5B5; text-decoration:underline;">gestionhumana@star5.com.pa</a>
-      </p>
-
-      <p style="margin:0; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:18px; color:#8A8A8A;">
-        &#169; *|CURRENT_YEAR|* Star5. Comunicaci&#243;n interna.<br />
-        *|HTML:LIST_ADDRESS_HTML|*<br />
-        <a href="*|UNSUB|*" style="color:#8A8A8A; text-decoration:underline;">Dar de baja</a>
-      </p>
-
-    </td>
-  </tr>
-
-  <!-- ============ FRANJA ARCOIRIS INFERIOR (4px) ============ -->
-  <tr>
-    <td style="padding:0;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+    <td class="mx" style="padding:0 20px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate; border-radius:20px;">
       <tr>
-        <td width="20%" height="4" bgcolor="#7C109A" style="height:4px; line-height:4px; font-size:0; background-color:#7C109A;">&#160;</td>
+        <td align="center" bgcolor="#040000" class="pad" style="background-color:#040000; padding:32px 36px 28px 36px; border-radius:20px 20px 0 0;">
+
+          <img src="https://mcusercontent.com/e598ccd5eddc011cbe96be124/images/7f0cb00e-3f3f-f87b-ec4c-8dd7d888b7d8.png" width="126" height="35" alt="Star5 Connect" style="display:block; width:126px; height:35px; border:0; margin:0 auto 18px auto;" />
+
+          <p style="margin:0 0 13px 0; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:20px; color:#B5B5B5;">
+            <a href="https://portal.star5.com.pa/" style="color:#B5B5B5; text-decoration:none;">Intranet</a>
+            &#160;&#183;&#160;
+            <a href="https://star5.com.pa/" style="color:#B5B5B5; text-decoration:none;">Web</a>
+            &#160;&#183;&#160;
+            <a href="https://www.behance.net/star5creative" style="color:#B5B5B5; text-decoration:none;">Behance</a>
+            &#160;&#183;&#160;
+            <a href="https://www.instagram.com/star5creative" style="color:#B5B5B5; text-decoration:none;">Instagram</a>
+            &#160;&#183;&#160;
+            <a href="https://www.linkedin.com/company/star-5-creative" style="color:#B5B5B5; text-decoration:none;">LinkedIn</a>
+          </p>
+
+          <p style="margin:0 0 13px 0; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:20px; color:#B5B5B5;">
+            <a href="mailto:gestionhumana@star5.com.pa" style="color:#B5B5B5; text-decoration:underline;">gestionhumana@star5.com.pa</a>
+          </p>
+
+          <p style="margin:0; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:18px; color:#8A8A8A;">
+            &#169; *|CURRENT_YEAR|* Star5. Comunicaci&oacute;n interna.<br />
+            *|HTML:LIST_ADDRESS_HTML|*<br />
+            <a href="*|UNSUB|*" style="color:#8A8A8A; text-decoration:underline;">Dar de baja</a>
+          </p>
+
+        </td>
+      </tr>
+
+      <!-- franja arcoiris de cierre, dentro del panel -->
+      <tr>
+        <td style="padding:0;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">
+      <tr>
+        <td width="20%" height="4" bgcolor="#7C109A" style="height:4px; line-height:4px; font-size:0; background-color:#7C109A; border-radius:0 0 0 20px;">&#160;</td>
         <td width="20%" height="4" bgcolor="#F04D98" style="height:4px; line-height:4px; font-size:0; background-color:#F04D98;">&#160;</td>
         <td width="20%" height="4" bgcolor="#E00034" style="height:4px; line-height:4px; font-size:0; background-color:#E00034;">&#160;</td>
         <td width="20%" height="4" bgcolor="#E98300" style="height:4px; line-height:4px; font-size:0; background-color:#E98300;">&#160;</td>
-        <td width="20%" height="4" bgcolor="#FCD900" style="height:4px; line-height:4px; font-size:0; background-color:#FCD900;">&#160;</td>
+        <td width="20%" height="4" bgcolor="#FCD900" style="height:4px; line-height:4px; font-size:0; background-color:#FCD900; border-radius:0 0 20px 0;">&#160;</td>
+      </tr>
+      </table>
+        </td>
       </tr>
       </table>
     </td>
   </tr>
+
+  <!-- margen blanco inferior -->
+  <tr><td height="20" style="height:20px; line-height:20px; font-size:0;">&#160;</td></tr>
 
 </table>
 
