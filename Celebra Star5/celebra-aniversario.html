@@ -25,7 +25,6 @@
    .stack{display:block !important; width:100% !important; max-width:100% !important;}
    .name-xl{font-size:34px !important; line-height:38px !important;}
    .hero-pad{padding-top:40px !important; padding-bottom:40px !important;}
-   .band-xl{height:18px !important; line-height:18px !important;}
    .badge{width:180px !important; max-width:180px !important;}
  }
 
@@ -37,8 +36,6 @@
    .dm-card{background-color:#1A1A1A !important;}
    .dm-text{color:#EDEDED !important;}
    .dm-muted{color:#B5B5B5 !important;}
-   .logo-light{display:none !important;}
-   .logo-dark{display:block !important;}
  }
 </style>
 </head>
@@ -71,36 +68,22 @@ Gracias por ser parte de nuestra historia.
     </td>
   </tr>
 
-  <!-- ============ HEADER ============ -->
+  <!-- ============ HEADER ============
+       Mismo bloque que el boletin: fondo negro, logo blanco a la izquierda,
+       franja fina de color arriba y hairline blanca abajo. Sin fecha ni eyebrow:
+       eso es del boletin, no de las felicitaciones.
+       NO cambia en dark mode - el bloque ya es oscuro por diseno, asi que no
+       lleva par logo-light / logo-dark. Solo se usa la version blanca del logo. -->
   <tr>
-    <td align="center" bgcolor="#FFFFFF" class="px dm-bg" style="background-color:#FFFFFF; padding:26px 40px 24px 40px;">
-      <img class="logo-light" src="https://mcusercontent.com/e598ccd5eddc011cbe96be124/images/b9105f27-1d43-4adb-025c-09cf805d229b.png" width="173" height="49" alt="Star5 Connect" style="display:block; width:173px; height:49px; border:0;" />
-      <!--[if !mso]><!-->
-      <img class="logo-dark" src="https://mcusercontent.com/e598ccd5eddc011cbe96be124/images/7f0cb00e-3f3f-f87b-ec4c-8dd7d888b7d8.png" width="173" height="49" alt="Star5 Connect" style="display:none; width:173px; height:49px; border:0;" />
-      <!--<![endif]-->
+    <td align="left" bgcolor="#040000" class="px" style="background-color:#040000; padding:26px 40px 26px 40px;">
+      <img src="https://mcusercontent.com/e598ccd5eddc011cbe96be124/images/7f0cb00e-3f3f-f87b-ec4c-8dd7d888b7d8.png" width="173" height="49" alt="Star5 Connect" style="display:block; width:173px; height:49px; border:0;" />
     </td>
   </tr>
 
-  <!-- ============ FRANJA ARCOIRIS XL (24px) - elemento protagonista ============ -->
+  <!-- ============ HAIRLINE BLANCA (1px) ============
+       Cierra el bloque del header y lo separa del hero. -->
   <tr>
-    <td style="padding:0;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
-      <tr>
-        <td width="20%" height="24" bgcolor="#7C109A" class="band-xl" style="height:24px; line-height:24px; font-size:0; background-color:#7C109A;">&#160;</td>
-        <td width="20%" height="24" bgcolor="#F04D98" class="band-xl" style="height:24px; line-height:24px; font-size:0; background-color:#F04D98;">&#160;</td>
-        <td width="20%" height="24" bgcolor="#E00034" class="band-xl" style="height:24px; line-height:24px; font-size:0; background-color:#E00034;">&#160;</td>
-        <td width="20%" height="24" bgcolor="#E98300" class="band-xl" style="height:24px; line-height:24px; font-size:0; background-color:#E98300;">&#160;</td>
-        <td width="20%" height="24" bgcolor="#FCD900" class="band-xl" style="height:24px; line-height:24px; font-size:0; background-color:#FCD900;">&#160;</td>
-      </tr>
-      </table>
-    </td>
-  </tr>
-
-  <!-- ============ RESPIRO 6px ============
-       No es decorativo: si el color del hero coincide con un segmento de la franja XL,
-       ese segmento se traga dentro del hero. Este respiro mantiene los 5 legibles. -->
-  <tr>
-    <td height="6" bgcolor="#FFFFFF" class="dm-bg" style="height:6px; line-height:6px; font-size:0; background-color:#FFFFFF;">&#160;</td>
+    <td height="1" bgcolor="#FFFFFF" style="height:1px; line-height:1px; font-size:0; background-color:#FFFFFF;">&#160;</td>
   </tr>
 
   <!-- ============ HERO - P-BADGE + P-NOMBRE ============

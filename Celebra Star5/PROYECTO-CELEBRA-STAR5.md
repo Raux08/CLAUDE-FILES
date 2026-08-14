@@ -54,12 +54,20 @@ persona) · **sin foto del colaborador** (la tipografía es el hero) · el anive
 | Intención | Lectura / informar | Celebrar a una persona |
 | Secciones | 7 bloques + agenda | 1 hero + mensaje + firma |
 | Protagonista | La noticia | **El nombre de la persona** |
-| Franja arcoíris | Remate (6px / 4px) | **Elemento protagónico (XL, 24px)** |
+| Header | Bloque negro con logo y fecha | **El mismo bloque negro, sin fecha** |
 | Frecuencia | Mensual, armado a mano | Automático por fecha |
 
-La jugada de diseño que separa las dos familias: **la franja arcoíris crece a 24px y se
-convierte en el gesto de celebración**, funcionando como transición entre el header blanco
-y el hero. Es reconociblemente Star5 sin repetir la arquitectura del boletín.
+**El header es idéntico al del boletín** — bloque negro, franja fina de color arriba, logo
+blanco a la izquierda, hairline blanca abajo — menos la fecha, que es propia del boletín.
+Esa continuidad es deliberada: la pieza tiene que leerse como Star5 desde el primer píxel.
+
+Lo que separa a las dos familias empieza justo después del header: **el hero**. En el
+boletín es una foto con titular; acá es color pleno o negro, sin imagen, con el nombre de
+la persona a 44px Georgia 900 como único protagonista. Eso, más lo corta que es la pieza,
+es toda la diferenciación que hace falta.
+
+> Una versión anterior usaba una franja arcoíris de 24px como gesto de celebración entre
+> header y hero. Se descartó al unificar el header con el del boletín.
 
 ---
 
@@ -73,7 +81,7 @@ Nomenclatura consistente con `SISTEMA-LAYOUTS.md`. Son reutilizables en el bolet
 | `P-BADGE` | Insignia PNG centrada, `height:auto`, nunca recortada | Hero aniversario |
 | `P-FIRMA` | Tarjeta gris con acento de color a la izquierda (4px) | Cierre de ambas |
 | `L-SOLO` | Layout de pieza única centrada, sin columnas | Toda la familia |
-| **Franja XL** | La franja arcoíris a 24px (18px en móvil) + respiro de 6px | Transición header → hero |
+| `P-HEADER` | Bloque negro, logo blanco a la izquierda, hairline blanca de 1px | Cabecera de ambas piezas |
 
 ---
 
@@ -84,9 +92,8 @@ Eso es lo que las hace sistema y no dos diseños distintos.
 
 ```
 Franja arcoíris 6px
-Header blanco  ·  logo Star5 Connect centrado
-Franja arcoíris XL 24px
-Respiro blanco 6px
+Header NEGRO  ·  logo Star5 Connect blanco, a la izquierda
+Hairline blanca 1px
 HERO                                    <- unico bloque que cambia entre variantes
 Mensaje  ·  blanco  (apertura serif + 3 parrafos)
 Firma  ·  tarjeta gris con acento de color
@@ -336,7 +343,8 @@ se paga solo.
 4. Ancho fijo 640px, responsive a ≤620px (`.px` baja a 24px, `.name-xl` a 34px).
 5. Dark mode con clases `dm-*`. **El hero nunca se invierte** — su fondo es color de marca
    por diseño, igual que la regla de Finde y las tarjetas de Vida en el boletín.
-6. Logos en par `logo-light` / `logo-dark`, el oscuro dentro de `<!--[if !mso]><!-->`.
+6. **Un solo logo**, siempre la versión blanca: header y footer son negros por diseño,
+   así que no hace falta el par `logo-light` / `logo-dark` del boletín.
 7. Editar en Mailchimp en **modo visual**, nunca pegando pseudocódigo en el editor de código.
 
 ### Corrección de contraste aplicada
@@ -388,18 +396,17 @@ Base del CDN: `https://mcusercontent.com/e598ccd5eddc011cbe96be124/images/`
 
 | Uso | Medida (attr) | ID |
 |---|---|---|
-| Logo header, modo claro (`logo-light`) | 173×49 | `b9105f27-1d43-4adb-025c-09cf805d229b` |
-| Logo header, dark mode (`logo-dark`) | 173×49 | `7f0cb00e-3f3f-f87b-ec4c-8dd7d888b7d8` |
-| Logo footer (sobre negro) | 134×38 | `7f0cb00e-…` (mismo asset, servido más chico) |
+| Logo del header (sobre negro) | 173×49 | `7f0cb00e-3f3f-f87b-ec4c-8dd7d888b7d8` |
+| Logo del footer (sobre negro) | 134×38 | `7f0cb00e-…` (mismo asset, servido más chico) |
 | Badge de aniversario | 240 × auto | sale con el de 5 años, ver tabla §6 |
 
-Cumpleaños = 3 imágenes. Aniversario = 4 (las 3 anteriores + su badge).
+Cumpleaños = 2 imágenes (el mismo logo dos veces). Aniversario = 3 (las 2 anteriores + el badge).
 
-> ⚠️ **Mapeo de logos sin verificar.** Se asignaron según el uso documentado en el boletín
-> (`b9105f27` = header, `7f0cb00e` = oscuro / footer), no abriendo los archivos — el proxy
-> de red bloquea el CDN. Si están al revés, el síntoma es inmediato y obvio: logo invisible
-> en el header blanco y en el footer negro a la vez. Se arregla intercambiando los dos
-> valores en el generador.
+> ⚠️ **Un solo logo, sin verificar.** Se usa `7f0cb00e` en los dos lugares, asumiendo que es
+> la versión de tinta blanca (así está documentada en el boletín: *"oscuro / footer"*). No
+> se pudo abrir para confirmarlo — el proxy de red bloquea el CDN. Si resultara ser la
+> versión de tinta negra, el logo desaparecería en header y footer a la vez; se arregla
+> cambiando a `b9105f27-1d43-4adb-025c-09cf805d229b`.
 
 ---
 
@@ -424,7 +431,7 @@ imágenes en el CDN. Lo que queda es montaje y verificación visual en Mailchimp
 
 - [ ] Los badges se leen sobre el negro del hero (§6). Si no, hero a variante clara.
 - [ ] 240px es el ancho correcto para la proporción real de los badges (§6).
-- [ ] Los dos logos están en el rol correcto — claro en header, oscuro en footer (§12).
+- [ ] El logo blanco se ve en el header y el footer negros (§12).
 
 **Decisiones de montaje**
 
