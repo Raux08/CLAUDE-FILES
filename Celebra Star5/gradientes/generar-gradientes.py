@@ -32,6 +32,18 @@ AMARILLO = (0xFC, 0xD9, 0x00)
 # querer (la rosa daba algo parecido a un corazon).
 SEMILLAS = {"morado": 3, "rojo": 21, "negro": 47, "rosa": 64, "naranja": 88, "amarillo": 105}
 
+# --- Ajustes del set ---------------------------------------------------
+# SATURACION 1.0 = color pleno. Bajarlo apaga los gradientes: se probo a
+# 0.66 y quedaron opacos.
+# WARP en (0,0) desactiva la deformacion y deja los blooms radiales limpios.
+SATURACION = 1.0
+WARP = (0.0, 0.0)
+SUFIJO = ""
+import sys
+if "--warp" in sys.argv:
+    WARP = (0.105, 0.016)
+    SUFIJO = "-warp"
+
 # nombre -> (modo, base, [(color, cx, cy, radio, fuerza)], texto)
 VARIANTES = {
     "morado": ("oscuro", (0x0B, 0x01, 0x12), [
@@ -94,7 +106,7 @@ def campo(celdas, semilla, amp):
     return grande * amp
 
 
-def glows(modo, base, blobs, warp=(0.105, 0.016), semilla=3):
+def glows(modo, base, blobs, warp=None, semilla=3):
     ys, xs = np.mgrid[0:H, 0:W].astype(np.float32)
     xs /= W
     ys /= H
@@ -106,11 +118,10 @@ def glows(modo, base, blobs, warp=(0.105, 0.016), semilla=3):
     # La frecuencia tiene que ser BAJA: las referencias tienen formas grandes
     # apenas dobladas. Con celdas altas el resultado se vuelve nublado y
     # moteado, que es otra cosa.
-    a1, a2 = warp
-    dx = campo(2, semilla, a1) + campo(4, semilla + 100, a2)
-    dy = campo(2, semilla + 200, a1) + campo(4, semilla + 300, a2)
-    xs = xs + dx
-    ys = ys + dy
+    a1, a2 = WARP if warp is None else warp
+    if a1 or a2:
+        xs = xs + campo(2, semilla, a1) + campo(4, semilla + 100, a2)
+        ys = ys + campo(2, semilla + 200, a1) + campo(4, semilla + 300, a2)
 
     out = np.tile(np.array(base, np.float32), (H, W, 1))
 
@@ -131,7 +142,7 @@ def desaturar(img, s):
     return np.clip(g + (img - g) * s, 0, 255)
 
 
-def grano(img, sigma=5.5, semilla=11):
+def grano(img, sigma=7.5, semilla=11):
     """Grano fino: luma + una pizca de croma, que es lo que da el 'noise'."""
     rng = np.random.default_rng(semilla)
     luma = rng.normal(0.0, sigma, (H, W, 1)).astype(np.float32)
@@ -202,7 +213,7 @@ print("-" * 60)
 
 for nombre, (modo, base, blobs, texto) in VARIANTES.items():
     # Menos saturacion: los blooms a plena pureza salian electricos.
-    img = desaturar(glows(modo, base, blobs, semilla=SEMILLAS[nombre]), 0.66)
+    img = desaturar(glows(modo, base, blobs, semilla=SEMILLAS[nombre]), SATURACION)
     img = grano(img)
     # Techo / piso de luminancia: garantiza AA en todo el lienzo, no solo
     # en el promedio. Se aplica despues del grano para que ningun pico de
@@ -214,7 +225,7 @@ for nombre, (modo, base, blobs, texto) in VARIANTES.items():
         img = piso(img, 0.20)
         img = garantizar(img, (255, 255, 255), 0.205, "claro")  # negro >= 5.06:1
     Image.fromarray(img.astype(np.uint8)).save(
-        os.path.join(OUT, "hero-gradient-%s.jpg" % nombre), quality=90, optimize=True)
+        os.path.join(OUT, "hero-gradient-%s%s.jpg" % (nombre, SUFIJO)), quality=90, optimize=True)
 
     zona = img[int(H * 0.16):int(H * 0.90), int(W * 0.06):int(W * 0.94)]
     ratios = contraste(lum(zona), lum(np.array(texto, np.float32)))

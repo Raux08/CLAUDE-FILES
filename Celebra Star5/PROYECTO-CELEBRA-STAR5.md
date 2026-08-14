@@ -150,12 +150,12 @@ boletín de ese mes** — o quedarse fijo en uno todo el año.
 
 | Gradiente | Archivo | Respaldo | Texto | Peor contraste | Mes del ciclo |
 |---|---|---|---|---|---|
-| Morado | `hero-gradient-morado.jpg` | `#872A9D` | Blanco | 5.41:1 | Ene · Jun · Nov |
-| Rosa | `hero-gradient-rosa.jpg` | `#C9668F` | **Negro** | 5.07:1 | Feb · Jul · Dic |
-| Rojo | `hero-gradient-rojo.jpg` | `#A32446` | Blanco | 5.58:1 | Mar · Ago |
-| Naranja | `hero-gradient-naranja.jpg` | `#D89C52` | **Negro** | 5.37:1 | Abr · Sep |
-| Amarillo | `hero-gradient-amarillo.jpg` | `#ECD259` | **Negro** | 8.71:1 | May · Oct |
-| Negro | `hero-gradient-negro.jpg` | `#310A2A` | Blanco | 12.30:1 | Aniversario y alternativa sobria |
+| Morado | `hero-gradient-morado.jpg` | `#9E1BB5` | Blanco | 5.20:1 | Ene · Jun · Nov |
+| Rosa | `hero-gradient-rosa.jpg` | `#F0669F` | **Negro** | 5.07:1 | Feb · Jul · Dic |
+| Rojo | `hero-gradient-rojo.jpg` | `#BF1240` | Blanco | 5.39:1 | Mar · Ago |
+| Naranja | `hero-gradient-naranja.jpg` | `#F2932B` | **Negro** | 5.45:1 | Abr · Sep |
+| Amarillo | `hero-gradient-amarillo.jpg` | `#F9CC1D` | **Negro** | 8.11:1 | May · Oct |
+| Negro | `hero-gradient-negro.jpg` | `#41063A` | Blanco | 10.10:1 | Aniversario y alternativa sobria |
 
 **"Peor contraste" no es un promedio.** Es el píxel menos favorable de toda la franja donde
 cae el texto, medido sobre la imagen final ya con grano. Un gradiente que promedia bien
@@ -165,18 +165,20 @@ puede reprobar en una esquina; por eso se mide el mínimo.
 
 Los gradientes salen de un script, no a mano, para que se puedan regenerar y volver a
 verificar. Técnica: glows radiales sobre una base — aditivos en las variantes oscuras,
-sustractivos sobre blanco en las claras — con **domain warping** (el campo de coordenadas
-se deforma con ruido de baja frecuencia antes de medir la distancia a cada blob, que es lo
-que rompe la forma circular), desaturación al 66% y grano fino de luma y croma.
+sustractivos sobre blanco en las claras — a saturación plena, más grano fino de luma y
+croma.
 
-Tres cosas que se ajustaron probando:
+Dos cosas que se probaron y se descartaron:
 
-- **La frecuencia del warping tiene que ser baja.** Con ruido de frecuencia alta el
-  resultado se vuelve nublado y moteado, no orgánico.
-- **Cada variante lleva su propia semilla.** Con una sola, las seis repiten la misma
-  silueta — y una semilla concreta puede formar una figura reconocible sin querer.
-- **El grano se queda moderado.** Mailchimp re-comprime las imágenes: mucho grano se
-  vuelve blotchy, pero nada de grano produce banding en los degradados suaves.
+- **Desaturar al 66%:** los gradientes quedaron opacos. Se revirtió. El parámetro
+  `SATURACION` sigue en el script por si algún día hace falta bajarlo.
+- **Domain warping** (deformar el campo de coordenadas con ruido de baja frecuencia para
+  romper la forma circular): se descartó junto con la desaturación, aunque son
+  independientes. El script lo conserva tras `--warp` por si se quiere retomar; a
+  frecuencia alta el resultado se vuelve nublado, no orgánico.
+
+**El grano se queda moderado.** Mailchimp re-comprime las imágenes: mucho grano se vuelve
+blotchy, pero nada de grano produce banding en los degradados suaves.
 
 Después el script aplica **compresión de luminancia**: una curva asintótica que empuja cada
 píxel del lado correcto del umbral escalando el RGB de forma proporcional. Se eligió eso en
