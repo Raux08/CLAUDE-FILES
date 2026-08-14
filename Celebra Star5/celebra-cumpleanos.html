@@ -23,14 +23,14 @@
    .w640{width:100% !important; max-width:100% !important;}
    .px{padding-left:24px !important; padding-right:24px !important;}
    .stack{display:block !important; width:100% !important; max-width:100% !important;}
-   .name-xl{font-size:34px !important; line-height:36px !important;}
+   .name-xl{font-size:34px !important; line-height:38px !important;}
    .hero-pad{padding-top:40px !important; padding-bottom:40px !important;}
    .band-xl{height:18px !important; line-height:18px !important;}
  }
 
  /* ---- DARK MODE ----
     Regla del sistema: el HERO no se invierte nunca (su fondo es color de marca por
-    dise&#241;o). Solo se adaptan las zonas blancas / grises. */
+    diseno). Solo se adaptan las zonas blancas y grises. */
  @media (prefers-color-scheme: dark){
    .dm-bg{background-color:#0F0F0F !important;}
    .dm-card{background-color:#1A1A1A !important;}
@@ -45,7 +45,7 @@
 
 <!-- ============ PREVIEW TEXT (oculto) ============ -->
 <div style="display:none; font-size:1px; line-height:1px; max-height:0; max-width:0; opacity:0; overflow:hidden; mso-hide:all; color:#FFFFFF;">
-[PREVIEW TEXT &#8212; 60 a 90 caracteres]
+&#161;Que este nuevo a&#241;o venga con todo lo bueno que deseas y mucho m&#225;s!
 &#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;&#847;
 </div>
 
@@ -80,7 +80,7 @@
     </td>
   </tr>
 
-  <!-- ============ FRANJA ARCOIRIS XL (24px) &#8212; elemento protagonista ============ -->
+  <!-- ============ FRANJA ARCOIRIS XL (24px) - elemento protagonista ============ -->
   <tr>
     <td style="padding:0;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
@@ -96,45 +96,41 @@
   </tr>
 
   <!-- ============ RESPIRO 6px ============
-       No es decorativo: si el color del hero coincide con un segmento de la franja XL
-       (siempre pasa, porque el hero toma un color de la rueda), ese segmento se traga
-       dentro del hero. Este respiro mantiene la franja legible en los 5 colores. -->
+       No es decorativo: si el color del hero coincide con un segmento de la franja XL,
+       ese segmento se traga dentro del hero. Este respiro mantiene los 5 legibles. -->
   <tr>
     <td height="6" bgcolor="#FFFFFF" class="dm-bg" style="height:6px; line-height:6px; font-size:0; background-color:#FFFFFF;">&#160;</td>
   </tr>
 
-  <!-- ============ HERO &#8212; P-NOMBRE ============
-       COLOR DEL MES: cambiar SOLO los 3 valores marcados con [C1] (fondo),
-       [C2] (texto principal) y [C3] (texto secundario). Tabla en el doc maestro. -->
+  <!-- ============ HERO - P-NOMBRE ============
+       COLOR DEL MES: se cambian 4 cosas (ver doc maestro, seccion 5):
+       1) bgcolor + background-color de este <td>
+       2) los color: de los 4 textos de abajo
+       3) el bgcolor + background-color de la regla de 64x3
+       4) el acento de 4px del bloque FIRMA -->
   <tr>
     <td align="center" bgcolor="#7C109A" mc:edit="hero" class="px hero-pad" style="background-color:#7C109A; padding:54px 40px 54px 40px;">
-      <!-- [C1] fondo = #7C109A -->
 
-      <!-- eyebrow -->
       <p style="margin:0 0 18px 0; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:14px; font-weight:bold; letter-spacing:3px; text-transform:uppercase; color:#FFFFFF;">
-        [EYEBROW &#8212; ej. HOY ES TU D&#205;A]
+        Hoy celebramos contigo
       </p>
 
-      <!-- l&#237;nea de entrada -->
       <p style="margin:0 0 6px 0; font-family:Georgia,'Times New Roman',Times,serif; font-size:22px; line-height:28px; color:#FFFFFF;">
-        [L&#205;NEA DE ENTRADA &#8212; ej. Feliz cumplea&#241;os,]
+        &#161;Feliz cumplea&#241;os,
       </p>
 
-      <!-- NOMBRE (protagonista) -->
       <p class="name-xl" style="margin:0; font-family:Georgia,'Times New Roman',Times,serif; font-size:44px; line-height:48px; font-weight:900; word-wrap:break-word; color:#FFFFFF;">
-        *|IF:FNAME|**|FNAME|**|ELSE:|*[Nombre]*|END:IF|*
+        *|IF:FNAME|**|FNAME|**|ELSE:|*equipo*|END:IF|*! &#129395;
       </p>
 
-      <!-- regla corta -->
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="border-collapse:collapse; margin:24px auto 0 auto;">
       <tr>
         <td width="64" height="3" bgcolor="#FFFFFF" style="width:64px; height:3px; line-height:3px; font-size:0; background-color:#FFFFFF;">&#160;</td>
       </tr>
       </table>
 
-      <!-- cierre del hero -->
       <p style="margin:22px 0 0 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:22px; color:#FFFFFF;">
-        [L&#205;NEA DE CIERRE DEL HERO &#8212; una sola frase, m&#225;ximo 60 caracteres]
+        Hoy queremos hacer una pausa para celebrar algo muy especial: tu d&#237;a.
       </p>
 
     </td>
@@ -144,47 +140,41 @@
   <tr>
     <td bgcolor="#FFFFFF" mc:edit="mensaje" class="px dm-bg" style="background-color:#FFFFFF; padding:44px 40px 8px 40px;">
 
-      <p class="dm-text" style="margin:0 0 20px 0; font-family:Georgia,'Times New Roman',Times,serif; font-size:20px; line-height:30px; color:#040000;">
-        [APERTURA &#8212; 1 frase en serif, la que da el tono. 90 a 120 caracteres.]
+      <p class="dm-text" style="margin:0 0 22px 0; font-family:Georgia,'Times New Roman',Times,serif; font-size:19px; line-height:29px; color:#040000;">
+        Deseamos que este nuevo a&#241;o de vida llegue cargado de buenos momentos, nuevas experiencias, metas cumplidas y, sobre todo, muchas razones para sonre&#237;r y disfrutar junto a las personas que son importantes para ti.
       </p>
 
       <p class="dm-muted" style="margin:0 0 16px 0; font-family:Arial,Helvetica,sans-serif; font-size:15px; line-height:24px; color:#6B6B6B;">
-        [P&#193;RRAFO 1 &#8212; 200 a 280 caracteres.]
+        Gracias por ser parte de Star5 y por compartir con nosotros no solo tu talento y dedicaci&#243;n, sino tambi&#233;n esas peque&#241;as cosas que hacen especial el d&#237;a a d&#237;a cuando trabajamos en equipo.
       </p>
 
       <p class="dm-muted" style="margin:0 0 16px 0; font-family:Arial,Helvetica,sans-serif; font-size:15px; line-height:24px; color:#6B6B6B;">
-        [P&#193;RRAFO 2 &#8212; opcional, 200 a 280 caracteres. Si no va, borrar en Mailchimp.]
+        Esperamos que hoy recibas mucho cari&#241;o, buenos deseos y, por supuesto, que no falte una buena celebraci&#243;n.
+      </p>
+
+      <p class="dm-muted" style="margin:0 0 16px 0; font-family:Arial,Helvetica,sans-serif; font-size:15px; line-height:24px; color:#6B6B6B;">
+        &#161;Que este nuevo a&#241;o venga con todo lo bueno que deseas y mucho m&#225;s!
       </p>
 
     </td>
   </tr>
 
-  <!-- ============ FIRMA &#8212; P-FIRMA ============ -->
+  <!-- ============ FIRMA - P-FIRMA ============ -->
   <tr>
     <td bgcolor="#FFFFFF" class="px dm-bg" style="background-color:#FFFFFF; padding:24px 40px 44px 40px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" mc:edit="firma" style="border-collapse:collapse;">
       <tr>
-        <!-- acento de color: mismo [C1] del hero -->
         <td width="4" bgcolor="#7C109A" style="width:4px; background-color:#7C109A; font-size:0; line-height:0;">&#160;</td>
-        <td bgcolor="#F4F4F4" class="dm-card" style="background-color:#F4F4F4; padding:22px 24px 22px 24px;">
-          <p class="dm-text" style="margin:0 0 6px 0; font-family:Georgia,'Times New Roman',Times,serif; font-size:17px; line-height:24px; color:#040000;">
-            [FIRMA &#8212; ej. Con cari&#241;o, todo el equipo de Star5]
+        <td bgcolor="#F4F4F4" class="dm-card" style="background-color:#F4F4F4; padding:24px 26px 24px 26px;">
+          <p class="dm-text" style="margin:0 0 8px 0; font-family:Georgia,'Times New Roman',Times,serif; font-size:18px; line-height:27px; color:#040000;">
+            Disfruta much&#237;simo tu d&#237;a. &#161;Feliz cumplea&#241;os! &#127881;
           </p>
           <p class="dm-muted" style="margin:0; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:18px; letter-spacing:1px; text-transform:uppercase; color:#6B6B6B;">
-            [&#193;REA QUE FIRMA &#8212; ej. Gesti&#243;n Humana]
+            Equipo Star5
           </p>
         </td>
       </tr>
       </table>
-    </td>
-  </tr>
-
-  <!-- ============ ANTESALA (cierre de marca) ============ -->
-  <tr>
-    <td align="center" bgcolor="#040000" mc:edit="cierre" class="px" style="background-color:#040000; padding:38px 40px 38px 40px;">
-      <p style="margin:0; font-family:Georgia,'Times New Roman',Times,serif; font-size:19px; line-height:28px; font-style:italic; color:#FFFFFF;">
-        [FRASE DE CIERRE DE MARCA]
-      </p>
     </td>
   </tr>
 
