@@ -14,16 +14,28 @@ disparan solas por fecha. No hay trabajo mensual de armado como en el boletín.
 
 | Variante | Archivo | Trigger | Fondo del hero |
 |---|---|---|---|
-| **C-BDAY** — Cumpleaños | `celebra-cumpleanos.html` | Cumpleaños del contacto (nativo Mailchimp) | Color del mes (rueda de 5) |
+| **C-BDAY** — Cumpleaños | `celebra-cumpleanos-<gradiente>.html` (6) | Cumpleaños del contacto (nativo Mailchimp) | Color del mes (rueda de 5) |
 | **C-ANIV** — Aniversario | `celebra-aniversario.html` | Aniversario de fecha de ingreso | Negro `#040000` + badge PNG |
 
 ```
 Celebra Star5/
 ├── PROYECTO-CELEBRA-STAR5.md
-├── celebra-cumpleanos.html
-└── celebra-aniversario.html    # sale con el badge de 5; los otros 7 se
-                                # cambian desde el editor visual
+├── celebra-cumpleanos-morado.html      # un archivo por gradiente:
+├── celebra-cumpleanos-rosa.html        # el gradiente va cableado en tres
+├── celebra-cumpleanos-rojo.html        # lugares del HTML (background,
+├── celebra-cumpleanos-naranja.html     # style y VML), asi que no se puede
+├── celebra-cumpleanos-amarillo.html    # cambiar con un clic
+├── celebra-cumpleanos-negro.html
+├── celebra-aniversario.html            # badge de 5 por defecto; los otros
+│                                       # 7 SI se cambian en el visual
+└── gradientes/                         # los 6 JPG + el script generador
 ```
+
+**Por qué el gradiente lleva archivo propio y el badge no.** El badge es una sola
+etiqueta `<img>` dentro de un bloque `mc:edit`: se cambia con un clic en el editor visual.
+El gradiente aparece **tres veces** en cada pieza — `background`, `background-image` del
+`style` y el `src` del VML — y dos de esas no son editables desde el visual. Cambiarlo a
+mano invita justo al error de dejar una desincronizada.
 
 Las dos piezas se generan del **mismo esqueleto**: lo único que cambia entre ellas es el
 hero.
@@ -194,7 +206,7 @@ muy saturados — fue lo que dejaba rosa en 4.27:1.
 > como gradiente y no como fondo plano. Cada gradiente trae su color de respaldo, que
 es lo que se ve si el cliente bloquea imágenes.
 
-> La misma tabla está copiada como comentario dentro de `celebra-cumpleanos.html`, arriba
+> La misma tabla está copiada como comentario dentro de cada `celebra-cumpleanos-*.html`, arriba
 > del hero, para que el archivo se explique solo sin tener que abrir este doc.
 
 ### Contraste medido (WCAG, texto sobre el color de fondo)
@@ -431,7 +443,7 @@ boletín en el próximo ciclo.
 
 ```bash
 cd "Celebra Star5"
-ARCHIVOS="celebra-cumpleanos.html celebra-aniversario.html"
+ARCHIVOS="celebra-cumpleanos-*.html celebra-aniversario.html"
 
 # 1. Cero caracteres no-ASCII (debe dar 0 en todos):
 for f in $ARCHIVOS; do LC_ALL=C grep -c '[^[:print:][:space:]]' "$f"; done
@@ -443,7 +455,7 @@ grep -c 'email-assets' $ARCHIVOS
 grep -c '\[URL-CDN' $ARCHIVOS
 
 # 4. Bloques editables presentes (3 en cada una):
-grep -o 'mc:edit="[^"]*"' celebra-cumpleanos.html
+grep -o 'mc:edit="[^"]*"' celebra-cumpleanos-morado.html
 ```
 
 - [ ] ASCII = 0 · rutas locales = 0 · `[URL-CDN...]` = 0
@@ -495,8 +507,8 @@ Cumpleaños = 3 imágenes (logo ×2 + gradiente). Aniversario = 4 (las 3 anterio
 | Copy de ambas piezas | ✅ Cargado |
 | Badges (8 hitos, 5 a 40) | ✅ Cableados desde el CDN |
 | Logos (claro / oscuro / footer) | ✅ Cableados desde el CDN |
-| `celebra-cumpleanos.html` | ✅ Listo para pegar en Mailchimp |
-| `celebra-aniversario.html` | ✅ Lista para pegar en Mailchimp |
+| `celebra-cumpleanos-<gradiente>.html` (6) | ✅ Listas, faltan URLs de gradientes |
+| `celebra-aniversario.html` | ✅ Lista, faltan URLs de gradientes |
 | Journeys en Mailchimp | ⬜ Por montar |
 
 **Las dos piezas están completas.** Cero placeholders, cero rutas locales, todas las
