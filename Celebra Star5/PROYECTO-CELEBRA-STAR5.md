@@ -375,16 +375,27 @@ done
 
 ## 12. Placeholders a reemplazar
 
-Quedan **3 por archivo**, todos logos. Los badges ya están cableados.
+**No queda ninguno.** Los diez archivos están completos: `grep -c '\[URL-CDN'` da 0 en todos
+y todas las imágenes apuntan a `mcusercontent.com`.
 
-| Placeholder | Qué va | De dónde sale |
+### Inventario de imágenes por pieza
+
+Base del CDN: `https://mcusercontent.com/e598ccd5eddc011cbe96be124/images/`
+
+| Uso | Medida (attr) | ID |
 |---|---|---|
-| `[URL-CDN-LOGO-CLARO]` | Logo Star5 Connect claro 173×49 | Boletín, imagen `b9105f27-…` |
-| `[URL-CDN-LOGO-OSCURO]` | Logo oscuro 173×49 | Boletín, imagen `7f0cb00e-…` |
-| `[URL-CDN-LOGO-FOOTER]` | Logo footer 134×38 | Boletín, imagen `7f0cb00e-…` |
+| Logo header, modo claro (`logo-light`) | 173×49 | `b9105f27-1d43-4adb-025c-09cf805d229b` |
+| Logo header, dark mode (`logo-dark`) | 173×49 | `7f0cb00e-3f3f-f87b-ec4c-8dd7d888b7d8` |
+| Logo footer (sobre negro) | 134×38 | `7f0cb00e-…` (mismo asset, servido más chico) |
+| Badge de aniversario | 240 × auto | ver tabla §6 |
 
-> Las URLs completas de los logos están en el repo del boletín — el doc maestro solo lista
-> los IDs truncados (`b9105f27-…`), así que hay que copiarlas del HTML de junio.
+Cumpleaños = 3 imágenes. Aniversario = 4 (las 3 anteriores + su badge).
+
+> ⚠️ **Mapeo de logos sin verificar.** Se asignaron según el uso documentado en el boletín
+> (`b9105f27` = header, `7f0cb00e` = oscuro / footer), no abriendo los archivos — el proxy
+> de red bloquea el CDN. Si están al revés, el síntoma es inmediato y obvio: logo invisible
+> en el header blanco y en el footer negro a la vez. Se arregla intercambiando los dos
+> valores en el generador.
 
 ---
 
@@ -395,15 +406,29 @@ Quedan **3 por archivo**, todos logos. Los badges ya están cableados.
 | Arquitectura y sistema de bloques | ✅ Definido |
 | Copy de ambas piezas | ✅ Cargado |
 | Badges (8 hitos, 5 a 40) | ✅ Cableados desde el CDN |
-| `celebra-cumpleanos.html` | 🟡 Listo, faltan URLs de logos |
-| `celebra-aniversario.html` + `aniversarios/` (8) | 🟡 Listos, faltan URLs de logos |
+| Logos (claro / oscuro / footer) | ✅ Cableados desde el CDN |
+| `celebra-cumpleanos.html` | ✅ Listo para pegar en Mailchimp |
+| `celebra-aniversario.html` + `aniversarios/` (8) | ✅ Listos para pegar en Mailchimp |
 | Journeys en Mailchimp | ⬜ Por montar |
+
+**Los diez archivos están completos.** Cero placeholders, cero rutas locales, todas las
+imágenes en el CDN. Lo que queda es montaje y verificación visual en Mailchimp.
 
 ### Pendientes
 
-- [ ] Pegar URLs de logos desde el proyecto del boletín (3 por archivo, 10 archivos).
-- [ ] Verificar en la vista previa de Mailchimp que los badges se leen sobre negro (§6).
-- [ ] Verificar que 240px es el ancho correcto para la proporción real de los badges (§6).
-- [ ] Decidir: cumpleaños en color fijo (1 Journey) o rotación por mes (5 Journeys).
-- [ ] Decidir el montaje de aniversario: opción A (1 Journey sin badge) u opción B (9 Journeys).
+**Verificación visual** (no se pudo hacer aquí: el proxy de red bloquea el CDN)
+
+- [ ] Los badges se leen sobre el negro del hero (§6). Si no, hero a variante clara.
+- [ ] 240px es el ancho correcto para la proporción real de los badges (§6).
+- [ ] Los dos logos están en el rol correcto — claro en header, oscuro en footer (§12).
+
+**Decisiones de montaje**
+
+- [ ] Cumpleaños: color fijo (1 Journey) o rotación por mes (5 Journeys) — §9.
+- [ ] Aniversario: opción A (1 Journey sin badge) u opción B (9 Journeys) — §9.
+
+**Envío**
+
 - [ ] Montar plantillas en Mailchimp y enviar prueba en desktop / móvil / dark mode.
+- [ ] Probar con un `FNAME` corto y uno largo.
+- [ ] Revisar los emojis en Outlook de escritorio.
