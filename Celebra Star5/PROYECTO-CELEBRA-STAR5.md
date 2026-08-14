@@ -155,7 +155,7 @@ boletín de ese mes** — o quedarse fijo en uno todo el año.
 | Rojo | `hero-gradient-rojo.jpg` | `#BF1240` | Blanco | 5.39:1 | Mar · Ago |
 | Naranja | `hero-gradient-naranja.jpg` | `#F2932B` | **Negro** | 5.45:1 | Abr · Sep |
 | Amarillo | `hero-gradient-amarillo.jpg` | `#F9CC1D` | **Negro** | 8.11:1 | May · Oct |
-| Negro | `hero-gradient-negro.jpg` | `#41063A` | Blanco | 10.10:1 | Aniversario y alternativa sobria |
+| Negro y grises | `hero-gradient-negro.jpg` | `#302F34` | Blanco | 5.75:1 | Aniversario y alternativa sobria |
 
 **"Peor contraste" no es un promedio.** Es el píxel menos favorable de toda la franja donde
 cae el texto, medido sobre la imagen final ya con grano. Un gradiente que promedia bien
@@ -186,7 +186,12 @@ vez de un velo negro o blanco encima, que habría apagado el color. Al final hay
 exacta por bisección, porque la aproximación del exponente sRGB se queda corta en colores
 muy saturados — fue lo que dejaba rosa en 4.27:1.
 
-**La plantilla se entrega en morado.** Cada gradiente trae su color de respaldo, que
+**La plantilla se entrega en morado.**
+
+> **El gradiente de aniversario es solo negro y grises.** Sin color de marca: el hito es
+> institucional y no debe leerse festivo. El techo de luminancia permite grises hasta
+> ~`#6F6F6F` antes de comprometer el texto blanco, que es rango suficiente para que se lea
+> como gradiente y no como fondo plano. Cada gradiente trae su color de respaldo, que
 es lo que se ve si el cliente bloquea imágenes.
 
 > La misma tabla está copiada como comentario dentro de `celebra-cumpleanos.html`, arriba

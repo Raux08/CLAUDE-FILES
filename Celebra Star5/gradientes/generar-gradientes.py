@@ -60,13 +60,15 @@ VARIANTES = {
         ((0xE9, 0x40, 0x00),   0.70, 0.46, 0.26, 0.44),
     ], BLANCO),
 
-    # Mas contenido que los demas: el aniversario es institucional, tiene que
-    # seguir leyendose negro con destellos de marca, no un aurora a todo color.
-    "negro": ("oscuro", (0x04, 0x00, 0x06), [
-        (MORADO,               0.18, 0.70, 0.30, 0.46),
-        (ROJO,                 0.84, 0.74, 0.28, 0.30),
-        ((0x5A, 0x10, 0xA0),   0.52, 0.20, 0.24, 0.26),
-        ((0xE9, 0x83, 0x00),   0.94, 0.16, 0.16, 0.12),
+    # Quinquenios: negro y grises, sin color de marca. El hito es
+    # institucional y no debe leerse festivo. El techo de luminancia deja
+    # subir los grises hasta ~#6F6F6F antes de comprometer el texto blanco,
+    # que es rango suficiente para que se lea como gradiente y no como plano.
+    "negro": ("oscuro", (0x04, 0x04, 0x05), [
+        ((0x82, 0x82, 0x88),   0.17, 0.74, 0.25, 0.74),
+        ((0x3A, 0x3A, 0x40),   0.82, 0.68, 0.27, 0.44),
+        ((0x50, 0x50, 0x56),   0.52, 0.16, 0.21, 0.34),
+        ((0x10, 0x10, 0x14),   0.94, 0.20, 0.22, 0.24),
     ], BLANCO),
 
     "rosa": ("claro", (0xFF, 0xFF, 0xFF), [
