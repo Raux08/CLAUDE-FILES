@@ -85,15 +85,38 @@
     <td height="1" bgcolor="#FFFFFF" style="height:1px; line-height:1px; font-size:0; background-color:#FFFFFF;">&#160;</td>
   </tr>
 
-  <!-- ============ HERO - P-NOMBRE ============
-       COLOR DEL MES: se cambian 4 cosas (ver doc maestro, seccion 5):
-       1) bgcolor + background-color de este <td>
-       2) los color: de los 4 textos de abajo
-       3) el bgcolor + background-color de la regla de 64x3
-       4) el acento de 4px del bloque FIRMA -->
+  <!-- ==================================================================
+       HERO - P-NOMBRE
+       ==================================================================
+       FONDO INTERCAMBIABLE. Colores oficiales Star5 y el texto que pide
+       cada uno (contraste WCAG medido, umbral AA = 4.5:1):
+
+         COLOR       FONDO      TEXTO      CONTRASTE
+         Morado      #7C109A    #FFFFFF     8.76:1
+         Rosa        #F04D98    #040000     6.19:1
+         Rojo        #E00034    #FFFFFF     4.98:1
+         Naranja     #E98300    #040000     7.67:1
+         Amarillo    #FCD900    #040000    14.99:1
+         Negro       #040000    #FFFFFF    20.89:1
+
+       OJO: rosa y rojo se parecen en pantalla pero piden texto OPUESTO.
+       Rosa con texto blanco cae a 3.38:1 y reprueba AA. Usar siempre la
+       columna TEXTO de esta tabla; nunca copiar el color de otro mes.
+
+       Se cambian 4 puntos, marcados abajo como [1] [2] [3] [4]:
+         [1] fondo del hero      -> columna FONDO
+         [2] los 4 textos        -> columna TEXTO
+         [3] la regla de 64x3    -> columna TEXTO
+         [4] acento de la FIRMA  -> columna FONDO (mas abajo en el archivo)
+
+       Si el ciclo va por mes: Ene/Jun/Nov morado, Feb/Jul/Dic rosa,
+       Mar/Ago rojo, Abr/Sep naranja, May/Oct amarillo.
+       ================================================================== -->
   <tr>
+    <!-- [1] FONDO -->
     <td align="center" bgcolor="#7C109A" mc:edit="hero" class="px hero-pad" style="background-color:#7C109A; padding:54px 40px 54px 40px;">
 
+      <!-- [2] TEXTO -->
       <p style="margin:0 0 18px 0; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:14px; font-weight:bold; letter-spacing:3px; text-transform:uppercase; color:#FFFFFF;">
         Hoy celebramos contigo
       </p>
@@ -106,6 +129,7 @@
         *|IF:FNAME|**|FNAME|**|ELSE:|*equipo*|END:IF|*! &#129395;
       </p>
 
+      <!-- [3] REGLA -->
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="border-collapse:collapse; margin:24px auto 0 auto;">
       <tr>
         <td width="64" height="3" bgcolor="#FFFFFF" style="width:64px; height:3px; line-height:3px; font-size:0; background-color:#FFFFFF;">&#160;</td>
@@ -147,6 +171,7 @@
     <td bgcolor="#FFFFFF" class="px dm-bg" style="background-color:#FFFFFF; padding:24px 40px 44px 40px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" mc:edit="firma" style="border-collapse:collapse;">
       <tr>
+        <!-- [4] ACENTO - mismo color que el fondo del hero -->
         <td width="4" bgcolor="#7C109A" style="width:4px; background-color:#7C109A; font-size:0; line-height:0;">&#160;</td>
         <td bgcolor="#F4F4F4" class="dm-card" style="background-color:#F4F4F4; padding:24px 26px 24px 26px;">
           <p class="dm-text" style="margin:0 0 8px 0; font-family:Georgia,'Times New Roman',Times,serif; font-size:18px; line-height:27px; color:#040000;">

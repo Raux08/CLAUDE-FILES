@@ -120,20 +120,25 @@ estacional, y no debe competir con la rotación de color del cumpleaños.
 
 ---
 
-## 5. Color del mes — tabla de swap (solo C-BDAY)
+## 5. Fondo del hero — intercambiable (solo C-BDAY)
 
-El cumpleaños toma el color del mes en que cae. Ciclo de 5 sobre 12 meses, mismo orden de
-rueda que el boletín, así la pieza de cumple del mes **rima con el boletín de ese mes**.
+El fondo del hero se cambia entre los **seis colores oficiales de Star5**. Puede seguir el
+ciclo del mes — mismo orden de rueda que el boletín, así la pieza de cada mes **rima con el
+boletín de ese mes** — o quedarse fijo en uno todo el año.
 
-| Mes | Color | HEX | Texto del hero |
-|---|---|---|---|
-| Ene · Jun · Nov | Morado | `#7C109A` | Blanco |
-| Feb · Jul · Dic | Rosa | `#F04D98` | **Negro** |
-| Mar · Ago | Rojo | `#E00034` | Blanco |
-| Abr · Sep | Naranja | `#E98300` | **Negro** |
-| May · Oct | Amarillo | `#FCD900` | **Negro** |
+| Color | Fondo | Texto | Contraste | Mes del ciclo |
+|---|---|---|---|---|
+| Morado | `#7C109A` | Blanco | 8.76:1 | Ene · Jun · Nov |
+| Rosa | `#F04D98` | **Negro** | 6.19:1 | Feb · Jul · Dic |
+| Rojo | `#E00034` | Blanco | 4.98:1 | Mar · Ago |
+| Naranja | `#E98300` | **Negro** | 7.67:1 | Abr · Sep |
+| Amarillo | `#FCD900` | **Negro** | 14.99:1 | May · Oct |
+| Negro | `#040000` | Blanco | 20.89:1 | Alternativa sobria |
 
 **La plantilla se entrega en morado.**
+
+> La misma tabla está copiada como comentario dentro de `celebra-cumpleanos.html`, arriba
+> del hero, para que el archivo se explique solo sin tener que abrir este doc.
 
 ### Contraste medido (WCAG, texto sobre el color de fondo)
 
@@ -150,18 +155,28 @@ Medido, no estimado. Umbral AA = 4.5:1.
 
 > ⚠️ **Rosa y rojo son la trampa.** Se parecen en pantalla pero exigen texto opuesto:
 > rosa pide negro, rojo pide blanco. Si se copian los valores de un mes a otro sin
-> cambiar el color de texto, el rosa con blanco cae a 3.38:1 y reprueba AA.
+> cambiar el color de texto, el rosa con blanco cae a 3.38:1 y reprueba AA. El selector de
+> la página de código entrega siempre el par completo, justamente para cerrar esa puerta.
 
-### Cómo se hace el swap
+### Cómo se cambia
 
-En `celebra-cumpleanos.html`, el hero lleva el comentario con los 4 puntos:
+**La vía rápida:** en la página de código, elegir el color en el selector y copiar. Entrega
+la variante ya armada, con su color de texto correspondiente. Cero edición manual.
 
-1. `bgcolor` y `background-color` del `<td>` del hero → color del mes.
-2. Los `color:` de los 4 textos del hero → blanco o negro según la tabla.
-3. La regla de 64×3px → mismo color que el texto.
-4. El acento de 4px del bloque **Firma** → mismo color del mes.
+**A mano,** si hace falta editar el archivo: van marcados `[1]` a `[4]` en el HTML.
 
-Son 4 puntos. Nada más se toca.
+| Marca | Qué es | Valor |
+|---|---|---|
+| `[1]` | `bgcolor` **y** `background-color` del `<td>` del hero | columna Fondo |
+| `[2]` | los `color:` de los 4 textos del hero | columna Texto |
+| `[3]` | la regla de 64×3px | columna Texto |
+| `[4]` | el acento de 4px del bloque Firma | columna Fondo |
+
+> ⚠️ **En `[1]` hay que cambiar los dos.** El `<td>` lleva el color repetido en el atributo
+> `bgcolor` y en el `style`. Los navegadores le hacen caso al `style` y disimulan el
+> descuido, pero **Outlook lee `bgcolor`** — si solo se cambia uno, el hero sale del color
+> viejo en Outlook y del nuevo en todos los demás. Es exactamente el bug que apareció al
+> generar las variantes y por eso están marcados juntos.
 
 ---
 
