@@ -15,7 +15,24 @@ disparan solas por fecha. No hay trabajo mensual de armado como en el boletín.
 | Variante | Archivo | Trigger | Fondo del hero |
 |---|---|---|---|
 | **C-BDAY** — Cumpleaños | `celebra-cumpleanos.html` | Cumpleaños del contacto (nativo Mailchimp) | Color del mes (rueda de 5) |
-| **C-ANIV** — Aniversario | `celebra-aniversario.html` | Aniversario de fecha de ingreso | Negro `#040000` + badge PNG opcional |
+| **C-ANIV** — Aniversario | `celebra-aniversario.html` + `aniversarios/` (8 hitos) | Aniversario de fecha de ingreso | Negro `#040000` + badge PNG |
+
+```
+Celebra Star5/
+├── PROYECTO-CELEBRA-STAR5.md
+├── celebra-cumpleanos.html
+├── celebra-aniversario.html            # base (badge de 5 anios)
+└── aniversarios/
+    ├── celebra-aniversario-05.html     # una version lista por hito,
+    ├── celebra-aniversario-10.html     # cada una con su badge ya cableado
+    ├── ... 15 / 20 / 25 / 30 / 35
+    └── celebra-aniversario-40.html
+```
+
+Las 10 piezas se generan del **mismo esqueleto**: lo único que cambia entre ellas es el
+hero. Se entregan pre-generadas para que nadie tenga que cambiar la URL del badge a mano
+en 8 campañas distintas — poner el badge de 30 en el aniversario de alguien que cumple 15
+es el tipo de error que este sistema existe para evitar.
 
 **Decisiones de partida (aprobadas):** envío **1-a-1 al colaborador** (copy en segunda
 persona) · **sin foto del colaborador** (la tipografía es el hero) · el aniversario usa los
@@ -24,9 +41,9 @@ persona) · **sin foto del colaborador** (la tipografía es el hero) · el anive
 > **Nota editorial.** El copy de aniversario dice *"cumples un año más siendo parte de
 > Star5"* — sirve para **cualquier** año, no solo quinquenios. Por eso la pieza se llama
 > `aniversario` y **el badge es un bloque borrable**: se deja en los años quinquenales
-> (5 / 10 / 15 / 20) y se elimina en el resto. El hero aguanta sin badge porque el
-> protagonista es el nombre. Si más adelante se quiere un copy distinto para quinquenio,
-> se deriva una tercera pieza del mismo esqueleto.
+> (5 a 40) y se elimina en el resto. El hero aguanta sin badge porque el protagonista es
+> el nombre. Si más adelante se quiere un copy distinto para quinquenio, se deriva otra
+> pieza del mismo esqueleto.
 
 ---
 
@@ -141,30 +158,51 @@ Son 4 puntos. Nada más se toca.
 
 ---
 
-## 6. Badges de aniversario — especificación de imagen
+## 6. Badges de aniversario
 
-Los PNG los produce Star5 y se suben al CDN de Mailchimp.
+**8 hitos, de 5 a 40 años.** Ya están subidos al CDN de Mailchimp y cableados en las
+plantillas — no queda nada que reemplazar del lado de los badges.
 
-| Requisito | Valor |
+| Hito | Archivo generado | ID en el CDN |
+|---|---|---|
+| 5 años | `aniversarios/celebra-aniversario-05.html` | `cd292d01-1e52-8d1b-1d61-1cbd1d645903` |
+| 10 años | `aniversarios/celebra-aniversario-10.html` | `33e0e86a-98ac-27a4-9b27-d0d2e8ea20d4` |
+| 15 años | `aniversarios/celebra-aniversario-15.html` | `5c301aaa-0022-7bda-f620-f1e1f25dad40` |
+| 20 años | `aniversarios/celebra-aniversario-20.html` | `7c03d922-736a-0003-d110-a2992d21ffc4` |
+| 25 años | `aniversarios/celebra-aniversario-25.html` | `fc439de6-809f-3159-4830-962c036136cf` |
+| 30 años | `aniversarios/celebra-aniversario-30.html` | `384783f7-21be-4215-8593-a09722207360` |
+| 35 años | `aniversarios/celebra-aniversario-35.html` | `89b11721-9a36-057b-0855-3b4b41f42cfa` |
+| 40 años | `aniversarios/celebra-aniversario-40.html` | `d5dc5e74-f50a-1e91-fd8c-894bbd98346a` |
+
+Base del CDN: `https://mcusercontent.com/e598ccd5eddc011cbe96be124/images/`
+
+Cada archivo lleva su badge y su `alt` correspondiente ("Insignia 25 años en Star5", etc.).
+
+### Cómo está montado el slot
+
+| Parámetro | Valor |
 |---|---|
-| Slot en desktop | **240px de ancho**, alto libre |
-| Slot en móvil | 180px de ancho |
-| Subir a | **720px de ancho** (3×, para retina) |
-| Formato | PNG-24 con transparencia |
-| Fondo de destino | **Negro `#040000`** — el badge debe leerse sobre negro |
-| Proporción | Libre. El slot usa `height:auto` y **nunca recorta** |
-| Nombres sugeridos | `badge-quinquenio-05.png`, `-10`, `-15`, `-20` |
+| Ancho en desktop | **240px** |
+| Ancho en móvil | 180px |
+| Alto | `height:auto` — **nunca se recorta** |
 
 **Regla de arte del sistema (heredada del boletín):** todo lo que lleva logo o texto va en
 tamaño natural, `height:auto`. Solo las fotos se recortan con `object-fit`. Un badge es
-arte, no foto — jamás se recorta.
+arte, no foto.
 
-> ⚠️ Si los badges están diseñados sobre fondo claro (tinta oscura, sin contorno), no se
-> van a ver sobre el negro. En ese caso hay que entregar la variante de hero claro:
-> fondo `#F4F4F4`, tipografía negra, acento de rueda — el resto de la pieza no cambia.
+### ⚠️ Dos cosas que NO se pudieron verificar
 
-**Placeholder actual:** `[URL-CDN-BADGE-05]`. Un archivo por hito → o cuatro versiones de
-la plantilla, o una sola donde GH cambia la imagen en el editor visual.
+El proxy de red del entorno donde se armó esto **bloquea `mcusercontent.com`**, así que los
+PNG no se pudieron abrir para inspeccionarlos. Quedan dos comprobaciones para hacer en la
+vista previa de Mailchimp:
+
+1. **¿Se leen sobre negro?** El hero es `#040000`. Si los badges están diseñados sobre
+   fondo claro (tinta oscura, sin contorno), se van a perder. En ese caso hay que pasar el
+   hero a variante clara: fondo `#F4F4F4`, tipografía negra, acento de rueda — el resto de
+   la pieza no cambia.
+2. **¿240px es el ancho correcto?** Se eligió sin conocer la proporción real. Si los badges
+   son apaisados van a quedar chicos; si son muy verticales, van a dominar de más. Es un
+   cambio de una línea por archivo (`width` del `<img>` y el `.badge` del media query).
 
 ---
 
@@ -257,17 +295,27 @@ Se configura una vez y no se vuelve a tocar.
 > perfectamente válido; (b) **5 Journeys** filtrados por mes de cumpleaños, cada uno con
 > su color. Recomendación: arrancar con (a) y evaluar (b) después del primer trimestre.
 
-### Aniversario — automático, con el badge como única decisión manual
+### Aniversario — el badge es lo que define el montaje
 
-1. **Customer Journeys → trigger "Date based" → aniversario de `HIREDATE`**, mismo día.
-2. Un solo Journey cubre a todos, porque el copy sirve para cualquier año.
-3. El **badge** es lo único que distingue los quinquenios.
+El copy sirve para cualquier año; el **badge** es lo único que distingue un quinquenio.
+Eso deja dos montajes posibles, y hay que elegir uno:
 
-> ⚠️ **Limitación real:** Mailchimp no calcula "años cumplidos" por sí solo. Para que el
-> badge salga solo en años quinquenales hacen falta **Journeys separados con segmento por
-> año de ingreso**, y ese segmento hay que **actualizarlo una vez al año** (5 minutos en
-> enero). La alternativa sin mantenimiento: un solo Journey **sin badge** para todos los
-> años, y mandar los quinquenios aparte a mano. Es una decisión de esfuerzo, no de diseño.
+**Opción A — un solo Journey, sin badge (cero mantenimiento).**
+Trigger "Date based" sobre `HIREDATE`, mismo día, para todos. Se usa el hero **sin** el
+bloque del badge. Los quinquenios se mandan aparte, a mano, con el archivo del hito.
+
+**Opción B — nueve Journeys (badge automático).**
+Un Journey genérico sin badge + ocho Journeys segmentados por año de ingreso, cada uno con
+su archivo de `aniversarios/`. Cada persona recibe su badge sin intervención.
+
+> ⚠️ **Por qué hay que elegir:** Mailchimp no calcula "años cumplidos" por sí solo. En la
+> opción B, los ocho segmentos van por **año de ingreso** (ingresó en 2021 → cumple 5 en
+> 2026), así que hay que **correrlos un año cada enero**. Son ~10 minutos anuales para ocho
+> segmentos. Es una decisión de esfuerzo operativo, no de diseño.
+
+**Recomendación:** arrancar con la **opción A**. Los quinquenios son pocos al año y se
+prestan a un envío atendido; montar nueve Journeys para automatizar ocho casos anuales no
+se paga solo. Si el volumen crece, la opción B ya está lista — los ocho archivos existen.
 
 ---
 
@@ -294,23 +342,29 @@ boletín en el próximo ciclo.
 
 ```bash
 cd "Celebra Star5"
+ARCHIVOS="celebra-cumpleanos.html celebra-aniversario.html aniversarios/*.html"
 
-# 1. Cero caracteres no-ASCII (debe dar 0 en ambos):
-LC_ALL=C grep -c '[^[:print:][:space:]]' celebra-cumpleanos.html
-LC_ALL=C grep -c '[^[:print:][:space:]]' celebra-aniversario.html
+# 1. Cero caracteres no-ASCII (debe dar 0 en todos):
+for f in $ARCHIVOS; do LC_ALL=C grep -c '[^[:print:][:space:]]' "$f"; done
 
 # 2. Cero rutas locales (debe dar 0):
-grep -c 'email-assets' celebra-cumpleanos.html celebra-aniversario.html
+grep -c 'email-assets' $ARCHIVOS
 
 # 3. Cero placeholders de URL sin resolver (debe dar 0 antes de enviar):
-grep -c '\[URL-CDN' celebra-cumpleanos.html celebra-aniversario.html
+grep -c '\[URL-CDN' $ARCHIVOS
 
 # 4. Bloques editables presentes (3 en cada una):
 grep -o 'mc:edit="[^"]*"' celebra-cumpleanos.html
+
+# 5. Cada archivo de hito apunta a SU badge (revisar la tabla de la seccion 6):
+for f in aniversarios/*.html; do
+  echo "$f -> $(grep -o 'images/[a-f0-9-]*\.png' "$f" | head -1)"
+done
 ```
 
 - [ ] ASCII = 0 · rutas locales = 0 · `[URL-CDN...]` = 0
-- [ ] Badges subidos al CDN en 720px, PNG-24, legibles sobre negro
+- [ ] **Badges legibles sobre negro** — sin verificar, ver §6
+- [ ] **Ancho de 240px correcto para la proporción real del badge** — sin verificar, ver §6
 - [ ] URLs de logos pegadas desde el proyecto del boletín (claro / oscuro / footer)
 - [ ] Prueba de envío a una cuenta con `FNAME` corto y otra con `FNAME` largo
 - [ ] Revisado en móvil y en modo oscuro
@@ -321,12 +375,13 @@ grep -o 'mc:edit="[^"]*"' celebra-cumpleanos.html
 
 ## 12. Placeholders a reemplazar
 
+Quedan **3 por archivo**, todos logos. Los badges ya están cableados.
+
 | Placeholder | Qué va | De dónde sale |
 |---|---|---|
 | `[URL-CDN-LOGO-CLARO]` | Logo Star5 Connect claro 173×49 | Boletín, imagen `b9105f27-…` |
 | `[URL-CDN-LOGO-OSCURO]` | Logo oscuro 173×49 | Boletín, imagen `7f0cb00e-…` |
 | `[URL-CDN-LOGO-FOOTER]` | Logo footer 134×38 | Boletín, imagen `7f0cb00e-…` |
-| `[URL-CDN-BADGE-05]` | Badge de aniversario 720px | Por subir |
 
 > Las URLs completas de los logos están en el repo del boletín — el doc maestro solo lista
 > los IDs truncados (`b9105f27-…`), así que hay que copiarlas del HTML de junio.
@@ -339,16 +394,16 @@ grep -o 'mc:edit="[^"]*"' celebra-cumpleanos.html
 |---|---|
 | Arquitectura y sistema de bloques | ✅ Definido |
 | Copy de ambas piezas | ✅ Cargado |
+| Badges (8 hitos, 5 a 40) | ✅ Cableados desde el CDN |
 | `celebra-cumpleanos.html` | 🟡 Listo, faltan URLs de logos |
-| `celebra-aniversario.html` | 🟡 Listo, faltan URLs de logos y badge |
-| Badges PNG | ⬜ Por subir al CDN |
+| `celebra-aniversario.html` + `aniversarios/` (8) | 🟡 Listos, faltan URLs de logos |
 | Journeys en Mailchimp | ⬜ Por montar |
 
 ### Pendientes
 
-- [ ] URLs CDN de los badges (5 / 10 / 15 / 20).
-- [ ] Pegar URLs de logos desde el proyecto del boletín.
-- [ ] Confirmar si los badges se leen sobre negro o hay que entregar el hero en variante clara.
+- [ ] Pegar URLs de logos desde el proyecto del boletín (3 por archivo, 10 archivos).
+- [ ] Verificar en la vista previa de Mailchimp que los badges se leen sobre negro (§6).
+- [ ] Verificar que 240px es el ancho correcto para la proporción real de los badges (§6).
 - [ ] Decidir: cumpleaños en color fijo (1 Journey) o rotación por mes (5 Journeys).
-- [ ] Decidir cómo se manejan los badges de quinquenio (Journeys segmentados o envío aparte).
+- [ ] Decidir el montaje de aniversario: opción A (1 Journey sin badge) u opción B (9 Journeys).
 - [ ] Montar plantillas en Mailchimp y enviar prueba en desktop / móvil / dark mode.
