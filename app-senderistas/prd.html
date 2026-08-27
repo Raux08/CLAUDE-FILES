@@ -1,0 +1,708 @@
+<title>Cuaderno de ruta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+
+<style>
+:root{
+  --bg:#F1F3EE; --surface:#FFFFFF; --surface-2:#E7EBE2;
+  --ink:#161A15; --ink-2:#4B534A; --ink-3:#6E766B;
+  --line:#D4DACE; --line-strong:#B9C1B2;
+  --accent:#2F5D45; --accent-soft:#DDE8E0;
+  --ochre:#8F6714; --ochre-soft:#F0E6CE;
+  --clay:#9A3722; --clay-soft:#F4E0D9;
+  --l0:#2F5D45; --l1:#55793F; --l2:#86883A; --l3:#B08E2C; --l4:#C2A75B;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E120E; --surface:#161B15; --surface-2:#1E241C;
+    --ink:#E7ECE3; --ink-2:#A6AFA1; --ink-3:#828B7D;
+    --line:#2A3227; --line-strong:#3C463A;
+    --accent:#82C29C; --accent-soft:#1B2A21;
+    --ochre:#DCAE4A; --ochre-soft:#2A2416;
+    --clay:#E58A6C; --clay-soft:#2C1B15;
+    --l0:#4E8C69; --l1:#6E9A4A; --l2:#9EA24A; --l3:#C7A03A; --l4:#DCC684;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E120E; --surface:#161B15; --surface-2:#1E241C;
+  --ink:#E7ECE3; --ink-2:#A6AFA1; --ink-3:#828B7D;
+  --line:#2A3227; --line-strong:#3C463A;
+  --accent:#82C29C; --accent-soft:#1B2A21;
+  --ochre:#DCAE4A; --ochre-soft:#2A2416;
+  --clay:#E58A6C; --clay-soft:#2C1B15;
+  --l0:#4E8C69; --l1:#6E9A4A; --l2:#9EA24A; --l3:#C7A03A; --l4:#DCC684;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Newsreader",Georgia,"Times New Roman",serif;
+  font-size:19px; line-height:1.62; margin:0;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:54rem; margin:0 auto; padding:clamp(2rem,5vw,4.5rem) clamp(1.15rem,4vw,2rem) 6rem;}
+
+h1,h2,h3,h4{font-family:"Archivo Narrow","Arial Narrow",Helvetica,Arial,sans-serif;}
+.eyebrow,.mono,th,.dnum,.big,.chip,.tag{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;}
+
+.eyebrow{font-size:.7rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-3); margin:0 0 1rem;}
+h1{font-size:clamp(2.6rem,7.5vw,4.4rem); font-weight:700; line-height:.95; letter-spacing:-.015em; text-wrap:balance; margin:0 0 1.1rem;}
+.lede{font-size:clamp(1.08rem,2.3vw,1.3rem); line-height:1.5; color:var(--ink-2); max-width:42ch; margin:0;}
+h2{font-size:clamp(1.6rem,3.9vw,2.1rem); font-weight:700; line-height:1.1; letter-spacing:-.01em; text-wrap:balance; margin:0 0 .5rem;}
+h3{font-size:1.14rem; font-weight:700; line-height:1.25; margin:0 0 .4rem;}
+h4{font-size:.9rem; font-weight:700; margin:0 0 .35rem; letter-spacing:.01em;}
+p{margin:0 0 1.05rem; max-width:66ch;}
+p:last-child{margin-bottom:0;}
+strong{font-weight:600; color:var(--ink);}
+em{font-style:italic;}
+code{font-family:"IBM Plex Mono",monospace; font-size:.85em; background:var(--surface-2); padding:.08em .35em; border-radius:2px; word-break:break-word;}
+a{color:var(--accent); text-underline-offset:2px;}
+a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px;}
+
+section{padding-top:clamp(2.75rem,6vw,4.25rem); margin-top:clamp(2.75rem,6vw,4.25rem); border-top:1px solid var(--line);}
+.sec-head{margin-bottom:1.9rem;}
+.sec-head .eyebrow{margin-bottom:.55rem;}
+.sec-head p{color:var(--ink-2); max-width:62ch;}
+
+.hero{display:flex; flex-direction:column; gap:2.4rem;}
+.hero-meta{display:flex; flex-wrap:wrap; gap:.4rem .95rem; font-family:"IBM Plex Mono",monospace; font-size:.71rem; letter-spacing:.11em; text-transform:uppercase; color:var(--ink-3);}
+.hero-meta span + span::before{content:"·"; margin-right:.95rem; color:var(--line-strong);}
+
+/* findings strip */
+.finds{display:grid; grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:3px; overflow:hidden;}
+.find{background:var(--surface); padding:1.15rem 1.2rem;}
+.find .big{display:block; font-size:1.7rem; line-height:1; color:var(--accent); font-variant-numeric:tabular-nums; margin-bottom:.45rem;}
+.find .big.warn{color:var(--clay);}
+.find p{font-size:.87rem; line-height:1.4; color:var(--ink-2); margin:0;}
+.find b{color:var(--ink); font-weight:600;}
+
+/* generic cards */
+.cards{display:grid; gap:1rem;}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:3px; padding:1.25rem 1.4rem;}
+.card.flag{border-left:3px solid var(--clay);}
+.card.ok{border-left:3px solid var(--accent);}
+.card h3{display:flex; flex-wrap:wrap; align-items:baseline; gap:.6rem;}
+.card h3 .src{font-family:"IBM Plex Mono",monospace; font-size:.68rem; font-weight:400; letter-spacing:.09em; color:var(--ink-3); text-transform:uppercase;}
+.card p{font-size:.96rem;}
+.card .imp{font-size:.93rem; color:var(--ink-2); border-left:2px solid var(--accent); padding-left:.8rem; margin-bottom:0;}
+.card .imp b{font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:.15rem;}
+.card.flag .imp{border-left-color:var(--clay);}
+.card.flag .imp b{color:var(--clay);}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;}
+table{border-collapse:collapse; width:100%; font-size:.9rem;}
+table.wide{min-width:44rem;}
+table.mid{min-width:34rem;}
+th{font-size:.63rem; font-weight:500; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3); text-align:left; padding:0 .8rem .55rem 0; border-bottom:1px solid var(--line-strong); white-space:nowrap;}
+td{padding:.72rem .8rem .72rem 0; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.42;}
+th:last-child,td:last-child{padding-right:0;}
+td b{font-family:"Archivo Narrow",sans-serif; font-weight:700; font-size:1rem;}
+.num{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums; font-size:.85rem; white-space:nowrap;}
+.tag{display:inline-block; font-size:.6rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; padding:.2rem .45rem; border-radius:2px; white-space:nowrap;}
+.t-ok{background:var(--accent); color:var(--bg);}
+.t-mid{background:var(--ochre-soft); color:var(--ochre); box-shadow:inset 0 0 0 1px currentColor;}
+.t-no{background:var(--clay-soft); color:var(--clay); box-shadow:inset 0 0 0 1px currentColor;}
+.t-q{background:var(--surface-2); color:var(--ink-3); box-shadow:inset 0 0 0 1px var(--line-strong);}
+
+/* map diagram */
+.dia{overflow-x:auto; border:1px solid var(--line); border-radius:3px; background:var(--surface); padding:1rem .5rem; margin-bottom:1.6rem;}
+.dia svg{display:block; min-width:660px; width:100%; height:auto;}
+.m-box{fill:var(--surface-2); stroke:var(--line-strong); stroke-width:1;}
+.m-a{fill:var(--ochre-soft); stroke:var(--ochre); stroke-width:1.5;}
+.m-b{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.5;}
+.m-t{font-family:"Archivo Narrow",sans-serif; font-size:15px; font-weight:700; fill:var(--ink);}
+.m-s{font-family:"IBM Plex Mono",monospace; font-size:9px; letter-spacing:.05em; fill:var(--ink-3);}
+.m-h{font-family:"IBM Plex Mono",monospace; font-size:9.5px; letter-spacing:.11em; text-transform:uppercase;}
+.m-line{stroke:var(--line-strong); stroke-width:1; stroke-dasharray:3 3;}
+
+/* schema */
+.schema{background:var(--surface); border:1px solid var(--line); border-radius:3px; overflow:hidden;}
+.sgroup{border-bottom:1px solid var(--line);}
+.sgroup:last-child{border-bottom:0;}
+.sgroup-h{display:flex; align-items:center; gap:.7rem; padding:.65rem 1.2rem; background:var(--surface-2); font-family:"IBM Plex Mono",monospace; font-size:.66rem; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-2);}
+.sgroup-h::before{content:""; width:10px; height:10px; border-radius:2px; background:var(--lc); flex:none;}
+.srow{display:grid; grid-template-columns:12rem 1fr; gap:.15rem 1.2rem; padding:.5rem 1.2rem;}
+.srow code{background:none; padding:0; color:var(--accent); font-size:.84rem; font-weight:500;}
+.srow span{font-size:.89rem; color:var(--ink-2); line-height:1.4;}
+.srow.new code::after{content:"nuevo"; font-size:.58rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ochre); margin-left:.5rem; vertical-align:.15em;}
+
+/* phases */
+.phases{display:grid;}
+.phase{display:grid; grid-template-columns:7rem 1fr; gap:0 1.6rem; padding:1.9rem 0; border-bottom:1px solid var(--line);}
+.phase:first-child{border-top:1px solid var(--line);}
+.phase-rail{position:relative;}
+.phase-rail::before{content:""; position:absolute; left:0; top:.3rem; width:4px; height:2.4rem; border-radius:2px; background:var(--lc);}
+.wk{display:block; font-family:"IBM Plex Mono",monospace; font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); padding-left:.95rem; line-height:1.4;}
+.wk b{display:block; color:var(--ink); font-weight:500; font-size:.95rem; letter-spacing:0;}
+.pctv{display:block; padding-left:.95rem; margin-top:.7rem; font-family:"IBM Plex Mono",monospace; font-size:1.3rem; color:var(--lc); font-variant-numeric:tabular-nums; line-height:1;}
+.pctv small{display:block; font-size:.58rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); margin-top:.25rem;}
+.phase-body > p{color:var(--ink-2); font-size:.98rem;}
+.tasks{list-style:none; margin:.9rem 0 0; padding:0; display:grid; gap:.55rem;}
+.tasks li{position:relative; padding-left:1.35rem; font-size:.96rem; line-height:1.46; max-width:62ch;}
+.tasks li::before{content:""; position:absolute; left:0; top:.6em; width:6px; height:6px; border-radius:1px; background:var(--lc);}
+.acc{margin-top:1.1rem; background:var(--surface); border:1px solid var(--line); border-radius:3px; padding:.85rem 1.1rem;}
+.acc h4{font-family:"IBM Plex Mono",monospace; font-size:.65rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); margin-bottom:.5rem;}
+.acc ul{margin:0; padding:0; list-style:none; display:grid; gap:.4rem;}
+.acc li{font-size:.9rem; line-height:1.4; padding-left:1.2rem; position:relative; color:var(--ink-2);}
+.acc li::before{content:"✓"; position:absolute; left:0; color:var(--accent); font-size:.85rem;}
+
+.callout{background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:2px; padding:1.15rem 1.3rem; margin-top:1.7rem;}
+.callout.warn{border-left-color:var(--clay);}
+.callout .eyebrow{margin-bottom:.5rem;}
+.callout.warn .eyebrow{color:var(--clay);}
+.callout p{font-size:.95rem; max-width:62ch;}
+
+.next{background:var(--ink); color:var(--bg); border-radius:3px; padding:clamp(1.5rem,4vw,2.25rem); margin-top:clamp(2.75rem,6vw,4.25rem);}
+.next .eyebrow{color:var(--ink-3);}
+.next h2{color:var(--bg); margin-bottom:.9rem;}
+.next ol{margin:0; padding-left:1.3rem; display:grid; gap:.6rem;}
+.next li{font-size:1rem; line-height:1.5; max-width:58ch;}
+.next li::marker{font-family:"IBM Plex Mono",monospace; font-size:.85rem; color:var(--l4);}
+.next strong{color:var(--bg);}
+.next code{background:rgba(255,255,255,.12); color:var(--l4);}
+
+footer{margin-top:3.5rem; padding-top:1.5rem; border-top:1px solid var(--line); font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.05em; color:var(--ink-3); line-height:1.8;}
+footer a{color:var(--ink-3);}
+
+@media (max-width:600px){
+  body{font-size:18px;}
+  .phase{grid-template-columns:1fr; gap:.85rem;}
+  .phase-rail{display:flex; align-items:center; gap:.9rem; flex-wrap:wrap;}
+  .phase-rail::before{position:static; width:2.2rem; height:4px;}
+  .wk{padding-left:0;}
+  .wk b{display:inline;}
+  .pctv{padding-left:0; margin-top:0; font-size:1.05rem;}
+  .pctv small{display:inline; margin-left:.4rem;}
+  .srow{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important;}}
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <p class="eyebrow">PRD · Plataforma de senderismo · Panamá</p>
+      <h1>Cuaderno de ruta</h1>
+      <p class="lede">Especificación de producto y arquitectura por fases, después de investigar los senderos, el marco regulatorio y las opciones de mapas.</p>
+    </div>
+
+    <div class="finds">
+      <div class="find">
+        <span class="big warn">30 días</span>
+        <p>Es el máximo que los <b>términos de Google Maps</b> permiten guardar una coordenada obtenida de sus APIs. Un catálogo de senderos las guarda para siempre.</p>
+      </div>
+      <div class="find">
+        <span class="big warn">DM-0173</span>
+        <p>Resolución de <b>MiAmbiente de mayo 2026</b>: descargo de responsabilidad obligatorio y prohibición de mascotas en áreas protegidas.</p>
+      </div>
+      <div class="find">
+        <span class="big">B/. 5.00</span>
+        <p>Entrada a áreas protegidas para nacionales y residentes mayores de 12, con <b>pago y reserva en línea</b> ya disponibles.</p>
+      </div>
+      <div class="find">
+        <span class="big warn">2</span>
+        <p>Competidores locales reales que no estaban en el análisis: <b>Pateperro</b> y <b>Caminando Panamá</b>.</p>
+      </div>
+    </div>
+
+    <div class="hero-meta">
+      <span>Versión 1.0</span>
+      <span>Agosto 2026</span>
+      <span>Un builder + Claude Code</span>
+      <span>6 fases · 7–8 meses</span>
+    </div>
+  </header>
+
+  <!-- ========= 1. HALLAZGOS ========= -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">01 — Investigación</p>
+      <h2>Cuatro hallazgos que cambian el producto</h2>
+      <p>Salí a verificar los supuestos del plan anterior. Tres de los cuatro hallazgos obligan a cambiar decisiones que ya habíamos tomado, y el cuarto convierte un problema en una ventaja.</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card flag">
+        <h3>Google Maps no puede ser la base del catálogo <span class="src">Hallazgo 1</span></h3>
+        <p>Sus términos permiten cachear latitud y longitud obtenidas de sus APIs por un máximo de <strong>30 días consecutivos</strong>, después de los cuales hay que borrarlas. La única excepción es el <code>place_id</code>, que sí se puede guardar indefinidamente. Un catálogo de senderos, por definición, guarda geometría para siempre.</p>
+        <p>Se suman dos limitaciones más: los SDK de Google <strong>no permiten uso offline</strong> —y en el sendero no hay señal—, y su cartografía no trae curvas de nivel, perfil de elevación ni clasificación de terreno. Muchos senderos simplemente no aparecen.</p>
+        <p class="imp"><b>Qué implica</b>Arquitectura de mapas en dos capas, detallada en la sección 04. Google Maps entra, pero solo donde es imbatible: llegar en carro a la entrada.</p>
+      </div>
+
+      <div class="card flag">
+        <h3>Hay regulación nueva y es obligatoria <span class="src">Hallazgo 2</span></h3>
+        <p>La <strong>Resolución DM-0173-2026</strong>, publicada en Gaceta Oficial el 4 de mayo de 2026, fija normas de cumplimiento obligatorio para entrar a áreas protegidas con fines recreativos. Exige <strong>firmar un descargo de responsabilidad antes de iniciar la actividad</strong>, y prohíbe plásticos de un solo uso, alcohol, drones sin licencia y <strong>el ingreso de mascotas</strong>, salvo animales de apoyo certificados.</p>
+        <p>La idea 16 del documento original preguntaba justamente si se puede ir con mascotas. Para áreas protegidas, ahora hay respuesta oficial y es que no.</p>
+        <p class="imp"><b>Qué implica</b>La ficha deja de ser informativa y pasa a ser de cumplimiento. Es el dato que ninguna app internacional va a cargar, y es exactamente lo que te vuelve la fuente confiable.</p>
+      </div>
+
+      <div class="card ok">
+        <h3>MiAmbiente ya cobra y reserva en línea <span class="src">Hallazgo 3</span></h3>
+        <p>Las tarifas vigentes son <strong>B/. 5.00</strong> para nacionales y extranjeros residentes mayores de 12 años, y <strong>B/. 2.00</strong> para jubilados, pensionados y tercera edad. Hay un sistema de reserva y pago en línea con Clave, Visa o Mastercard que emite comprobante electrónico de entrada.</p>
+        <p class="imp"><b>Qué implica</b>Tu ficha puede llevar la tarifa exacta y enlazar al pago oficial. A futuro es el gancho natural de una integración, y mientras tanto ya resuelve una fricción real de cada salida.</p>
+      </div>
+
+      <div class="card flag">
+        <h3>Ya hay dos jugadores locales <span class="src">Hallazgo 4</span></h3>
+        <p><strong>Pateperro</strong> es una app de destinos de ecoturismo en Centroamérica, con presencia en tiendas y fichas de senderos panameños, apuntando a marketplace de emprendimientos. <strong>Caminando Panamá</strong> es un sitio con fichas estructuradas de senderos en español, con niveles de dificultad ya clasificados y una misión de conservación.</p>
+        <p class="imp"><b>Qué implica</b>No estás en un vacío, y eso es buena señal: valida la demanda. Ninguno de los dos coordina salidas en grupo — siguen siendo catálogos. Tu tesis se sostiene y además ganas socios potenciales de contenido.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========= 2. COMPETENCIA ========= -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">02 — Panorama</p>
+      <h2>Contra qué compites de verdad</h2>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="wide">
+        <thead>
+          <tr><th>Quién</th><th>Qué hace bien</th><th>Datos PA</th><th>Coordina grupo</th><th>Offline</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Grupo de WhatsApp</b><span class="num" style="display:block;color:var(--ink-3)">tu competencia real</span></td>
+            <td>Todo el mundo ya está ahí. Cero fricción de adopción. Coordinación instantánea.</td>
+            <td><span class="tag t-no">Ninguno</span></td>
+            <td><span class="tag t-mid">Caótico</span></td>
+            <td><span class="tag t-no">No</span></td>
+          </tr>
+          <tr>
+            <td><b>Caminando Panamá</b></td>
+            <td>Fichas en español con dificultad clasificada. Misión de conservación, credibilidad local.</td>
+            <td><span class="tag t-ok">Bueno</span></td>
+            <td><span class="tag t-no">No</span></td>
+            <td><span class="tag t-no">No</span></td>
+          </tr>
+          <tr>
+            <td><b>Pateperro</b></td>
+            <td>App publicada, destinos de ecoturismo en Centroamérica, ambición de marketplace.</td>
+            <td><span class="tag t-mid">Parcial</span></td>
+            <td><span class="tag t-no">No</span></td>
+            <td><span class="tag t-q">Sin verificar</span></td>
+          </tr>
+          <tr>
+            <td><b>AllTrails</b></td>
+            <td>Escala global, tracking maduro, reseñas. Cobertura de los senderos famosos.</td>
+            <td><span class="tag t-mid">Parcial</span></td>
+            <td><span class="tag t-no">No</span></td>
+            <td><span class="tag t-ok">Sí, de pago</span></td>
+          </tr>
+          <tr>
+            <td><b>Wikiloc</b></td>
+            <td>Enorme volumen de tracks subidos por usuarios, con GPX descargable.</td>
+            <td><span class="tag t-mid">Disperso</span></td>
+            <td><span class="tag t-no">No</span></td>
+            <td><span class="tag t-ok">Sí</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <p class="eyebrow">La columna que decide</p>
+      <p>Nadie coordina la salida en grupo. Los catálogos son buenos catálogos y las apps globales son buenos trackers, pero la pregunta «¿quién va el sábado, a qué hora, dónde nos vemos y qué llevo?» sigue viviendo en un chat. Esa columna vacía es todo el producto.</p>
+    </div>
+  </section>
+
+  <!-- ========= 3. USUARIOS ========= -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">03 — Para quién</p>
+      <h2>Tres perfiles, un solo objeto</h2>
+      <p>El producto se diseña para el organizador. Los otros dos perfiles se benefician sin tener que aprender nada.</p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="mid">
+        <thead><tr><th>Perfil</th><th>Su trabajo real</th><th>Qué le resuelve</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>El organizador</b><span class="num" style="display:block;color:var(--ink-3)">usuario primario</span></td>
+            <td>Arma la salida, contesta las mismas cinco preguntas veinte veces, cuenta cuántos van, recuerda quién debe plata.</td>
+            <td>Una salida creada en dos minutos, con ficha, cupo, confirmaciones y recordatorio automático.</td>
+          </tr>
+          <tr>
+            <td><b>El participante</b></td>
+            <td>Decidir si va: si aguanta el nivel, cuánto tiempo toma, qué lleva, cómo llega, cuánto cuesta.</td>
+            <td>Un link que abre sin instalar nada y contesta todo antes de confirmar.</td>
+          </tr>
+          <tr>
+            <td><b>El explorador</b></td>
+            <td>Encontrar dónde ir el próximo fin de semana, filtrando por lo que le importa.</td>
+            <td>Buscador por cercanía, duración, dificultad, si hay cascada, si se puede con niños.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ========= 4. MAPAS ========= -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">04 — La decisión técnica que pediste</p>
+      <h2>Cómo entra Google Maps, y hasta dónde</h2>
+      <p>La respuesta no es sí ni no: es que Google Maps y un mapa de senderismo resuelven dos problemas distintos, y conviene usar cada uno donde gana. Separarlos también resuelve el problema legal.</p>
+    </div>
+
+    <div class="dia" role="img" aria-label="Diagrama de dos capas: la capa de llegar usa Google Maps y Waze para navegación en carro; la capa de caminar usa MapLibre con datos de OpenStreetMap y tus grabaciones GPX, con soporte offline. Solo el place_id cruza de una capa a la otra.">
+      <svg viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg">
+        <text class="m-h" x="30" y="24" style="fill:var(--ochre)">Capa A — Llegar a la entrada</text>
+        <rect class="m-a" x="24" y="36" width="452" height="140" rx="3"/>
+        <text class="m-t" x="48" y="70">Google Maps y Waze</text>
+        <text class="m-s" x="48" y="94">Autocompletado del punto de partida</text>
+        <text class="m-s" x="48" y="112">Enlace profundo de navegación en carro</text>
+        <text class="m-s" x="48" y="130">Vista de calle de la entrada real</text>
+        <text class="m-s" x="48" y="156" style="fill:var(--ochre)">Hay señal · Es la que la gente ya usa</text>
+
+        <text class="m-h" x="530" y="24" style="fill:var(--accent)">Capa B — Caminar el sendero</text>
+        <rect class="m-b" x="524" y="36" width="452" height="140" rx="3"/>
+        <text class="m-t" x="548" y="70">MapLibre + OpenStreetMap</text>
+        <text class="m-s" x="548" y="94">Geometría del sendero y tus grabaciones GPX</text>
+        <text class="m-s" x="548" y="112">Relieve, curvas de nivel, perfil de elevación</text>
+        <text class="m-s" x="548" y="130">Teselas descargables para usar sin señal</text>
+        <text class="m-s" x="548" y="156" style="fill:var(--accent)">No hay señal · Se guarda para siempre</text>
+
+        <line class="m-line" x1="500" y1="36" x2="500" y2="250"/>
+
+        <rect class="m-box" x="330" y="212" width="340" height="52" rx="3"/>
+        <text class="m-s" x="500" y="234" text-anchor="middle" style="fill:var(--ink)">Lo único que cruza de A hacia B:</text>
+        <text class="m-s" x="500" y="252" text-anchor="middle" style="fill:var(--accent)">place_id — exento del límite de 30 días</text>
+
+        <path class="m-line" d="M250,176 L250,196 L340,196 L340,212" style="stroke:var(--ochre); stroke-dasharray:none"/>
+        <path class="m-line" d="M750,176 L750,196 L660,196 L660,212" style="stroke:var(--accent); stroke-dasharray:none"/>
+      </svg>
+    </div>
+
+    <div class="cards">
+      <div class="card ok">
+        <h3>Lo que sí conviene de Google, y sale casi gratis</h3>
+        <p>El problema que la idea 11 del documento identificó —encontrar dónde empieza el sendero— se resuelve con <strong>enlaces profundos</strong>, que no consumen API, no cuestan nada y no tienen restricción de términos:</p>
+        <p><code>https://www.google.com/maps/dir/?api=1&amp;destination=LAT,LNG</code><br><code>https://waze.com/ul?ll=LAT,LNG&amp;navigate=yes</code></p>
+        <p class="imp"><b>El truco</b>Esas coordenadas son las que tú mediste con tu propio GPS en la entrada, no las que te dio Google. Son tuyas, las guardas para siempre y las mandas al navegador del usuario. Cero costo, cero conflicto legal, y resuelve el problema completo.</p>
+      </div>
+
+      <div class="card">
+        <h3>Dónde sí usas la API de pago, con cuidado</h3>
+        <p>Solo al cargar una ficha nueva, en tu panel de administración y no en la app de los usuarios: el autocompletado de lugares para fijar el punto de partida. Guardas el <code>place_id</code> —exento del límite— y descartas el resto.</p>
+        <p>Desde marzo de 2025 Google eliminó el crédito universal de 200 dólares y lo reemplazó por cupos gratuitos por producto, que no se acumulan entre sí. Usado solo en administración, tu volumen se queda cómodamente dentro del cupo.</p>
+      </div>
+
+      <div class="card">
+        <h3>El mapa del sendero: MapLibre sobre teselas abiertas</h3>
+        <p>MapLibre GL es la biblioteca; las teselas pueden venir de <strong>OpenFreeMap</strong>, que sirve teselas de OpenStreetMap sin llave ni tope de uso, o de <strong>Protomaps</strong>, que te deja alojar el mapa como un archivo en tu propio almacenamiento y pagar solo tu ancho de banda.</p>
+        <p>La geometría de los senderos sale de OpenStreetMap vía Overpass, bajo licencia ODbL —se usa libremente, se atribuye siempre— y se completa con los GPX que tú grabes caminando.</p>
+        <p class="imp"><b>Por qué importa para esto</b>Es la única de las dos capas que puede funcionar sin señal, que es la condición real del sendero panameño. Y no tiene medidor corriendo.</p>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <p class="eyebrow">La regla que no se puede romper</p>
+      <p>No mezcles las capas en una sola vista. Los términos de Google prohíben mostrar contenido derivado de sus servicios sobre un mapa que no sea de Google. Dibujar tu propio trazado sobre un mapa de Google sí está permitido; guardar coordenadas de Google en tu base de datos para siempre, no. Mantener la separación de este diagrama te deja del lado correcto sin pensarlo cada vez.</p>
+    </div>
+  </section>
+
+  <!-- ========= 5. SENDEROS ========= -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">05 — El contenido semilla</p>
+      <h2>Los senderos de arranque</h2>
+      <p>Estos son los candidatos para las primeras fichas. La columna de estado es honesta: lo verificado viene de fuentes publicadas, y el resto es trabajo de campo de la fase 1. <strong>Ningún dato de este cuadro debe publicarse en la app sin que lo confirmes tú.</strong></p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="wide">
+        <thead>
+          <tr><th>Sendero</th><th>Zona</th><th>Distancia</th><th>Tiempo</th><th>Dificultad</th><th>Estado del dato</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Cerro Ancón</b></td><td>Ciudad de Panamá</td><td class="num">4 km ida y vuelta</td><td class="num">1.5 h</td><td>Fácil</td><td><span class="tag t-ok">Publicado</span></td></tr>
+          <tr><td><b>Camino de Cruces</b><span class="num" style="display:block;color:var(--ink-3)">a Venta de Cruces</span></td><td>Parque Nacional Soberanía</td><td class="num">10.8 km</td><td class="num">6 h</td><td>Moderado</td><td><span class="tag t-ok">Publicado</span></td></tr>
+          <tr><td><b>Camino de Cruces</b><span class="num" style="display:block;color:var(--ink-3)">a Camino de Plantación</span></td><td>Parque Nacional Soberanía</td><td class="num">4.1 km</td><td class="num">2.5 h</td><td>Moderado</td><td><span class="tag t-ok">Publicado</span></td></tr>
+          <tr><td><b>Parque Natural Metropolitano</b><span class="num" style="display:block;color:var(--ink-3)">7 senderos</span></td><td>Ciudad de Panamá</td><td class="num">Varias</td><td class="num">Varias</td><td>Fácil / familiar</td><td><span class="tag t-mid">Falta desglose</span></td></tr>
+          <tr><td><b>Sendero Los Quetzales</b><span class="num" style="display:block;color:var(--ink-3)">Respingo ↔ Alto Chiquero</span></td><td>Boquete / Cerro Punta</td><td class="num">9.6–18.2 km</td><td class="num">4–7 h</td><td>Moderado · guía recomendado</td><td><span class="tag t-mid">Cifras en conflicto</span></td></tr>
+          <tr><td><b>Volcán Barú</b><span class="num" style="display:block;color:var(--ink-3)">ruta oeste y cumbre</span></td><td>Chiriquí</td><td class="num">Por verificar</td><td class="num">Por verificar</td><td>Exigente</td><td><span class="tag t-mid">Parcial</span></td></tr>
+          <tr><td><b>Los Cajones de Chame</b></td><td>Panamá Oeste</td><td class="num">—</td><td class="num">—</td><td>—</td><td><span class="tag t-q">Por verificar</span></td></tr>
+          <tr><td><b>Cascada La Gloria</b></td><td>Panamá Oeste</td><td class="num">—</td><td class="num">—</td><td>—</td><td><span class="tag t-q">Por verificar</span></td></tr>
+          <tr><td><b>Los Picachos de Olá</b></td><td>Veraguas</td><td class="num">—</td><td class="num">—</td><td>—</td><td><span class="tag t-q">Por verificar</span></td></tr>
+          <tr><td><b>Cerro Gaital</b></td><td>El Valle de Antón</td><td class="num">—</td><td class="num">—</td><td>—</td><td><span class="tag t-q">Por verificar</span></td></tr>
+          <tr><td><b>La India Dormida</b></td><td>El Valle de Antón</td><td class="num">—</td><td class="num">—</td><td>—</td><td><span class="tag t-q">Por verificar</span></td></tr>
+          <tr><td><b>Cerro Jefe y Cerro Azul</b></td><td>Panamá Este</td><td class="num">—</td><td class="num">—</td><td>—</td><td><span class="tag t-q">Por verificar</span></td></tr>
+          <tr><td><b>Altos de Campana</b></td><td>Panamá Oeste</td><td class="num">—</td><td class="num">—</td><td>—</td><td><span class="tag t-q">Por verificar</span></td></tr>
+          <tr><td><b>Pipeline Road</b></td><td>Gamboa / Soberanía</td><td class="num">—</td><td class="num">—</td><td>—</td><td><span class="tag t-q">Por verificar</span></td></tr>
+          <tr><td><b>El Copé</b><span class="num" style="display:block;color:var(--ink-3)">PN Omar Torrijos</span></td><td>Coclé</td><td class="num">—</td><td class="num">—</td><td>—</td><td><span class="tag t-q">Por verificar</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <p class="eyebrow">Lo que la investigación ya te dice sobre la calidad del dato</p>
+      <p>Para el Sendero Los Quetzales encontré tres cifras distintas de distancia según la fuente: 18.2 km, 9.6 km hasta el mirador de La Roca, y 9.5 km entre las estaciones de MiAmbiente. Eso no es un problema de la investigación: <strong>es exactamente la evidencia de que el dato panameño está fragmentado y sin verificar</strong>, que era la hipótesis del negocio. Una ficha que diga cuál es cuál, con la fecha en que se midió y quién lo midió, ya vale más que las tres fuentes juntas.</p>
+    </div>
+  </section>
+
+  <!-- ========= 6. DATOS ========= -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">06 — Modelo de datos</p>
+      <h2>Esquema, con lo que agregó la investigación</h2>
+      <p>La estructura de cinco entidades se sostiene. Lo que cambió es que el sendero necesita campos de cumplimiento regulatorio que antes no estaban, y que ahora hay una separación explícita entre geometría propia y referencias de terceros.</p>
+    </div>
+
+    <div class="schema">
+      <div class="sgroup" style="--lc:var(--l0);">
+        <div class="sgroup-h">Núcleo</div>
+        <div class="srow"><code>persona</code><span>Perfil, preferencias, contacto de emergencia.</span></div>
+        <div class="srow"><code>sendero</code><span>El lugar canónico. Uno por sendero real.</span></div>
+        <div class="srow"><code>sendero_campo</code><span>Un valor por campo con autor y fecha. La procedencia vive aquí.</span></div>
+        <div class="srow new"><code>sendero_geometria</code><span>Trazado propio en PostGIS, medido por ti o tomado de OSM. Nunca de Google.</span></div>
+        <div class="srow new"><code>sendero_acceso</code><span>Punto de entrada medido con tu GPS, <code>place_id</code> de referencia, foto de la entrada.</span></div>
+        <div class="srow"><code>salida</code><span>El eje. Sendero, organizador, fecha, punto de encuentro, cupo, estado.</span></div>
+        <div class="srow"><code>salida_persona</code><span>Invitado, confirmado, fue.</span></div>
+        <div class="srow"><code>registro</code><span>Lo que pasó, por persona y salida. Se escribe sin señal.</span></div>
+      </div>
+
+      <div class="sgroup" style="--lc:var(--l3);">
+        <div class="sgroup-h">Cumplimiento — nuevo, sale de la investigación</div>
+        <div class="srow new"><code>area_protegida</code><span>Parque o reserva al que pertenece el sendero, con su autoridad.</span></div>
+        <div class="srow new"><code>tarifa</code><span>Monto por categoría de visitante, con fecha de vigencia y fuente.</span></div>
+        <div class="srow new"><code>regla</code><span>Prohibiciones y requisitos vigentes, cada una citando su resolución.</span></div>
+        <div class="srow new"><code>requisito_salida</code><span>Qué exige esta salida en concreto: descargo firmado, pago, guía, registro previo.</span></div>
+      </div>
+
+      <div class="sgroup" style="--lc:var(--l1);">
+        <div class="sgroup-h">Social</div>
+        <div class="srow"><code>mensaje</code><span>Chat con alcance a una salida o a un grupo.</span></div>
+        <div class="srow"><code>media</code><span>Fotos atadas a un registro o a una salida.</span></div>
+        <div class="srow"><code>grupo</code><span>Comunidades recurrentes.</span></div>
+        <div class="srow"><code>reporte</code><span>Correcciones de la comunidad. Alimenta <code>sendero_campo</code>.</span></div>
+      </div>
+
+      <div class="sgroup" style="--lc:var(--l2);">
+        <div class="sgroup-h">Progreso — configuración, no estado</div>
+        <div class="srow"><code>logro_def</code><span>Definiciones declarativas. Agregar un logro es agregar una fila.</span></div>
+        <div class="srow"><code>mascota</code><span>Solo lo no derivable: nombre, ítems canjeados, apariencia.</span></div>
+        <div class="srow"><code>canje</code><span>Historial de canjes.</span></div>
+      </div>
+
+      <div class="sgroup" style="--lc:var(--l3);">
+        <div class="sgroup-h">Campo</div>
+        <div class="srow"><code>plan_en_tierra</code><span>Ruta, hora de retorno y contacto. La reformulación honesta del SOS.</span></div>
+        <div class="srow"><code>track_punto</code><span>Puntos GPS crudos. Tabla aparte porque crece rapidísimo.</span></div>
+      </div>
+
+      <div class="sgroup" style="--lc:var(--l4);">
+        <div class="sgroup-h">Servicios</div>
+        <div class="srow"><code>guia</code><span>Perfil verificado, con respaldo y desde cuándo.</span></div>
+        <div class="srow"><code>lista_carga</code><span>Comida, agua y equipo calculados por salida y número de personas.</span></div>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <p class="eyebrow">Regla de integridad que conviene dejar escrita en el esquema</p>
+      <p>Ninguna columna de coordenadas puede recibir un valor que venga de una API de Google. Vale la pena que <code>sendero_geometria</code> y <code>sendero_acceso</code> lleven un campo de origen obligatorio con valores acotados —medición propia, OpenStreetMap, aportación de usuario— para que la restricción sea del esquema y no de tu memoria dentro de ocho meses.</p>
+    </div>
+  </section>
+
+  <!-- ========= 7. STACK ========= -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">07 — Arquitectura técnica</p>
+      <h2>Stack</h2>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="mid">
+        <thead><tr><th>Pieza</th><th>Elección</th><th>Por qué esta y no otra</th></tr></thead>
+        <tbody>
+          <tr><td><b>Web</b></td><td>Next.js + TypeScript en Vercel</td><td>El link abre sin instalar y previsualiza bien en WhatsApp, que es el canal de difusión real.</td></tr>
+          <tr><td><b>Datos</b></td><td>Supabase — Postgres, PostGIS, Auth, Storage</td><td>PostGIS resuelve «senderos cerca de mí» sin servicio aparte. Un backend menos que escribir y mantener.</td></tr>
+          <tr><td><b>Mapa del sendero</b></td><td>MapLibre GL + OpenFreeMap o Protomaps</td><td>Único camino con offline y sin medidor. Ver sección 04.</td></tr>
+          <tr><td><b>Llegar a la entrada</b></td><td>Enlaces profundos a Google Maps y Waze</td><td>Gratis, sin API, sin restricción de términos, y es lo que la gente ya usa manejando.</td></tr>
+          <tr><td><b>Geometría</b></td><td>OpenStreetMap vía Overpass + GPX propios</td><td>ODbL permite uso y almacenamiento permanente. Atribución obligatoria.</td></tr>
+          <tr><td><b>Móvil</b></td><td>Expo + React Native, desde la fase 4</td><td>GPS en segundo plano, reloj y mapas offline necesitan nativo. Reusa dominio y API.</td></tr>
+          <tr><td><b>Monorepo</b></td><td><code>apps/web</code>, <code>apps/movil</code>, <code>packages/dominio</code>, <code>packages/api</code></td><td>Las costuras se ponen en la fase 0 aunque <code>apps/movil</code> quede vacío medio año.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ========= 8. FASES ========= -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">08 — Ejecución</p>
+      <h2>Seis fases, con criterios de aceptación</h2>
+      <p>A 8–10 horas por semana son unos siete u ocho meses hasta las 18 ideas. Cada fase cierra solo cuando sus criterios se cumplen; si no, no se pasa a la siguiente.</p>
+    </div>
+
+    <div class="phases">
+
+      <article class="phase" style="--lc:var(--l0);">
+        <div class="phase-rail"><span class="wk"><b>Fase 0</b>2–3 semanas</span><span class="pctv">0%<small>ideas vivas</small></span></div>
+        <div class="phase-body">
+          <h3>El esqueleto</h3>
+          <p>Nadie usa nada al final de esta fase, y está bien. Es la que decide si las cinco siguientes son fáciles o dolorosas.</p>
+          <ul class="tasks">
+            <li>Monorepo con los cuatro paquetes y despliegue automático.</li>
+            <li><strong>El esquema completo</strong>, incluidas las tablas de cumplimiento y de capas lejanas.</li>
+            <li>La restricción de origen de coordenadas, escrita en el esquema.</li>
+            <li>Autenticación, URL pública por objeto y banderas de capa.</li>
+            <li><code>calcularLogros(registros)</code> definida como función pura, aunque devuelva vacío.</li>
+          </ul>
+          <div class="acc"><h4>Criterios de aceptación</h4><ul>
+            <li>Un commit a <code>main</code> despliega solo.</li>
+            <li>Insertar una coordenada con origen Google falla a nivel de base de datos.</li>
+            <li>Cada una de las 18 ideas tiene su tabla destino identificada.</li>
+          </ul></div>
+        </div>
+      </article>
+
+      <article class="phase" style="--lc:var(--l0);">
+        <div class="phase-rail"><span class="wk"><b>Fase 1</b>5–6 semanas</span><span class="pctv">39%<small>7 de 18</small></span></div>
+        <div class="phase-body">
+          <h3>El ciclo mínimo completo</h3>
+          <p>Una vuelta entera: sendero → salida → confirmar → registro manual. Básico en cada paso, pero el circuito cierra.</p>
+          <ul class="tasks">
+            <li>Ficha con acceso, enlace de navegación, foto de la entrada, dificultad, reglas, tarifa y peligros.</li>
+            <li>Búsqueda y filtros: cercanía, duración, cascada o río, apto para niños.</li>
+            <li>Crear salida, invitar por link, confirmar, recordatorio la noche anterior.</li>
+            <li><strong>Carga a mano 15 senderos</strong>, verificando en campo lo que la sección 05 marca sin verificar.</li>
+            <li>Bloque de cumplimiento en cada ficha, citando la resolución vigente.</li>
+          </ul>
+          <div class="acc"><h4>Criterios de aceptación</h4><ul>
+            <li>Tres salidas reales coordinadas de punta a punta por la plataforma.</li>
+            <li>Un invitado sin cuenta abre el link y entiende todo sin preguntar nada.</li>
+            <li>Las 15 fichas tienen fecha de verificación y responsable.</li>
+          </ul></div>
+        </div>
+      </article>
+
+      <article class="phase" style="--lc:var(--l1);">
+        <div class="phase-rail"><span class="wk"><b>Fase 2</b>3–4 semanas</span><span class="pctv">44%<small>8 de 18</small></span></div>
+        <div class="phase-body">
+          <h3>La capa social</h3>
+          <p>Pocas ideas nuevas, pero enciende el mecanismo que mantiene vivos los datos y convierte la herramienta en comunidad.</p>
+          <ul class="tasks">
+            <li>Chat por salida y comentarios en fichas.</li>
+            <li>Fotos y álbum automático por salida.</li>
+            <li>Grupos: a la tercera invitación a la misma gente, se ofrece crearlo.</li>
+            <li><strong>Reportes de corrección</strong> con cola de aprobación.</li>
+          </ul>
+          <div class="acc"><h4>Criterios de aceptación</h4><ul>
+            <li>Al menos un reporte de corrección enviado por alguien que no eres tú.</li>
+            <li>Las fotos de una salida terminan en la plataforma, no solo en el chat.</li>
+          </ul></div>
+        </div>
+      </article>
+
+      <article class="phase" style="--lc:var(--l2);">
+        <div class="phase-rail"><span class="wk"><b>Fase 3</b>5–6 semanas</span><span class="pctv">78%<small>14 de 18</small></span></div>
+        <div class="phase-body">
+          <h3>La capa de progreso</h3>
+          <p>El salto grande de cobertura, y barato: todo es derivación pura sobre datos que ya tienes.</p>
+          <ul class="tasks">
+            <li>Estadísticas: cerros distintos, distancia, desnivel, racha.</li>
+            <li>Badges declarativos y planificador de próximos lugares.</li>
+            <li><strong>La mascota</strong> y su sistema de canje. Conviene antes de abrir al público.</li>
+            <li>Rankings derivados por métrica elegible, sin la de velocidad.</li>
+          </ul>
+          <div class="acc"><h4>Criterios de aceptación</h4><ul>
+            <li>Agregar un logro nuevo no requiere migración ni despliegue.</li>
+            <li>Recalcular desde cero da el mismo resultado que el incremental.</li>
+          </ul></div>
+        </div>
+      </article>
+
+      <article class="phase" style="--lc:var(--l3);">
+        <div class="phase-rail"><span class="wk"><b>Fase 4</b>7–8 semanas</span><span class="pctv">89%<small>16 de 18</small></span></div>
+        <div class="phase-body">
+          <h3>La capa de campo</h3>
+          <p>La más difícil técnicamente, y la razón por la que el monorepo existía desde el primer commit.</p>
+          <ul class="tasks">
+            <li>App con Expo, reusando dominio y API.</li>
+            <li>Tracking GPS en segundo plano y sincronización offline del registro.</li>
+            <li><strong>Mapas offline</strong> con teselas descargables por región.</li>
+            <li>Conexión con reloj vía Salud y Google Fit.</li>
+            <li><strong>Plan en tierra</strong>, que funciona sin cobertura.</li>
+          </ul>
+          <div class="acc"><h4>Criterios de aceptación</h4><ul>
+            <li>Una salida completa en modo avión: registro, fotos y notas sincronizan al volver.</li>
+            <li>El plan en tierra dispara el aviso sin que el teléfono del senderista tenga señal.</li>
+          </ul></div>
+        </div>
+      </article>
+
+      <article class="phase" style="--lc:var(--l4);">
+        <div class="phase-rail"><span class="wk"><b>Fase 5</b>3–4 semanas</span><span class="pctv">100%<small>18 de 18</small></span></div>
+        <div class="phase-body">
+          <h3>La capa de servicios</h3>
+          <p>Las dos últimas ideas, y las que abren la puerta a que esto algún día se sostenga solo.</p>
+          <ul class="tasks">
+            <li>Calculadora de comida, agua y peso por salida y número de personas.</li>
+            <li>Directorio de guías verificados, con respaldo y canal de reportes desde el día uno.</li>
+          </ul>
+          <div class="acc"><h4>Criterios de aceptación</h4><ul>
+            <li>Ningún guía aparece publicado sin verificación registrada.</li>
+            <li>La calculadora contrasta contra el peso real reportado en registros previos.</li>
+          </ul></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ========= 9. LEGAL ========= -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">09 — Cumplimiento y seguridad</p>
+      <h2>Lo que no es opcional</h2>
+    </div>
+
+    <div class="cards">
+      <div class="card flag">
+        <h3>El descargo de responsabilidad de MiAmbiente</h3>
+        <p>La resolución exige firmarlo antes de iniciar la actividad en un área protegida. Tu plataforma no puede sustituirlo ni firmarlo por nadie, pero sí puede evitar que la gente llegue sin saber que existe: la ficha lo anuncia y la salida lo pone como requisito antes de confirmar.</p>
+        <p class="imp"><b>Riesgo si lo ignoras</b>Organizas gente que llega sin cumplir y se le niega la entrada. Una vez que pasa, la confianza en la ficha se cae entera.</p>
+      </div>
+      <div class="card flag">
+        <h3>Mascotas: la respuesta cambió</h3>
+        <p>La idea 16 preguntaba si se puede ir con mascotas. En áreas protegidas la resolución las prohíbe, salvo animales de apoyo certificados. El campo debe distinguir entre área protegida y sendero libre, porque la respuesta no es la misma.</p>
+      </div>
+      <div class="card flag">
+        <h3>Fecha de vigencia en todo dato regulatorio</h3>
+        <p>Tarifas y reglas cambian por resolución. Cada fila de <code>tarifa</code> y <code>regla</code> guarda su fuente y su fecha, y la ficha muestra ambas. Un dato regulatorio sin fecha es un pasivo, no un activo.</p>
+      </div>
+      <div class="card">
+        <h3>Lo que ya estaba decidido y sigue igual</h3>
+        <p>El SOS entra como plan en tierra, no como botón de emergencia. El ranking de velocidad queda apagado. Los tracks publicados recortan inicio y fin por defecto. Ningún guía se publica sin verificación.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= 10. NEXT ========= -->
+  <div class="next">
+    <p class="eyebrow">Empieza aquí</p>
+    <h2>Fase 0, semana 1</h2>
+    <ol>
+      <li>Levanta el <strong>monorepo</strong> con los cuatro paquetes y el despliegue automático.</li>
+      <li>Escribe el <strong>esquema completo</strong> con las tablas de cumplimiento incluidas, y la restricción de origen de coordenadas como restricción de base de datos.</li>
+      <li>Define <code>calcularLogros(registros)</code> como <strong>función pura</strong>, aunque devuelva vacío.</li>
+      <li>Sal a caminar <strong>Cerro Ancón</strong>, que es el más accesible, y graba el GPX y la foto de la entrada. Es tu primera ficha verificada y tu prueba de todo el flujo de datos.</li>
+    </ol>
+  </div>
+
+  <footer>
+    Fuentes de la investigación: términos y precios de Google Maps Platform · Resolución DM-0173-2026 y tarifas de MiAmbiente · fichas de Caminando Panamá, Pateperro, AllTrails y Wikiloc · documentación de OpenStreetMap, MapLibre, Protomaps y OpenFreeMap.<br>
+    Origen del producto: «Ideas app» · Google Drive · 18 ideas · 18 colocadas.<br>
+    PRD v1.0 · Agosto 2026 · Los datos de senderos marcados sin verificar requieren confirmación en campo antes de publicarse.
+  </footer>
+
+</div>
