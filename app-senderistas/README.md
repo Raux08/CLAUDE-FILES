@@ -1,66 +1,90 @@
-# App de senderistas — Plan de exploración
+# App de senderistas — Arquitectura de plataforma
 
-Plan de 4 semanas para decidir si vale la pena construir una app de senderismo
-para la comunidad en Panamá, partiendo del documento **«Ideas app»** (18 ideas)
-en Google Drive.
+Cómo unificar las 18 ideas del documento **«Ideas app»** (Google Drive) en una
+sola plataforma para senderistas en Panamá, sin reescribir el núcleo a medida
+que se agregan.
 
-- **Alcance:** proyecto personal / de comunidad
+- **Ambición:** una sola plataforma que haga comunidad y sea el referente
 - **Mercado:** Panamá
 - **Recursos:** un builder + Claude Code
-- **Documento visual:** [`plan-exploracion.html`](./plan-exploracion.html)
+- **Documento visual:** [`arquitectura-plataforma.html`](./arquitectura-plataforma.html)
 
-## Diagnóstico
+## La tesis
 
-Las 18 ideas del documento no son features de una app: son ocho productos
-distintos. El trabajo es elegir uno.
+Las 18 ideas no son ocho productos: son una sola cosa vista en cuatro momentos
+—antes de caminar, durante, al terminar, y lo que se acumula—. Lo que las une
+es un objeto que ninguna app grande modela: **la salida en grupo**.
 
-| Grupo | Ideas | Veredicto |
+AllTrails modela `Sendero` + `Actividad(usuario)`. Strava modela
+`Actividad(usuario)` + `Segmento`. Ambos tratan la caminata como algo que le
+pasa a *una* persona, y por eso no pueden agregarle comunidad encima: no cabe
+en su modelo de datos.
+
+El ciclo: **Sendero → Salida → Registro → Progreso → Sendero**, más un arco de
+retorno donde *el registro corrige la ficha*.
+
+## Las 18 ideas, colocadas
+
+| Entidad | Ideas |
+|---|---|
+| **Sendero** — el lugar curado | 2, 11, 14, 15, 16, 18 |
+| **Salida** — el evento, el eje | 6, 10, 12, 13, 17 |
+| **Registro** — lo que pasó | 1, 5, 8, 9 |
+| **Progreso** — derivado | 3, 4, 7 |
+| **Persona y grupo** | 1, 17 |
+
+Cinco tablas absorben dieciocho ideas: la señal de que sí es un solo producto.
+
+## Siete decisiones de base
+
+1. **La salida es el objeto central**, no el sendero ni la actividad
+2. **La ficha se versiona por campo**, con autor y fecha
+3. **Todo el progreso es derivado**, nunca escrito
+4. **Un API, dos clientes**, monorepo desde el primer commit
+5. **Todo objeto tiene URL pública compartible**
+6. **El registro se escribe offline primero**
+7. **Cada capa se enciende con una bandera**
+
+## Capas
+
+| Capa | Contenido | Ideas |
 |---|---|---|
-| Ficha y descubrimiento de senderos | 2, 11, 14, 15, 16, 18 | **Ahora** |
-| Coordinación de quedadas | 13, 17 | **Ahora** |
-| Preparación y carga | 6 | Después |
-| Tracking y wearables | 1, 5, 8 | Después |
-| Gamificación y mascota | 3, 4, 7 | Después |
-| Directorio de guías | 10 | Después |
-| Récords de velocidad | 9 | No |
-| Botón de SOS | 12 | No así |
+| 0 · Núcleo | Sendero, salida, registro, persona | 2, 11, 14, 15, 16, 17, 18 |
+| 1 · Social | Chat, fotos, grupos, reportes | 13, 17 |
+| 2 · Progreso | Stats, badges, mascota, rankings | 1, 3, 4, 5, 7, 9 |
+| 3 · Campo | GPS, reloj, offline, plan en tierra | 1, 5, 8, 12 |
+| 4 · Servicios | Guías, calculadora de carga | 6, 10 |
 
-## La apuesta
+## Secuencia
 
-La competencia no es AllTrails, es el grupo de WhatsApp. La rebanada v1 son
-15–20 senderos con ficha impecable más la forma más fácil de armar una salida
-sobre uno de ellos, compartible como link que abre sin instalar nada.
+A 8–10 h/semana, unos 7–8 meses hasta las 18 ideas.
 
-## Las cinco preguntas a responder
-
-1. ¿La gente ya resuelve esto suficientemente bien en WhatsApp?
-2. ¿Qué tan malo es de verdad el dato de senderos panameños hoy?
-3. ¿Alguien que no sea el autor va a crear una quedada?
-4. ¿La ficha se lee antes de salir?
-5. ¿Quién actualiza el dato cuando el mundo cambia?
-
-## Las cuatro semanas
-
-| | Fase | Sale con |
+| Fase | Duración | Ideas vivas |
 |---|---|---|
-| S0 | Recortar | Una frase, 15 senderos, lista de exclusiones |
-| S1 | Realidad de campo (sin código) | Número de cobertura de datos, 8 conversaciones, fricciones |
-| S2 | La rebanada delgada | Algo desplegado en una URL real |
-| S3 | En manos reales | 3 quedadas ejecutadas |
-| S4 | Decidir | Una decisión escrita y fechada |
+| 0 · El esqueleto | 2–3 sem | 0% — pero todas posibles |
+| 1 · El ciclo mínimo completo | 5–6 sem | 39% (7/18) |
+| 2 · Capa social | 3–4 sem | 44% (8/18) |
+| 3 · Capa de progreso | 5–6 sem | 78% (14/18) |
+| 4 · Capa de campo | 7–8 sem | 89% (16/18) |
+| 5 · Capa de servicios | 3–4 sem | 100% (18/18) |
 
-## Stack propuesto
+## Las dos ideas que cambian de forma
 
-Next.js + TypeScript en Vercel · Supabase (Postgres + PostGIS + Storage) ·
-MapLibre GL con tiles de OpenFreeMap o Protomaps · OpenStreetMap vía Overpass
-(ODbL, requiere atribución) · Expo más adelante, solo si hace falta tracking
-en segundo plano.
+Ninguna se descarta; las dos entran completas al modelo con otra forma.
 
-## Advertencias de seguridad
+- **Idea 12 (SOS) → plan en tierra.** No hay señal celular en la mayoría de
+  senderos panameños. Un SOS que falla en silencio es peor que ninguno. En su
+  lugar, un `plan_en_tierra` colgado de la salida: ruta, hora de retorno y
+  contacto; si nadie marca «volvimos», se avisa. Funciona sin cobertura.
+- **Idea 9 (récords) → rankings elegibles.** El ranking de velocidad incentiva
+  imprudencia en terreno técnico con rescate limitado; sigue sin recomendarse.
+  Arquitectónicamente entra como derivación pura,
+  `ranking(métrica, ámbito, periodo)`, y la métrica de velocidad es una fila de
+  configuración que se puede encender o no.
 
-Tres ideas del documento pueden causar daño real y están desaconsejadas tal
-como están escritas: el botón de SOS (no hay cobertura celular en la mayoría
-de senderos; un SOS que falla en silencio es peor que ninguno), el ranking de
-tiempos más rápidos (incentiva imprudencia en terreno técnico) y el directorio
-de guías (listar a alguien es avalarlo). El documento visual propone una
-alternativa concreta para cada una.
+## El foso
+
+No son las features: es el bucle de datos vivos. Cada salida genera un
+registro, cada registro corrige la ficha, y la ficha corregida mejora la
+siguiente salida. La información se mantiene sola porque la mantiene quien
+camina.
