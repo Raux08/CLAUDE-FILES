@@ -1,0 +1,990 @@
+<title>La salida como centro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+
+<style>
+/* ---------- tokens: light ---------- */
+:root{
+  --bg:#F1F3EE;
+  --surface:#FFFFFF;
+  --surface-2:#E7EBE2;
+  --ink:#161A15;
+  --ink-2:#4B534A;
+  --ink-3:#6E766B;
+  --line:#D4DACE;
+  --line-strong:#B9C1B2;
+  --accent:#2F5D45;
+  --accent-soft:#DDE8E0;
+  --ochre:#8F6714;
+  --ochre-soft:#F0E6CE;
+  --clay:#9A3722;
+  --clay-soft:#F4E0D9;
+  --l0:#2F5D45;
+  --l1:#55793F;
+  --l2:#86883A;
+  --l3:#B08E2C;
+  --l4:#C2A75B;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E120E;
+    --surface:#161B15;
+    --surface-2:#1E241C;
+    --ink:#E7ECE3;
+    --ink-2:#A6AFA1;
+    --ink-3:#828B7D;
+    --line:#2A3227;
+    --line-strong:#3C463A;
+    --accent:#82C29C;
+    --accent-soft:#1B2A21;
+    --ochre:#DCAE4A;
+    --ochre-soft:#2A2416;
+    --clay:#E58A6C;
+    --clay-soft:#2C1B15;
+    --l0:#4E8C69;
+    --l1:#6E9A4A;
+    --l2:#9EA24A;
+    --l3:#C7A03A;
+    --l4:#DCC684;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E120E;
+  --surface:#161B15;
+  --surface-2:#1E241C;
+  --ink:#E7ECE3;
+  --ink-2:#A6AFA1;
+  --ink-3:#828B7D;
+  --line:#2A3227;
+  --line-strong:#3C463A;
+  --accent:#82C29C;
+  --accent-soft:#1B2A21;
+  --ochre:#DCAE4A;
+  --ochre-soft:#2A2416;
+  --clay:#E58A6C;
+  --clay-soft:#2C1B15;
+  --l0:#4E8C69;
+  --l1:#6E9A4A;
+  --l2:#9EA24A;
+  --l3:#C7A03A;
+  --l4:#DCC684;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Newsreader",Georgia,"Times New Roman",serif;
+  font-size:19px;
+  line-height:1.62;
+  margin:0;
+  -webkit-font-smoothing:antialiased;
+}
+
+.wrap{
+  max-width:54rem;
+  margin:0 auto;
+  padding:clamp(2rem,5vw,4.5rem) clamp(1.15rem,4vw,2rem) 6rem;
+}
+
+h1,h2,h3,h4{font-family:"Archivo Narrow","Arial Narrow",Helvetica,Arial,sans-serif;}
+.eyebrow,.chip,.mono,th,.dnum,.pct{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;}
+
+.eyebrow{
+  font-size:.7rem;
+  font-weight:500;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+  margin:0 0 1rem;
+}
+
+h1{
+  font-size:clamp(2.6rem,7.5vw,4.4rem);
+  font-weight:700;
+  line-height:.95;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+  margin:0 0 1.1rem;
+}
+.lede{
+  font-size:clamp(1.08rem,2.3vw,1.3rem);
+  line-height:1.5;
+  color:var(--ink-2);
+  max-width:40ch;
+  margin:0;
+}
+h2{
+  font-size:clamp(1.6rem,3.9vw,2.1rem);
+  font-weight:700;
+  line-height:1.1;
+  letter-spacing:-.01em;
+  text-wrap:balance;
+  margin:0 0 .5rem;
+}
+h3{
+  font-size:1.14rem;
+  font-weight:700;
+  line-height:1.25;
+  margin:0 0 .4rem;
+}
+h4{
+  font-size:.95rem;
+  font-weight:700;
+  margin:0 0 .3rem;
+}
+p{margin:0 0 1.05rem; max-width:66ch;}
+p:last-child{margin-bottom:0;}
+strong{font-weight:600; color:var(--ink);}
+em{font-style:italic;}
+code{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.86em;
+  background:var(--surface-2);
+  padding:.08em .35em;
+  border-radius:2px;
+}
+
+a{color:var(--accent); text-underline-offset:2px;}
+a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px;}
+
+section{
+  padding-top:clamp(2.75rem,6vw,4.25rem);
+  margin-top:clamp(2.75rem,6vw,4.25rem);
+  border-top:1px solid var(--line);
+}
+.sec-head{margin-bottom:1.9rem;}
+.sec-head .eyebrow{margin-bottom:.55rem;}
+.sec-head p{color:var(--ink-2); max-width:62ch;}
+
+/* ---------- hero ---------- */
+.hero{display:flex; flex-direction:column; gap:2.5rem;}
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.4rem .95rem;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.71rem;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+}
+.hero-meta span + span::before{content:"·"; margin-right:.95rem; color:var(--line-strong);}
+
+.dia{
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:3px;
+  background:var(--surface);
+  padding:1rem .5rem;
+}
+.dia svg{display:block; min-width:680px; width:100%; height:auto;}
+.d-box{fill:var(--surface-2); stroke:var(--line-strong); stroke-width:1;}
+.d-box-hub{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.75;}
+.d-t{
+  font-family:"Archivo Narrow",sans-serif;
+  font-size:16px;
+  font-weight:700;
+  fill:var(--ink);
+  letter-spacing:.01em;
+}
+.d-s{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:9px;
+  letter-spacing:.06em;
+  fill:var(--ink-3);
+}
+.d-arr{stroke:var(--ink-2); stroke-width:1.6; fill:none;}
+.d-arc{stroke:var(--accent); stroke-width:1.4; fill:none; stroke-dasharray:4 3;}
+.d-lab{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:9.5px;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  fill:var(--accent);
+}
+
+/* ---------- placement table ---------- */
+.tbl-wrap{overflow-x:auto;}
+table{border-collapse:collapse; width:100%; min-width:38rem; font-size:.94rem;}
+th{
+  font-size:.66rem;
+  font-weight:500;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+  text-align:left;
+  padding:0 .85rem .6rem 0;
+  border-bottom:1px solid var(--line-strong);
+  white-space:nowrap;
+}
+td{
+  padding:.8rem .85rem;
+  padding-left:0;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+  line-height:1.42;
+}
+td:first-child{width:11rem;}
+td:last-child,th:last-child{padding-right:0;}
+.ent{
+  font-family:"Archivo Narrow",sans-serif;
+  font-weight:700;
+  font-size:1.02rem;
+  display:block;
+}
+.ent-k{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.7rem;
+  color:var(--ink-3);
+  letter-spacing:.04em;
+  display:block;
+  margin-top:.15rem;
+}
+.nums{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.78rem;
+  color:var(--accent);
+  letter-spacing:.03em;
+  display:block;
+  margin-top:.3rem;
+}
+
+/* ---------- decisions ---------- */
+.decs{display:grid; gap:1rem;}
+.dec{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:3px;
+  padding:1.3rem 1.4rem;
+  display:grid;
+  grid-template-columns:2.2rem 1fr;
+  gap:0 1rem;
+}
+.dnum{
+  font-size:.8rem;
+  color:var(--accent);
+  padding-top:.25rem;
+  font-variant-numeric:tabular-nums;
+}
+.dec h3{margin-bottom:.5rem;}
+.dec p{font-size:.97rem; margin-bottom:.7rem;}
+.cost{
+  font-size:.9rem;
+  color:var(--ink-2);
+  border-left:2px solid var(--clay);
+  padding-left:.8rem;
+  margin-bottom:0 !important;
+}
+.cost b{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.72rem;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--clay);
+  display:block;
+  margin-bottom:.15rem;
+}
+
+/* ---------- schema ---------- */
+.schema{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:3px;
+  overflow:hidden;
+}
+.sgroup{border-bottom:1px solid var(--line);}
+.sgroup:last-child{border-bottom:0;}
+.sgroup-h{
+  display:flex;
+  align-items:center;
+  gap:.7rem;
+  padding:.7rem 1.2rem;
+  background:var(--surface-2);
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.68rem;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--ink-2);
+}
+.sgroup-h::before{content:""; width:10px; height:10px; border-radius:2px; background:var(--lc); flex:none;}
+.srows{display:grid; padding:.35rem 0;}
+.srow{
+  display:grid;
+  grid-template-columns:12rem 1fr;
+  gap:.15rem 1.2rem;
+  padding:.5rem 1.2rem;
+}
+.srow code{background:none; padding:0; color:var(--accent); font-size:.85rem; font-weight:500;}
+.srow span{font-size:.9rem; color:var(--ink-2); line-height:1.4;}
+
+/* ---------- layers ---------- */
+.layers{display:grid; gap:.5rem;}
+.layer{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:0 1.1rem;
+  align-items:center;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:5px solid var(--lc);
+  border-radius:3px;
+  padding:.9rem 1.2rem;
+}
+.layer-n{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.68rem;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+}
+.layer-b b{font-family:"Archivo Narrow",sans-serif; font-size:1.05rem; display:block;}
+.layer-b span{font-size:.9rem; color:var(--ink-2); line-height:1.4;}
+.layer .nums{margin:0; white-space:nowrap; text-align:right;}
+
+/* ---------- phases ---------- */
+.phases{display:grid;}
+.phase{
+  display:grid;
+  grid-template-columns:6.5rem 1fr;
+  gap:0 1.6rem;
+  padding:1.9rem 0;
+  border-bottom:1px solid var(--line);
+}
+.phase:first-child{border-top:1px solid var(--line);}
+.phase-rail{position:relative;}
+.phase-rail::before{
+  content:"";
+  position:absolute;
+  left:0; top:.3rem;
+  width:4px; height:2.4rem;
+  border-radius:2px;
+  background:var(--lc);
+}
+.wk{
+  display:block;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.67rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+  padding-left:.95rem;
+  line-height:1.4;
+}
+.wk b{display:block; color:var(--ink); font-weight:500; font-size:.95rem; letter-spacing:0;}
+.pct{
+  display:block;
+  padding-left:.95rem;
+  margin-top:.7rem;
+  font-size:1.35rem;
+  color:var(--lc);
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+}
+.pct small{
+  display:block;
+  font-size:.6rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+  margin-top:.25rem;
+}
+.phase-body > p{color:var(--ink-2); font-size:.99rem;}
+.tasks{list-style:none; margin:.9rem 0 0; padding:0; display:grid; gap:.6rem;}
+.tasks li{position:relative; padding-left:1.35rem; font-size:.97rem; line-height:1.48; max-width:62ch;}
+.tasks li::before{
+  content:"";
+  position:absolute;
+  left:0; top:.62em;
+  width:6px; height:6px;
+  border-radius:1px;
+  background:var(--lc);
+}
+.out{
+  margin-top:1rem;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.78rem;
+  line-height:1.5;
+  color:var(--ink-2);
+  border-left:2px solid var(--line-strong);
+  padding-left:.85rem;
+  max-width:58ch;
+}
+.out b{color:var(--ink); font-weight:500;}
+
+/* ---------- reshape ---------- */
+.rs{display:grid; gap:1rem;}
+.rsitem{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:3px;
+  padding:1.25rem 1.4rem;
+}
+.rsitem h3{display:flex; flex-wrap:wrap; align-items:baseline; gap:.6rem;}
+.rsitem h3 .src{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.7rem;
+  font-weight:400;
+  letter-spacing:.08em;
+  color:var(--ink-3);
+  text-transform:uppercase;
+}
+.rsitem p{font-size:.96rem;}
+.rsitem .fits{
+  font-size:.93rem;
+  color:var(--ink-2);
+  border-left:2px solid var(--accent);
+  padding-left:.8rem;
+  margin-bottom:0;
+}
+.rsitem .fits b{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.72rem;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--accent);
+  display:block;
+  margin-bottom:.15rem;
+}
+
+.callout{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:3px solid var(--accent);
+  border-radius:2px;
+  padding:1.15rem 1.3rem;
+  margin-top:1.75rem;
+}
+.callout .eyebrow{margin-bottom:.5rem;}
+.callout p{font-size:.96rem; max-width:62ch;}
+
+.next{
+  background:var(--ink);
+  color:var(--bg);
+  border-radius:3px;
+  padding:clamp(1.5rem,4vw,2.25rem);
+  margin-top:clamp(2.75rem,6vw,4.25rem);
+}
+.next .eyebrow{color:var(--ink-3);}
+.next h2{color:var(--bg); margin-bottom:.9rem;}
+.next ol{margin:0; padding-left:1.3rem; display:grid; gap:.6rem;}
+.next li{font-size:1rem; line-height:1.5; max-width:58ch;}
+.next li::marker{font-family:"IBM Plex Mono",monospace; font-size:.85rem; color:var(--l4);}
+.next strong{color:var(--bg);}
+
+footer{
+  margin-top:3.5rem;
+  padding-top:1.5rem;
+  border-top:1px solid var(--line);
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.72rem;
+  letter-spacing:.07em;
+  color:var(--ink-3);
+  line-height:1.7;
+}
+
+@media (max-width:600px){
+  body{font-size:18px;}
+  .phase{grid-template-columns:1fr; gap:.85rem;}
+  .phase-rail{display:flex; align-items:center; gap:.9rem; flex-wrap:wrap;}
+  .phase-rail::before{position:static; width:2.2rem; height:4px;}
+  .wk{padding-left:0;}
+  .wk b{display:inline;}
+  .pct{padding-left:0; margin-top:0; font-size:1.1rem;}
+  .pct small{display:inline; margin-left:.4rem;}
+  .srow{grid-template-columns:1fr;}
+  .layer{grid-template-columns:1fr; gap:.5rem;}
+  .layer .nums{text-align:left;}
+  .dec{grid-template-columns:1fr; gap:.4rem;}
+  .dnum{padding-top:0;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important;}
+}
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Arquitectura de plataforma · Ideas app</p>
+      <h1>La salida como centro</h1>
+      <p class="lede">Cómo hacer que las 18 ideas dejen de ser ocho productos sueltos y se conviertan en uno solo, sin reescribir nada en el camino.</p>
+    </div>
+
+    <div class="dia" role="img" aria-label="Diagrama del ciclo: Sendero lleva a Salida, Salida a Registro, Registro a Progreso, y Progreso vuelve a Sendero. Además el Registro corrige la ficha del Sendero.">
+      <svg viewBox="0 0 1000 330" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- feedback arc: registro corrige la ficha -->
+        <path class="d-arc" d="M622,92 C622,38 622,32 560,32 L200,32 C138,32 138,38 138,92"/>
+        <polygon points="138,96 133,84 143,84" style="fill:var(--accent)"/>
+        <text class="d-lab" x="380" y="26" text-anchor="middle">El registro corrige la ficha</text>
+
+        <!-- boxes -->
+        <rect class="d-box" x="46" y="92" width="185" height="86" rx="3"/>
+        <text class="d-t" x="138" y="128" text-anchor="middle">SENDERO</text>
+        <text class="d-s" x="138" y="150" text-anchor="middle">el lugar, curado</text>
+        <text class="d-s" x="138" y="164" text-anchor="middle">2 · 11 · 14 · 15 · 16 · 18</text>
+
+        <rect class="d-box-hub" x="291" y="92" width="185" height="86" rx="3"/>
+        <text class="d-t" x="383" y="128" text-anchor="middle">SALIDA</text>
+        <text class="d-s" x="383" y="150" text-anchor="middle">el evento en grupo</text>
+        <text class="d-s" x="383" y="164" text-anchor="middle">6 · 10 · 12 · 13 · 17</text>
+
+        <rect class="d-box" x="536" y="92" width="185" height="86" rx="3"/>
+        <text class="d-t" x="628" y="128" text-anchor="middle">REGISTRO</text>
+        <text class="d-s" x="628" y="150" text-anchor="middle">lo que pasó de verdad</text>
+        <text class="d-s" x="628" y="164" text-anchor="middle">1 · 5 · 8 · 9</text>
+
+        <rect class="d-box" x="781" y="92" width="185" height="86" rx="3"/>
+        <text class="d-t" x="873" y="128" text-anchor="middle">PROGRESO</text>
+        <text class="d-s" x="873" y="150" text-anchor="middle">derivado, nunca escrito</text>
+        <text class="d-s" x="873" y="164" text-anchor="middle">3 · 4 · 7</text>
+
+        <!-- arrows -->
+        <path class="d-arr" d="M231,135 L283,135"/>
+        <polygon points="291,135 279,130 279,140" style="fill:var(--ink-2)"/>
+        <path class="d-arr" d="M476,135 L528,135"/>
+        <polygon points="536,135 524,130 524,140" style="fill:var(--ink-2)"/>
+        <path class="d-arr" d="M721,135 L773,135"/>
+        <polygon points="781,135 769,130 769,140" style="fill:var(--ink-2)"/>
+
+        <!-- return arc -->
+        <path class="d-arc" d="M873,178 C873,250 873,258 800,258 L211,258 C138,258 138,250 138,178"/>
+        <polygon points="138,174 133,186 143,186" style="fill:var(--accent)"/>
+        <text class="d-lab" x="505" y="278" text-anchor="middle">El progreso empuja la siguiente salida</text>
+
+        <text class="d-s" x="500" y="312" text-anchor="middle">Las 18 ideas del documento, colocadas en el ciclo</text>
+      </svg>
+    </div>
+
+    <div class="hero-meta">
+      <span>Panamá</span>
+      <span>Plataforma de comunidad</span>
+      <span>Un builder + Claude Code</span>
+      <span>18 / 18 ideas colocadas</span>
+    </div>
+  </header>
+
+  <!-- ============ TESIS ============ -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">01 — La tesis</p>
+      <h2>No sobran ideas. Faltaba un centro.</h2>
+    </div>
+
+    <p>Tenías razón en insistir. Cuando dije que eran ocho productos, estaba mirando las features. Miradas desde el modelo de datos, las 18 son <strong>una sola cosa vista en cuatro momentos</strong>: antes de caminar, mientras caminas, cuando terminas, y lo que se acumula con el tiempo.</p>
+
+    <p>Lo que las une es un objeto que ninguna app grande modela: <strong>la salida en grupo</strong>. AllTrails modela <code>Sendero</code> más <code>Actividad(usuario)</code>. Strava modela <code>Actividad(usuario)</code> más <code>Segmento</code>. Los dos tratan la caminata como algo que le pasa a <em>una</em> persona. Por eso ambos se sienten solitarios, y por eso no pueden agregarle comunidad encima: la comunidad no cabe en su modelo de datos.</p>
+
+    <p>Tú vas a poner la salida en el centro. Es lo que la comunidad panameña ya hace —se va en grupo, se organiza en WhatsApp— y es la pieza que hace que todo lo demás tenga dónde colgarse. Un cálculo de comida es <em>para</em> una salida. Un guía se contrata <em>para</em> una salida. Un badge se gana <em>en</em> una salida. Una foto pertenece <em>a</em> una salida.</p>
+
+    <div class="callout">
+      <p class="eyebrow">Lo que cambia respecto a la versión anterior</p>
+      <p>La versión anterior de este documento proponía recortar a una rebanada y descartar el resto. Ese consejo era para un caso distinto —validar rápido y barato si valía la pena—. Con la ambición de plataforma que planteaste, el problema ya no es cuál eliges: es en qué orden las enciendes sobre una base que las aguante a todas. Eso es lo que sigue.</p>
+    </div>
+  </section>
+
+  <!-- ============ COLOCACIÓN ============ -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">02 — La prueba</p>
+      <h2>Las 18 ideas, colocadas</h2>
+      <p>Si la arquitectura es buena, cada idea del documento cae en exactamente una entidad sin forzarla. Esta tabla es la prueba de que cohesionan: ninguna queda huérfana y ninguna necesita un sistema paralelo.</p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Entidad</th>
+            <th>Qué guarda</th>
+            <th>Ideas que aterrizan aquí</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="ent">Sendero</span><span class="ent-k">el lugar</span></td>
+            <td>Ficha curada y versionada: acceso, dificultad, tiempo, agua, reglas, peligros, permisos.</td>
+            <td>Buscador y niveles · Waze con foto de la entrada · recomendación por cercanía · filtro de cascadas y ríos · qué se puede y qué no · dificultad y qué llevar<span class="nums">2 · 11 · 14 · 15 · 16 · 18</span></td>
+          </tr>
+          <tr>
+            <td><span class="ent">Salida</span><span class="ent-k">el evento · el eje</span></td>
+            <td>Quién organiza, cuándo, punto de reunión, cupo, invitados, estado. Es la tabla que une todo lo demás.</td>
+            <td>Puntos de reunión e invitaciones · chat y comentarios · cálculo de comida y peso · guía contratado · seguridad en ruta<span class="nums">6 · 10 · 12 · 13 · 17</span></td>
+          </tr>
+          <tr>
+            <td><span class="ent">Registro</span><span class="ent-k">lo que pasó</span></td>
+            <td>Track, distancia, tiempo, fotos, notas. Una fila por persona por salida. Se escribe sin señal.</td>
+            <td>Registro de idas y distancia · suma de pasos y lugares · datos del reloj · tiempos<span class="nums">1 · 5 · 8 · 9</span></td>
+          </tr>
+          <tr>
+            <td><span class="ent">Progreso</span><span class="ent-k">derivado</span></td>
+            <td>Nada se guarda: todo se calcula desde los registros. Estadísticas, logros, nivel de la mascota.</td>
+            <td>Mascota y personaje de marca · beneficios canjeables · medallas y badges<span class="nums">3 · 4 · 7</span></td>
+          </tr>
+          <tr>
+            <td><span class="ent">Persona y grupo</span><span class="ent-k">quién</span></td>
+            <td>Perfil, historial, grupos a los que perteneces, con quién sales seguido.</td>
+            <td>Red social · grupos creados desde invitaciones<span class="nums">1 · 17</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <p class="eyebrow">Por qué esto importa más de lo que parece</p>
+      <p>Cinco tablas absorben dieciocho ideas. Eso es la señal de que sí es un solo producto y no ocho pegados con cinta. Si alguna idea hubiera necesitado su propio universo —su propia noción de usuario, su propio calendario, su propia noción de lugar— ahí tendrías un segundo producto disfrazado. No pasó con ninguna.</p>
+    </div>
+  </section>
+
+  <!-- ============ DECISIONES ============ -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">03 — La base</p>
+      <h2>Siete decisiones que tienes que tomar bien de entrada</h2>
+      <p>Estas son las que no se arreglan después sin reescribir. Todo lo demás —qué pantalla va primero, de qué color es la mascota— se puede cambiar el mes que viene sin dolor.</p>
+    </div>
+
+    <div class="decs">
+
+      <div class="dec">
+        <span class="dnum">01</span>
+        <div>
+          <h3>La salida es el objeto central, no el sendero ni la actividad</h3>
+          <p>Toda acción del producto crea, modifica o cuelga de una salida. Incluso caminar solo es una salida de una persona: así el mismo código sirve para los dos casos y el historial individual y el grupal son la misma consulta.</p>
+          <p class="cost"><b>Si no lo haces</b>Terminas con el modelo de AllTrails, y agregar comunidad después significa reescribir el núcleo. Es exactamente la razón por la que ellos no lo han hecho.</p>
+        </div>
+      </div>
+
+      <div class="dec">
+        <span class="dnum">02</span>
+        <div>
+          <h3>La ficha del sendero se versiona por campo, con procedencia</h3>
+          <p>Cada dato —cómo llegar, si hay agua, los peligros, la tarifa— guarda quién lo puso y cuándo. La comunidad propone correcciones desde el registro de su salida; tú apruebas. La ficha muestra la fecha del dato, no solo el dato.</p>
+          <p class="cost"><b>Si no lo haces</b>En dieciocho meses tu ventaja principal está podrida y no sabes qué campo creer. Un catálogo desactualizado es peor que ninguno, porque la gente le cree y sale con esa información.</p>
+        </div>
+      </div>
+
+      <div class="dec">
+        <span class="dnum">03</span>
+        <div>
+          <h3>Todo el progreso es derivado, nunca escrito</h3>
+          <p>Badges, nivel de mascota, estadísticas y rankings son funciones puras sobre la tabla de registros. No existe un «servicio de logros» al que se le avisa cuando pasa algo: existe <code>calcularLogros(registros)</code> que se ejecuta y devuelve el estado.</p>
+          <p class="cost"><b>Si no lo haces</b>Cada logro nuevo es una migración más un backfill, cambiar una regla es imposible sin corromper el historial, y los estados se desincronizan en silencio.</p>
+        </div>
+      </div>
+
+      <div class="dec">
+        <span class="dnum">04</span>
+        <div>
+          <h3>Un API, dos clientes, desde el primer commit</h3>
+          <p>Monorepo con <code>apps/web</code>, <code>apps/movil</code>, <code>packages/dominio</code> y <code>packages/api</code>. Construyes solo la web durante meses, pero las costuras ya están donde tienen que estar. La lógica de dominio —derivaciones, cálculo de carga, dificultad— vive fuera de ambos clientes.</p>
+          <p class="cost"><b>Si no lo haces</b>El día que necesites el reloj y el GPS en segundo plano, reescribes. Y los vas a necesitar: son tres de tus ideas.</p>
+        </div>
+      </div>
+
+      <div class="dec">
+        <span class="dnum">05</span>
+        <div>
+          <h3>Todo objeto tiene URL pública compartible</h3>
+          <p>Salida, sendero, perfil y álbum viven en una URL que abre completa en el navegador, con buena previsualización al pegarla en WhatsApp. Ver no pide cuenta; participar sí.</p>
+          <p class="cost"><b>Si no lo haces</b>Cada invitación pide instalar antes de haber dado valor, y la difusión —que en esta comunidad ocurre pegando links en WhatsApp— se muere. Esto es arquitectura, no marketing.</p>
+        </div>
+      </div>
+
+      <div class="dec">
+        <span class="dnum">06</span>
+        <div>
+          <h3>El registro se escribe offline primero</h3>
+          <p>En el sendero no hay señal, y es justo donde se generan los datos. El registro, las fotos y las notas se encolan localmente y sincronizan al volver. Los identificadores se generan en el cliente para que nada dependa de llegar al servidor.</p>
+          <p class="cost"><b>Si no lo haces</b>Retrofitear sincronización offline es de las cosas más caras que hay en software, y hasta entonces la app falla exactamente donde más se usa.</p>
+        </div>
+      </div>
+
+      <div class="dec">
+        <span class="dnum">07</span>
+        <div>
+          <h3>Cada capa se enciende con una bandera</h3>
+          <p>Social, progreso, campo y servicios viven detrás de banderas por capa. Lanzas a tu grupo con el núcleo, enciendes la mascota tres meses después, y nada de eso requiere un relanzamiento ni una rama larga.</p>
+          <p class="cost"><b>Si no lo haces</b>O lanzas con todo a medias, o mantienes ramas paralelas durante meses. Las dos opciones son peores que una bandera.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ ESQUEMA ============ -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">04 — El esqueleto</p>
+      <h2>Modelo de datos</h2>
+      <p>Esto es lo que existe desde la fase 0, aunque la mayoría esté vacío por meses. Crear las tablas es barato; cambiar el modelo cuando ya hay datos y usuarios, no.</p>
+    </div>
+
+    <div class="schema">
+      <div class="sgroup" style="--lc:var(--l0);">
+        <div class="sgroup-h">Núcleo</div>
+        <div class="srows">
+          <div class="srow"><code>persona</code><span>Perfil, preferencias, contacto de emergencia.</span></div>
+          <div class="srow"><code>sendero</code><span>El lugar canónico. Uno por sendero real, no uno por vez que alguien lo sube.</span></div>
+          <div class="srow"><code>sendero_campo</code><span>Un valor por campo con autor y fecha. Aquí vive la procedencia de la decisión 02.</span></div>
+          <div class="srow"><code>salida</code><span>El eje. Sendero, organizador, fecha, punto de encuentro, cupo, estado.</span></div>
+          <div class="srow"><code>salida_persona</code><span>Invitado, confirmado, fue. La lista de asistencia y las invitaciones.</span></div>
+          <div class="srow"><code>registro</code><span>Lo que pasó, por persona y salida. Track, tiempo, distancia, notas.</span></div>
+        </div>
+      </div>
+
+      <div class="sgroup" style="--lc:var(--l1);">
+        <div class="sgroup-h">Social</div>
+        <div class="srows">
+          <div class="srow"><code>mensaje</code><span>Chat con alcance a una salida o a un grupo.</span></div>
+          <div class="srow"><code>media</code><span>Fotos atadas a un registro o a una salida. El álbum es una consulta, no una tabla.</span></div>
+          <div class="srow"><code>grupo</code> <span>Comunidades recurrentes. Una invitación repetida se convierte en grupo.</span></div>
+          <div class="srow"><code>reporte</code><span>«El puente se cayó», «ya cobran cinco dólares». Alimenta <code>sendero_campo</code>.</span></div>
+        </div>
+      </div>
+
+      <div class="sgroup" style="--lc:var(--l2);">
+        <div class="sgroup-h">Progreso — configuración, no estado</div>
+        <div class="srows">
+          <div class="srow"><code>logro_def</code><span>Definiciones declarativas. Agregar un logro es agregar una fila, no escribir código.</span></div>
+          <div class="srow"><code>mascota</code><span>Solo lo que no se puede derivar: nombre, ítems canjeados, apariencia.</span></div>
+          <div class="srow"><code>canje</code><span>Historial de qué se canjeó con qué logro.</span></div>
+        </div>
+      </div>
+
+      <div class="sgroup" style="--lc:var(--l3);">
+        <div class="sgroup-h">Campo</div>
+        <div class="srows">
+          <div class="srow"><code>plan_en_tierra</code><span>Ruta, hora de retorno y contacto. La reformulación honesta de la idea del SOS.</span></div>
+          <div class="srow"><code>track_punto</code><span>Puntos GPS crudos. Tabla aparte porque crece rapidísimo y casi nunca se lee entera.</span></div>
+        </div>
+      </div>
+
+      <div class="sgroup" style="--lc:var(--l4);">
+        <div class="sgroup-h">Servicios</div>
+        <div class="srows">
+          <div class="srow"><code>guia</code><span>Perfil verificado, con quién lo respalda y desde cuándo.</span></div>
+          <div class="srow"><code>lista_carga</code><span>Comida, agua y equipo calculados para una salida y su número de personas.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CAPAS ============ -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">05 — El ensamblaje</p>
+      <h2>Cinco capas sobre un mismo núcleo</h2>
+      <p>Cada capa asume que existe la de abajo y no sabe nada de las de arriba. Es lo que te deja construir en orden sin volver atrás.</p>
+    </div>
+
+    <div class="layers">
+      <div class="layer" style="--lc:var(--l0);">
+        <span class="layer-n">Capa 0</span>
+        <div class="layer-b"><b>Núcleo</b><span>Sendero, salida, registro, persona. Sin esto nada más existe.</span></div>
+        <span class="nums">2 · 11 · 14 · 15 · 16 · 17 · 18</span>
+      </div>
+      <div class="layer" style="--lc:var(--l1);">
+        <span class="layer-n">Capa 1</span>
+        <div class="layer-b"><b>Social</b><span>Chat, fotos, álbumes, grupos, reportes de corrección.</span></div>
+        <span class="nums">13 · 17</span>
+      </div>
+      <div class="layer" style="--lc:var(--l2);">
+        <span class="layer-n">Capa 2</span>
+        <div class="layer-b"><b>Progreso</b><span>Estadísticas, badges, mascota, canjes, rankings derivados.</span></div>
+        <span class="nums">1 · 3 · 4 · 5 · 7 · 9</span>
+      </div>
+      <div class="layer" style="--lc:var(--l3);">
+        <span class="layer-n">Capa 3</span>
+        <div class="layer-b"><b>Campo</b><span>GPS, reloj, offline, plan en tierra. Necesita la app nativa.</span></div>
+        <span class="nums">1 · 5 · 8 · 12</span>
+      </div>
+      <div class="layer" style="--lc:var(--l4);">
+        <span class="layer-n">Capa 4</span>
+        <div class="layer-b"><b>Servicios</b><span>Guías verificados y calculadora de carga por salida.</span></div>
+        <span class="nums">6 · 10</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECUENCIA ============ -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">06 — La secuencia</p>
+      <h2>Seis fases hasta las 18</h2>
+      <p>A ritmo de proyecto personal —unas 8 a 10 horas por semana— esto es cosa de siete u ocho meses. Vale la pena decirlo con claridad: no es un mes. Lo que sí logras desde la fase 1 es algo que tu grupo usa de verdad mientras el resto se construye encima.</p>
+    </div>
+
+    <div class="phases">
+
+      <article class="phase" style="--lc:var(--l0);">
+        <div class="phase-rail">
+          <span class="wk"><b>Fase 0</b>2–3 semanas</span>
+          <span class="pct">0%<small>ideas vivas</small></span>
+        </div>
+        <div class="phase-body">
+          <h3>El esqueleto</h3>
+          <p>La fase que no se ve y que decide todo. Nadie usa nada al final de esta fase, y está bien.</p>
+          <ul class="tasks">
+            <li>Monorepo con los cuatro paquetes, aunque <code>apps/movil</code> esté vacío durante medio año.</li>
+            <li><strong>Las quince tablas completas</strong>, incluidas las de capas que no vas a tocar hasta el mes seis.</li>
+            <li>Autenticación, permisos y la convención de URL pública por objeto.</li>
+            <li>Las banderas de capa y el despliegue automático.</li>
+          </ul>
+          <p class="out"><b>Sales con:</b> un esqueleto desplegado donde cada una de las 18 ideas ya tiene dónde vivir.</p>
+        </div>
+      </article>
+
+      <article class="phase" style="--lc:var(--l0);">
+        <div class="phase-rail">
+          <span class="wk"><b>Fase 1</b>5–6 semanas</span>
+          <span class="pct">39%<small>7 de 18</small></span>
+        </div>
+        <div class="phase-body">
+          <h3>El ciclo mínimo, completo</h3>
+          <p>No una feature: <strong>una vuelta entera del ciclo</strong>. Sendero → salida → confirmar → registro manual. Aunque cada paso sea básico, el circuito cierra.</p>
+          <ul class="tasks">
+            <li>Ficha de sendero con acceso, Waze, foto de entrada, dificultad, reglas y peligros.</li>
+            <li>Búsqueda y filtros: cercanía, duración, si hay cascada o río, si se puede con niños.</li>
+            <li>Crear salida, invitar por link, confirmar asistencia, recordatorio la noche anterior.</li>
+            <li><strong>Carga a mano 15 a 20 senderos.</strong> Tú eres el contenido en esta fase, no los usuarios.</li>
+          </ul>
+          <p class="out"><b>Sales con:</b> tu grupo organizando salidas reales por la plataforma.</p>
+        </div>
+      </article>
+
+      <article class="phase" style="--lc:var(--l1);">
+        <div class="phase-rail">
+          <span class="wk"><b>Fase 2</b>3–4 semanas</span>
+          <span class="pct">44%<small>8 de 18</small></span>
+        </div>
+        <div class="phase-body">
+          <h3>La capa social</h3>
+          <p>Pocas ideas nuevas, pero es la fase que convierte una herramienta en una comunidad. Y enciende el mecanismo que mantiene vivos los datos.</p>
+          <ul class="tasks">
+            <li>Chat por salida y comentarios en fichas.</li>
+            <li>Fotos y álbum automático de cada salida. Es la razón de volver el lunes.</li>
+            <li>Grupos: cuando invitas a la misma gente tres veces, se ofrece crear el grupo.</li>
+            <li><strong>Reportes de corrección</strong> desde la ficha. Aquí es donde la comunidad empieza a mantener tus datos por ti.</li>
+          </ul>
+          <p class="out"><b>Sales con:</b> el bucle de confianza andando — las salidas corrigen las fichas.</p>
+        </div>
+      </article>
+
+      <article class="phase" style="--lc:var(--l2);">
+        <div class="phase-rail">
+          <span class="wk"><b>Fase 3</b>5–6 semanas</span>
+          <span class="pct">78%<small>14 de 18</small></span>
+        </div>
+        <div class="phase-body">
+          <h3>La capa de progreso</h3>
+          <p>El salto grande en cobertura, y sale barato porque todo es derivación pura sobre datos que ya tienes.</p>
+          <ul class="tasks">
+            <li>Estadísticas personales: cerros distintos, distancia, desnivel, lugares, racha.</li>
+            <li>Badges declarativos y planificador de próximos lugares.</li>
+            <li><strong>La mascota</strong> y su sistema de canje. Es tu marca y conviene que llegue antes de abrir al público.</li>
+            <li>Rankings derivados por métrica elegible — ver la nota sobre la idea 9 más abajo.</li>
+          </ul>
+          <p class="out"><b>Sales con:</b> razones para volver que no dependen de que haya una salida agendada.</p>
+        </div>
+      </article>
+
+      <article class="phase" style="--lc:var(--l3);">
+        <div class="phase-rail">
+          <span class="wk"><b>Fase 4</b>7–8 semanas</span>
+          <span class="pct">89%<small>16 de 18</small></span>
+        </div>
+        <div class="phase-body">
+          <h3>La capa de campo</h3>
+          <p>La fase más difícil técnicamente, y la razón por la que la decisión 04 existía desde el primer commit. Aquí aparece la app nativa.</p>
+          <ul class="tasks">
+            <li>App con Expo, reusando el mismo dominio y el mismo API.</li>
+            <li>Tracking GPS en segundo plano y sincronización offline del registro.</li>
+            <li>Conexión con reloj vía Salud y Google Fit.</li>
+            <li><strong>Plan en tierra</strong>: la reformulación honesta de la idea del SOS, que sí funciona sin cobertura.</li>
+          </ul>
+          <p class="out"><b>Sales con:</b> registro automático y la capa de seguridad que sí puedes sostener.</p>
+        </div>
+      </article>
+
+      <article class="phase" style="--lc:var(--l4);">
+        <div class="phase-rail">
+          <span class="wk"><b>Fase 5</b>3–4 semanas</span>
+          <span class="pct">100%<small>18 de 18</small></span>
+        </div>
+        <div class="phase-body">
+          <h3>La capa de servicios</h3>
+          <p>Las dos últimas ideas, y las que abren la puerta a que esto algún día se sostenga solo.</p>
+          <ul class="tasks">
+            <li>Calculadora de comida, agua y peso por salida, según personas y duración.</li>
+            <li>Directorio de guías verificados, con respaldo y canal de reportes desde el primer día.</li>
+          </ul>
+          <p class="out"><b>Sales con:</b> las 18 ideas del documento vivas sobre un solo modelo de datos.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ RESHAPE ============ -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">07 — Las dos que cambian de forma</p>
+      <h2>Caben, pero no como están escritas</h2>
+      <p>Ninguna se descarta. Las dos entran completas al modelo — con una forma distinta a la del documento, por razones que no son de producto sino de que hay gente caminando en un cerro.</p>
+    </div>
+
+    <div class="rs">
+      <div class="rsitem">
+        <h3>El SOS se convierte en plan en tierra <span class="src">Idea 12</span></h3>
+        <p>El problema no es de diseño: en la mayoría de senderos panameños no hay señal celular, que es exactamente donde alguien se perdería. Un botón de SOS que falla en silencio es peor que no tenerlo, porque quien lo lleva camina como si tuviera un seguro que no existe. Esto no lo arregla ninguna arquitectura.</p>
+        <p class="fits"><b>Cómo entra al modelo</b>Un <code>plan_en_tierra</code> colgado de la salida: ruta, hora estimada de retorno y contacto. Si nadie marca «volvimos» a esa hora, se le avisa al contacto con la ficha del sendero, el punto de entrada y la lista de quiénes iban. Funciona sin cobertura porque todo se decide antes de salir, y usa datos que ya tienes. Para rescate real, la ficha recomienda radio satelital.</p>
+      </div>
+
+      <div class="rsitem">
+        <h3>Los récords se vuelven rankings elegibles <span class="src">Idea 9</span></h3>
+        <p>Un tablero de quién subió más rápido empuja a apurar terreno técnico con mal clima o poca agua. En ciclismo, los segmentos cronometrados derivaron en muertes y demandas; en cerros panameños, con rescate limitado, el riesgo es mayor. Sigo sin recomendar el de velocidad, y lo dejo dicho una sola vez: la decisión es tuya.</p>
+        <p class="fits"><b>Cómo entra al modelo</b>Como derivación pura, igual que los badges: <code>ranking(métrica, ámbito, periodo)</code>. Cerros distintos, constancia mensual, desnivel acumulado, salidas con gente nueva. La métrica de velocidad es una fila de configuración que puedes encender cuando quieras — el punto arquitectónico es que no cuesta nada tenerla apagada ni encenderla después.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MOAT ============ -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">08 — El referente</p>
+      <h2>Qué es lo que no te pueden copiar</h2>
+    </div>
+
+    <p>No van a ser las features. Cualquiera con presupuesto construye badges y una mascota. Lo que no se copia es el <strong>bucle de datos vivos</strong>: cada salida genera un registro, cada registro corrige la ficha, y la ficha corregida hace que la siguiente salida salga mejor. En seis meses tienes la mejor información de senderos de Panamá — y no porque la mantengas tú, sino porque la mantiene la gente que camina.</p>
+
+    <p>AllTrails no puede replicarlo aquí porque no tiene la comunidad panameña. Y la comunidad no se va a mover a otro lado porque su historial, sus fotos y sus grupos viven contigo. Ese es todo el foso, y está construido con las decisiones 01 y 02 — que no cuestan más que hacerlo mal, siempre que las tomes al principio.</p>
+
+    <div class="callout">
+      <p class="eyebrow">Una cosa que sigue siendo cierta del plan anterior</p>
+      <p>Que la arquitectura aguante las 18 ideas no garantiza que a alguien le importen. Durante la fase 1, mientras cargas las fichas, habla con seis u ocho senderistas y con dos personas que organicen grupos. Pídeles que te muestren el chat de su última quedada. No cambia la arquitectura —está diseñada precisamente para aguantar que cambies de opinión— pero sí puede cambiar qué capa enciendes primero.</p>
+    </div>
+  </section>
+
+  <!-- ============ NEXT ============ -->
+  <div class="next">
+    <p class="eyebrow">Empieza aquí</p>
+    <h2>La fase 0, en concreto</h2>
+    <ol>
+      <li>Levanta el <strong>monorepo</strong> con los cuatro paquetes y el despliegue automático andando.</li>
+      <li>Escribe <strong>el esquema completo</strong> de las quince tablas, incluidas las de capas lejanas. Es la tarde más rentable de todo el proyecto.</li>
+      <li>Define <code>calcularLogros(registros)</code> como <strong>función pura</strong>, aunque devuelva vacío por ahora. Fija la forma antes de que haya presión por entregar.</li>
+      <li>Elige los <strong>15 senderos</strong> que vas a cargar a mano, mezclando accesibles de ciudad con los grandes del interior.</li>
+    </ol>
+  </div>
+
+  <footer>
+    Origen: «Ideas app» · Google Drive · 18 ideas · 18 colocadas<br>
+    Arquitectura de plataforma · 6 fases · Panamá
+  </footer>
+
+</div>
