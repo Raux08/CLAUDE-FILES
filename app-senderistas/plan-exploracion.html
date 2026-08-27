@@ -1,0 +1,1020 @@
+<title>Plan de ascenso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+
+<style>
+/* ---------- tokens: light (bare :root = complete palette) ---------- */
+:root{
+  --bg:#F1F3EE;
+  --surface:#FFFFFF;
+  --surface-2:#E7EBE2;
+  --ink:#161A15;
+  --ink-2:#4B534A;
+  --ink-3:#6E766B;
+  --line:#D4DACE;
+  --line-strong:#B9C1B2;
+  --accent:#2F5D45;
+  --accent-soft:#DDE8E0;
+  --ochre:#8F6714;
+  --ochre-soft:#F0E6CE;
+  --clay:#9A3722;
+  --clay-soft:#F4E0D9;
+  --band-0:#2F5D45;
+  --band-1:#55793F;
+  --band-2:#86883A;
+  --band-3:#B08E2C;
+  --band-4:#C2A75B;
+  --shadow:0 1px 2px rgba(22,26,21,.05), 0 8px 24px -12px rgba(22,26,21,.18);
+}
+/* ---------- tokens: dark via OS (guarded so explicit light wins) ---------- */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E120E;
+    --surface:#161B15;
+    --surface-2:#1E241C;
+    --ink:#E7ECE3;
+    --ink-2:#A6AFA1;
+    --ink-3:#828B7D;
+    --line:#2A3227;
+    --line-strong:#3C463A;
+    --accent:#82C29C;
+    --accent-soft:#1B2A21;
+    --ochre:#DCAE4A;
+    --ochre-soft:#2A2416;
+    --clay:#E58A6C;
+    --clay-soft:#2C1B15;
+    --band-0:#4E8C69;
+    --band-1:#6E9A4A;
+    --band-2:#9EA24A;
+    --band-3:#C7A03A;
+    --band-4:#DCC684;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+  }
+}
+/* ---------- tokens: dark via explicit toggle ---------- */
+:root[data-theme="dark"]{
+  --bg:#0E120E;
+  --surface:#161B15;
+  --surface-2:#1E241C;
+  --ink:#E7ECE3;
+  --ink-2:#A6AFA1;
+  --ink-3:#828B7D;
+  --line:#2A3227;
+  --line-strong:#3C463A;
+  --accent:#82C29C;
+  --accent-soft:#1B2A21;
+  --ochre:#DCAE4A;
+  --ochre-soft:#2A2416;
+  --clay:#E58A6C;
+  --clay-soft:#2C1B15;
+  --band-0:#4E8C69;
+  --band-1:#6E9A4A;
+  --band-2:#9EA24A;
+  --band-3:#C7A03A;
+  --band-4:#DCC684;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Newsreader",Georgia,"Times New Roman",serif;
+  font-size:19px;
+  line-height:1.62;
+  margin:0;
+  -webkit-font-smoothing:antialiased;
+}
+
+.wrap{
+  max-width:53rem;
+  margin:0 auto;
+  padding:clamp(2rem,5vw,4.5rem) clamp(1.15rem,4vw,2rem) 6rem;
+}
+
+/* ---------- type roles ---------- */
+h1,h2,h3,.eyebrow,.chip,.wk-num{
+  font-family:"Archivo Narrow","Arial Narrow",Helvetica,Arial,sans-serif;
+}
+.mono,.wk-num,.eyebrow,.chip,.stat-n,th{
+  font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+
+.eyebrow{
+  font-size:.7rem;
+  font-weight:500;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+  margin:0 0 1rem;
+}
+
+h1{
+  font-size:clamp(2.7rem,8vw,4.6rem);
+  font-weight:700;
+  line-height:.94;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+  margin:0 0 1.1rem;
+}
+.lede{
+  font-size:clamp(1.1rem,2.4vw,1.32rem);
+  line-height:1.5;
+  color:var(--ink-2);
+  max-width:36ch;
+  margin:0;
+}
+
+h2{
+  font-size:clamp(1.65rem,4vw,2.15rem);
+  font-weight:700;
+  line-height:1.08;
+  letter-spacing:-.01em;
+  text-wrap:balance;
+  margin:0 0 .5rem;
+}
+h3{
+  font-size:1.12rem;
+  font-weight:700;
+  letter-spacing:.005em;
+  line-height:1.25;
+  margin:0 0 .4rem;
+}
+p{margin:0 0 1.05rem; max-width:66ch;}
+p:last-child{margin-bottom:0;}
+strong{font-weight:600; color:var(--ink);}
+em{font-style:italic;}
+
+a{color:var(--accent); text-decoration-thickness:1px; text-underline-offset:2px;}
+a:focus-visible,summary:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+/* ---------- sections ---------- */
+section{
+  padding-top:clamp(2.75rem,6vw,4.25rem);
+  margin-top:clamp(2.75rem,6vw,4.25rem);
+  border-top:1px solid var(--line);
+}
+.sec-head{
+  display:flex;
+  flex-direction:column;
+  gap:.15rem;
+  margin-bottom:1.75rem;
+}
+.sec-head .eyebrow{margin-bottom:.55rem;}
+.sec-head p{color:var(--ink-2); max-width:60ch;}
+
+/* ---------- hero ---------- */
+.hero{
+  display:flex;
+  flex-direction:column;
+  gap:2.5rem;
+}
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.4rem .95rem;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.71rem;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+}
+.hero-meta span{white-space:nowrap;}
+.hero-meta span + span::before{
+  content:"·";
+  margin-right:.95rem;
+  color:var(--line-strong);
+}
+
+.profile-wrap{
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:3px;
+  background:var(--surface);
+  padding:1.1rem .35rem .35rem;
+}
+.profile-wrap svg{display:block; min-width:620px; width:100%; height:auto;}
+.pf-label{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:9.5px;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  fill:var(--ink-3);
+}
+.pf-wk{
+  font-family:"Archivo Narrow",sans-serif;
+  font-size:12px;
+  font-weight:700;
+  fill:var(--ink);
+}
+.pf-axis{stroke:var(--line); stroke-width:1;}
+.pf-line{stroke:var(--ink-2); stroke-width:1.75; fill:none; stroke-linejoin:round;}
+.pf-stem{stroke:var(--line-strong); stroke-width:1; stroke-dasharray:2 3;}
+
+/* ---------- verdict table ---------- */
+.tbl-wrap{overflow-x:auto; margin:0 0 1.5rem;}
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:36rem;
+  font-size:.94rem;
+}
+th{
+  font-size:.66rem;
+  font-weight:500;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+  text-align:left;
+  padding:0 .85rem .6rem 0;
+  border-bottom:1px solid var(--line-strong);
+  white-space:nowrap;
+}
+td{
+  padding:.85rem .85rem .85rem 0;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+  line-height:1.42;
+}
+td:first-child{font-weight:600; width:14rem;}
+.ideas{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.78rem;
+  color:var(--ink-3);
+  display:block;
+  margin-top:.2rem;
+  letter-spacing:.02em;
+}
+td:last-child,th:last-child{padding-right:0; width:7.5rem;}
+
+.chip{
+  display:inline-block;
+  font-size:.65rem;
+  font-weight:500;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:.22rem .5rem;
+  border-radius:2px;
+  white-space:nowrap;
+}
+.chip-now{background:var(--accent); color:var(--bg);}
+.chip-later{background:var(--ochre-soft); color:var(--ochre); box-shadow:inset 0 0 0 1px currentColor;}
+.chip-no{background:var(--clay-soft); color:var(--clay); box-shadow:inset 0 0 0 1px currentColor;}
+
+/* ---------- callout ---------- */
+.callout{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:3px solid var(--accent);
+  border-radius:2px;
+  padding:1.15rem 1.3rem;
+  margin:1.75rem 0 0;
+}
+.callout.warn{border-left-color:var(--clay);}
+.callout .eyebrow{margin-bottom:.5rem;}
+.callout p{font-size:.97rem; max-width:62ch;}
+
+/* ---------- bet ---------- */
+.bet{
+  background:var(--accent-soft);
+  border-radius:3px;
+  padding:clamp(1.4rem,3.5vw,2rem);
+  margin-bottom:1.75rem;
+}
+.bet .eyebrow{color:var(--accent); margin-bottom:.6rem;}
+.bet .bet-claim{
+  font-size:clamp(1.28rem,3.2vw,1.6rem);
+  line-height:1.28;
+  font-weight:500;
+  margin:0;
+  max-width:28ch;
+  text-wrap:balance;
+}
+
+.slice{
+  display:grid;
+  gap:0;
+  border:1px solid var(--line);
+  border-radius:3px;
+  background:var(--surface);
+  overflow:hidden;
+}
+.slice-row{
+  display:grid;
+  grid-template-columns:2.4rem 1fr;
+  gap:0 1rem;
+  padding:.95rem 1.2rem;
+  border-bottom:1px solid var(--line);
+}
+.slice-row:last-child{border-bottom:0;}
+.slice-n{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.78rem;
+  color:var(--ink-3);
+  padding-top:.18rem;
+  font-variant-numeric:tabular-nums;
+}
+.slice-row p{font-size:.97rem; margin:0; line-height:1.48;}
+.slice-row p strong{display:block; font-family:"Archivo Narrow",sans-serif; font-size:1.05rem; letter-spacing:.005em;}
+
+/* ---------- questions ---------- */
+.qs{list-style:none; margin:0; padding:0; display:grid; gap:0;}
+.qs li{
+  display:grid;
+  grid-template-columns:2.6rem 1fr;
+  gap:0 1rem;
+  padding:1.1rem 0;
+  border-bottom:1px solid var(--line);
+}
+.qs li:first-child{border-top:1px solid var(--line);}
+.q-n{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.78rem;
+  color:var(--accent);
+  padding-top:.3rem;
+  font-variant-numeric:tabular-nums;
+}
+.q-body p{margin:0; max-width:60ch;}
+.q-body .q-why{
+  font-size:.9rem;
+  color:var(--ink-2);
+  margin-top:.3rem;
+  font-style:italic;
+}
+
+/* ---------- phases rail ---------- */
+.phases{display:grid; gap:0;}
+.phase{
+  display:grid;
+  grid-template-columns:5.5rem 1fr;
+  gap:0 1.6rem;
+  padding:1.9rem 0;
+  border-bottom:1px solid var(--line);
+  position:relative;
+}
+.phase:first-child{border-top:1px solid var(--line);}
+.phase-rail{position:relative;}
+.phase-rail::before{
+  content:"";
+  position:absolute;
+  left:0; top:.35rem;
+  width:4px; height:2.6rem;
+  border-radius:2px;
+  background:var(--band);
+}
+.wk-num{
+  display:block;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.68rem;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+  padding-left:.95rem;
+  line-height:1.35;
+}
+.wk-num b{display:block; color:var(--ink); font-weight:500; font-size:.95rem; letter-spacing:0;}
+.phase-body h3{margin-bottom:.55rem;}
+.phase-body > p{color:var(--ink-2); font-size:.99rem;}
+.tasks{list-style:none; margin:.9rem 0 0; padding:0; display:grid; gap:.6rem;}
+.tasks li{
+  position:relative;
+  padding-left:1.35rem;
+  font-size:.97rem;
+  line-height:1.48;
+  max-width:62ch;
+}
+.tasks li::before{
+  content:"";
+  position:absolute;
+  left:0; top:.62em;
+  width:6px; height:6px;
+  border-radius:1px;
+  background:var(--band);
+}
+.tasks li strong{font-weight:600;}
+.out{
+  margin-top:1rem;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.79rem;
+  line-height:1.5;
+  color:var(--ink-2);
+  border-left:2px solid var(--line-strong);
+  padding-left:.85rem;
+  max-width:58ch;
+}
+.out b{color:var(--ink); font-weight:500;}
+
+/* ---------- decision ---------- */
+.decide{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));
+  gap:1rem;
+}
+.dcard{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:3px;
+  padding:1.25rem 1.35rem;
+}
+.dcard.go{border-top:3px solid var(--accent);}
+.dcard.stop{border-top:3px solid var(--clay);}
+.dcard .eyebrow{margin-bottom:.75rem;}
+.dcard.go .eyebrow{color:var(--accent);}
+.dcard.stop .eyebrow{color:var(--clay);}
+.dcard ul{list-style:none; margin:0; padding:0; display:grid; gap:.65rem;}
+.dcard li{
+  font-size:.94rem;
+  line-height:1.45;
+  padding-left:1.15rem;
+  position:relative;
+}
+.dcard li::before{
+  content:"";
+  position:absolute;
+  left:0; top:.6em;
+  width:5px; height:5px;
+  border-radius:50%;
+}
+.dcard.go li::before{background:var(--accent);}
+.dcard.stop li::before{background:var(--clay);}
+
+/* ---------- stack ---------- */
+.stack{display:grid; gap:0; border-top:1px solid var(--line);}
+.srow{
+  display:grid;
+  grid-template-columns:9rem 1fr;
+  gap:.2rem 1.4rem;
+  padding:.95rem 0;
+  border-bottom:1px solid var(--line);
+  align-items:start;
+}
+.srow dt{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.72rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+  padding-top:.32rem;
+}
+.srow dd{margin:0; font-size:.97rem; line-height:1.5;}
+.srow dd b{font-family:"Archivo Narrow",sans-serif; font-weight:700; font-size:1.05rem;}
+.srow dd span{display:block; color:var(--ink-2); font-size:.92rem; margin-top:.12rem;}
+
+/* ---------- don't build ---------- */
+.nb{display:grid; gap:1rem;}
+.nbitem{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:3px;
+  padding:1.2rem 1.35rem;
+}
+.nbitem h3{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:.6rem;
+  margin-bottom:.5rem;
+}
+.nbitem h3 .src{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.7rem;
+  font-weight:400;
+  letter-spacing:.08em;
+  color:var(--ink-3);
+  text-transform:uppercase;
+}
+.nbitem p{font-size:.96rem; margin-bottom:.6rem;}
+.nbitem .instead{
+  font-size:.94rem;
+  color:var(--ink-2);
+  border-left:2px solid var(--accent);
+  padding-left:.8rem;
+  margin-bottom:0;
+}
+.nbitem .instead b{color:var(--accent); font-family:"Archivo Narrow",sans-serif; letter-spacing:.02em;}
+
+/* ---------- good bits ---------- */
+.good{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));
+  gap:1.1rem;
+  margin-top:1.5rem;
+}
+.gitem{border-top:2px solid var(--accent); padding-top:.85rem;}
+.gitem .src{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.68rem;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  color:var(--accent);
+  display:block;
+  margin-bottom:.35rem;
+}
+.gitem p{font-size:.94rem; line-height:1.45; margin:0;}
+
+/* ---------- next ---------- */
+.next{
+  background:var(--ink);
+  color:var(--bg);
+  border-radius:3px;
+  padding:clamp(1.5rem,4vw,2.25rem);
+  margin-top:clamp(2.75rem,6vw,4.25rem);
+}
+.next .eyebrow{color:var(--ink-3);}
+.next h2{color:var(--bg); margin-bottom:.9rem;}
+.next ol{margin:0; padding-left:1.3rem; display:grid; gap:.6rem;}
+.next li{font-size:1rem; line-height:1.5; max-width:56ch;}
+.next li::marker{font-family:"IBM Plex Mono",monospace; font-size:.85rem; color:var(--band-4);}
+.next strong{color:var(--bg);}
+
+footer{
+  margin-top:3.5rem;
+  padding-top:1.5rem;
+  border-top:1px solid var(--line);
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.72rem;
+  letter-spacing:.07em;
+  color:var(--ink-3);
+  line-height:1.7;
+}
+
+@media (max-width:560px){
+  body{font-size:18px;}
+  .phase{grid-template-columns:1fr; gap:.85rem;}
+  .phase-rail{display:flex; align-items:center; gap:.9rem;}
+  .phase-rail::before{position:static; width:2.2rem; height:4px;}
+  .wk-num{padding-left:0; display:flex; gap:.6rem; align-items:baseline;}
+  .wk-num b{display:inline;}
+  .srow{grid-template-columns:1fr;}
+  .srow dt{padding-top:0;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important; scroll-behavior:auto !important;}
+}
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Plan de exploración · Ideas app</p>
+      <h1>Plan de ascenso</h1>
+      <p class="lede">Cuatro semanas para convertir 18 ideas sueltas en una decisión honesta sobre si vale la pena construir esto.</p>
+    </div>
+
+    <div class="profile-wrap" role="img" aria-label="Perfil de elevación: las cinco fases del plan trazadas como un ascenso, desde 18 ideas en la base hasta una decisión en la cima.">
+      <svg viewBox="0 0 1000 250" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" style="stop-color:var(--accent); stop-opacity:.22"/>
+            <stop offset="100%" style="stop-color:var(--accent); stop-opacity:0"/>
+          </linearGradient>
+        </defs>
+
+        <line class="pf-axis" x1="20" y1="216" x2="980" y2="216"/>
+
+        <path fill="url(#fade)" d="M20,206 L60,196 L120,201 L180,181 L240,187 L300,163 L350,171 L400,145 L455,152 L500,126 L560,133 L615,105 L665,113 L720,84 L775,91 L830,68 L885,74 L940,46 L980,42 L980,216 L20,216 Z"/>
+        <path class="pf-line" d="M20,206 L60,196 L120,201 L180,181 L240,187 L300,163 L350,171 L400,145 L455,152 L500,126 L560,133 L615,105 L665,113 L720,84 L775,91 L830,68 L885,74 L940,46 L980,42"/>
+
+        <g>
+          <line class="pf-stem" x1="60" y1="196" x2="60" y2="216"/>
+          <circle cx="60" cy="196" r="5" style="fill:var(--band-0)"/>
+          <text class="pf-wk" x="60" y="182" text-anchor="middle">S0</text>
+          <text class="pf-label" x="60" y="234" text-anchor="middle">Recortar</text>
+        </g>
+        <g>
+          <line class="pf-stem" x1="300" y1="163" x2="300" y2="216"/>
+          <circle cx="300" cy="163" r="5" style="fill:var(--band-1)"/>
+          <text class="pf-wk" x="300" y="149" text-anchor="middle">S1</text>
+          <text class="pf-label" x="300" y="234" text-anchor="middle">Realidad de campo</text>
+        </g>
+        <g>
+          <line class="pf-stem" x1="560" y1="133" x2="560" y2="216"/>
+          <circle cx="560" cy="133" r="5" style="fill:var(--band-2)"/>
+          <text class="pf-wk" x="560" y="119" text-anchor="middle">S2</text>
+          <text class="pf-label" x="560" y="234" text-anchor="middle">Rebanada delgada</text>
+        </g>
+        <g>
+          <line class="pf-stem" x1="775" y1="91" x2="775" y2="216"/>
+          <circle cx="775" cy="91" r="5" style="fill:var(--band-3)"/>
+          <text class="pf-wk" x="775" y="77" text-anchor="middle">S3</text>
+          <text class="pf-label" x="775" y="234" text-anchor="middle">En manos reales</text>
+        </g>
+        <g>
+          <line class="pf-stem" x1="940" y1="46" x2="940" y2="216"/>
+          <circle cx="940" cy="46" r="6" style="fill:var(--band-4); stroke:var(--ink); stroke-width:1.5"/>
+          <text class="pf-wk" x="940" y="31" text-anchor="middle">S4</text>
+          <text class="pf-label" x="940" y="234" text-anchor="middle">Decidir</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-meta">
+      <span>Panamá</span>
+      <span>Proyecto de comunidad</span>
+      <span>Un builder + Claude Code</span>
+      <span>18 ideas de origen</span>
+    </div>
+  </header>
+
+  <!-- ================= DIAGNÓSTICO ================= -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">01 — Lectura del documento</p>
+      <h2>Tus 18 ideas son ocho productos distintos</h2>
+      <p>El documento no es una lista de features de una app. Es una lista de ocho apps que se te ocurrieron en el mismo rato. Construir las ocho, solo, es lo que hunde el proyecto. El trabajo de las próximas cuatro semanas es elegir una y demostrar que le importa a alguien más que a ti.</p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Grupo</th>
+            <th>Qué es realmente</th>
+            <th>Veredicto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ficha y descubrimiento<span class="ideas">2 · 11 · 14 · 15 · 16 · 18</span></td>
+            <td>La base de datos de senderos panameños que hoy no existe bien en ningún lado. Tu ventaja real.</td>
+            <td><span class="chip chip-now">Ahora</span></td>
+          </tr>
+          <tr>
+            <td>Coordinación de quedadas<span class="ideas">13 · 17</span></td>
+            <td>Lo que hoy pasa mal en un grupo de WhatsApp de 200 personas. El trabajo que la gente ya está haciendo a mano.</td>
+            <td><span class="chip chip-now">Ahora</span></td>
+          </tr>
+          <tr>
+            <td>Preparación y carga<span class="ideas">6</span></td>
+            <td>Calculadora de agua, comida y peso. Útil, pero nadie descarga una app por una calculadora.</td>
+            <td><span class="chip chip-later">Después</span></td>
+          </tr>
+          <tr>
+            <td>Tracking y wearables<span class="ideas">1 · 5 · 8</span></td>
+            <td>Commodity. AllTrails, Strava, Wikiloc y Garmin ya lo hacen mejor de lo que tú vas a hacerlo solo.</td>
+            <td><span class="chip chip-later">Después</span></td>
+          </tr>
+          <tr>
+            <td>Gamificación y mascota<span class="ideas">3 · 4 · 7</span></td>
+            <td>Retención para usuarios que todavía no tienes. Es mucha construcción para resolver un problema que aún no existe.</td>
+            <td><span class="chip chip-later">Después</span></td>
+          </tr>
+          <tr>
+            <td>Directorio de guías<span class="ideas">10</span></td>
+            <td>Listar a alguien es avalarlo. Necesita verificación y moderación antes del primer contacto publicado.</td>
+            <td><span class="chip chip-later">Después</span></td>
+          </tr>
+          <tr>
+            <td>Récords de velocidad<span class="ideas">9</span></td>
+            <td>Un ranking de quién subió más rápido empuja gente a correr terreno técnico. Riesgo real, no teórico.</td>
+            <td><span class="chip chip-no">No</span></td>
+          </tr>
+          <tr>
+            <td>Botón de SOS<span class="ideas">12</span></td>
+            <td>Seguridad crítica sobre una red celular que en la mayoría de senderos panameños no existe.</td>
+            <td><span class="chip chip-no">No así</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec-head" style="margin-top:2.5rem; margin-bottom:0;">
+      <p class="eyebrow">Lo mejor que ya está en el documento</p>
+    </div>
+    <div class="good">
+      <div class="gitem">
+        <span class="src">Idea 11</span>
+        <p>Link a Waze con foto de la entrada real. Es la idea más barata y la más valiosa: encontrar dónde empieza el sendero es el problema que nadie resuelve.</p>
+      </div>
+      <div class="gitem">
+        <span class="src">Idea 16</span>
+        <p>Qué se puede y qué no, más los peligros del área. Esto es lo que hace que una ficha se sienta confiable en vez de genérica.</p>
+      </div>
+      <div class="gitem">
+        <span class="src">Idea 17</span>
+        <p>Invitaciones con recordatorios, confirmaciones y álbum. Aquí está el corazón del producto, aunque no lo escribiste como el número 1.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LA APUESTA ================= -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">02 — La apuesta</p>
+      <h2>Tu competencia no es AllTrails. Es el grupo de WhatsApp.</h2>
+      <p>Si construyes tracking, compites contra empresas con cientos de ingenieros y pierdes. Si construyes coordinación con buena información local, compites contra un hilo de chat donde el punto de reunión se pierde entre 60 mensajes y la mitad de la gente llega tarde a la entrada equivocada. Ese sí lo puedes ganar.</p>
+    </div>
+
+    <div class="bet">
+      <p class="eyebrow">Rebanada v1</p>
+      <p class="bet-claim">Quince senderos panameños con ficha impecable, y la forma más fácil de armar una salida sobre uno de ellos.</p>
+    </div>
+
+    <div class="slice">
+      <div class="slice-row">
+        <span class="slice-n">01</span>
+        <p><strong>Fichas hechas a mano</strong>15 a 20 senderos, cargados por ti, no por usuarios. Cómo llegar, foto de la entrada real, link a Waze, dificultad honesta, tiempo ida y vuelta, qué llevar, si hay agua o cascada, si se puede con niños o perros, permisos, peligros. Quince fichas buenas valen más que quinientas mediocres.</p>
+      </div>
+      <div class="slice-row">
+        <span class="slice-n">02</span>
+        <p><strong>Crear una quedada</strong>Sobre una ficha: fecha, hora, punto de reunión, cupo, quién organiza. Nada más.</p>
+      </div>
+      <div class="slice-row">
+        <span class="slice-n">03</span>
+        <p><strong>Un link que se pega en WhatsApp</strong>Y que abre completo en el navegador, sin instalar nada. Esta es la decisión técnica que define el proyecto.</p>
+      </div>
+      <div class="slice-row">
+        <span class="slice-n">04</span>
+        <p><strong>Confirmar asistencia</strong>Voy / no voy, y la lista visible. Recordatorio la noche anterior.</p>
+      </div>
+      <div class="slice-row">
+        <span class="slice-n">05</span>
+        <p><strong>Álbum después</strong>Las fotos de esa salida quedan pegadas a esa quedada. Es la razón de volver a abrir la app el lunes.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p class="eyebrow">Construye web primero, no app nativa</p>
+      <p>Suena contradictorio porque le dijiste «app», pero: la comunidad senderista panameña vive en WhatsApp, y en WhatsApp lo que se propaga es un link que abre al instante. Una app nativa te obliga a pedir una instalación antes de haber dado valor, y eso mata la difusión. Una web bien hecha se instala igual desde el navegador si alguien la quiere en su pantalla de inicio. Cuando necesites GPS en segundo plano —si es que lo necesitas— la envuelves.</p>
+    </div>
+  </section>
+
+  <!-- ================= PREGUNTAS ================= -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">03 — Riesgo</p>
+      <h2>Las cinco preguntas que este plan tiene que responder</h2>
+      <p>Un plan de exploración no sirve para construir más rápido. Sirve para descubrir barato que estabas equivocado. Estas son las suposiciones que, si son falsas, hunden el proyecto — ordenadas por cuánto daño hacen.</p>
+    </div>
+
+    <ol class="qs">
+      <li>
+        <span class="q-n">01</span>
+        <div class="q-body">
+          <p>¿La gente ya resuelve esto suficientemente bien en WhatsApp?</p>
+          <p class="q-why">Si el dolor no es real, no hay app. Es la única pregunta que puede matar el proyecto entero.</p>
+        </div>
+      </li>
+      <li>
+        <span class="q-n">02</span>
+        <div class="q-body">
+          <p>¿Qué tan malo es de verdad el dato de senderos panameños hoy?</p>
+          <p class="q-why">Si AllTrails y Wikiloc ya lo cubren bien, tu ventaja principal desaparece y hay que replantear.</p>
+        </div>
+      </li>
+      <li>
+        <span class="q-n">03</span>
+        <div class="q-body">
+          <p>¿Alguien que no seas tú va a crear una quedada?</p>
+          <p class="q-why">Si no, no construiste un producto: construiste tu herramienta personal. Cosa válida, pero conviene saberlo.</p>
+        </div>
+      </li>
+      <li>
+        <span class="q-n">04</span>
+        <div class="q-body">
+          <p>¿La ficha se lee antes de salir, o la gente solo aparece en el punto de reunión?</p>
+          <p class="q-why">Define si el contenido vale el trabajo de mantenerlo o si solo importa la logística.</p>
+        </div>
+      </li>
+      <li>
+        <span class="q-n">05</span>
+        <div class="q-body">
+          <p>¿Quién actualiza el dato cuando el mundo cambia?</p>
+          <p class="q-why">Se cae un puente, cierran un acceso, cambia la tarifa. Un catálogo desactualizado es peor que ninguno, porque la gente le cree.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================= FASES ================= -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">04 — El ascenso</p>
+      <h2>Cuatro semanas</h2>
+      <p>Ritmo de proyecto personal: unas 8 a 10 horas por semana. La regla de la semana 1 es la más importante y la más incómoda — no escribas código todavía.</p>
+    </div>
+
+    <div class="phases">
+
+      <article class="phase" style="--band:var(--band-0);">
+        <div class="phase-rail">
+          <span class="wk-num"><b>Semana 0</b>Un fin de semana</span>
+        </div>
+        <div class="phase-body">
+          <h3>Recortar</h3>
+          <p>Antes de investigar nada, comprométete con una rebanada. Sin esto, cada conversación de la semana 1 se convierte en «también podría hacer…».</p>
+          <ul class="tasks">
+            <li>Escribe en <strong>una sola frase</strong> para quién es y qué hace. Si necesitas dos frases, todavía no recortaste.</li>
+            <li>Lista por nombre los <strong>15 a 20 senderos</strong> candidatos. Mezcla accesibles de ciudad con los grandes del interior.</li>
+            <li>Marca explícitamente qué ideas del documento <strong>no</strong> entran a la v1, para no volver a discutirlas contigo mismo en la semana 3.</li>
+          </ul>
+          <p class="out"><b>Sales con:</b> una frase, una lista de senderos y una lista de lo excluido.</p>
+        </div>
+      </article>
+
+      <article class="phase" style="--band:var(--band-1);">
+        <div class="phase-rail">
+          <span class="wk-num"><b>Semana 1</b>Sin código</span>
+        </div>
+        <div class="phase-body">
+          <h3>Realidad de campo</h3>
+          <p>Esta semana existe para que las preguntas 1 y 2 dejen de ser opinión y pasen a ser dato. Es la semana que más gente se salta y la que más proyectos salva.</p>
+          <ul class="tasks">
+            <li><strong>Auditoría de datos.</strong> Busca tus 15 senderos en AllTrails, Wikiloc, OpenStreetMap y Google Maps. Por cada uno anota: ¿existe?, ¿el track está bien?, ¿explica cómo llegar a la entrada?, ¿de cuándo es la última actualización? Sal con un número concreto: «X de 15 tienen información usable».</li>
+            <li><strong>Seis a ocho conversaciones de 20 minutos</strong> con senderistas, más dos con quienes organizan grupos. No preguntes «¿usarías una app?» — nadie sabe responder eso. Pregunta por la última vez que fueron, y pídeles que te muestren el chat de esa quedada.</li>
+            <li><strong>Haz un sendero tú mismo</strong> y anota cada fricción con hora: cuánto tardaste en encontrar la entrada, qué no sabías, qué te faltó llevar.</li>
+            <li><strong>Verifica lo legal y lo operativo.</strong> Qué exige MiAmbiente para entrar a los parques nacionales, en cuáles hace falta guía o registro, qué se cobra. Esto va en la ficha y es exactamente el dato que nadie tiene junto.</li>
+          </ul>
+          <p class="out"><b>Sales con:</b> un número de cobertura de datos, ocho transcripciones y una lista de fricciones ordenada por cuánto molestan.</p>
+        </div>
+      </article>
+
+      <article class="phase" style="--band:var(--band-2);">
+        <div class="phase-rail">
+          <span class="wk-num"><b>Semana 2</b>Construir</span>
+        </div>
+        <div class="phase-body">
+          <h3>La rebanada delgada</h3>
+          <p>Cuatro pantallas: lista de senderos, ficha, crear quedada, ver quedada. Nada de cuentas elaboradas, nada de mapa propio si puedes evitarlo esta semana.</p>
+          <ul class="tasks">
+            <li>Modelo de datos y las cuatro pantallas. Empieza por la vista pública de la quedada, que es la que más va a circular.</li>
+            <li><strong>Carga las 15 fichas a mano.</strong> Sí, es aburrido. Es también tu foso: el contenido curado es lo que no se copia rápido.</li>
+            <li>Link compartible con buena previsualización en WhatsApp — imagen, título y fecha. Media hora de trabajo que decide si se propaga o no.</li>
+            <li>Nada de tracking GPS, nada de mascota, nada de badges. Ya lo decidiste en la semana 0.</li>
+          </ul>
+          <p class="out"><b>Sales con:</b> algo desplegado en una URL real que puedes mandar por chat.</p>
+        </div>
+      </article>
+
+      <article class="phase" style="--band:var(--band-3);">
+        <div class="phase-rail">
+          <span class="wk-num"><b>Semana 3</b>Usar</span>
+        </div>
+        <div class="phase-body">
+          <h3>En manos reales</h3>
+          <p>Tres quedadas de verdad, con gente que va a caminar de verdad. La prueba no es que funcione: es que alguien la prefiera al chat.</p>
+          <ul class="tasks">
+            <li>Organiza la primera tú. <strong>La segunda y la tercera tienen que crearlas otras personas</strong> — esa es la pregunta 3 respondiéndose sola.</li>
+            <li>Siéntate al lado de alguien mientras crea una quedada y <strong>no lo ayudes</strong>. Donde se traba está tu lista de trabajo.</li>
+            <li>Después de cada salida, fíjate si las fotos terminaron en la app o en el grupo de WhatsApp. Si fueron al grupo, todavía no ganaste.</li>
+            <li>Anota, sin arreglar nada todavía, todo lo que se rompe.</li>
+          </ul>
+          <p class="out"><b>Sales con:</b> tres quedadas ejecutadas y la respuesta a si alguien más se anima a organizar.</p>
+        </div>
+      </article>
+
+      <article class="phase" style="--band:var(--band-4);">
+        <div class="phase-rail">
+          <span class="wk-num"><b>Semana 4</b>Cima</span>
+        </div>
+        <div class="phase-body">
+          <h3>Decidir</h3>
+          <p>Contra los criterios de abajo, no contra tus ganas. La respuesta honesta puede ser «esto es una herramienta buenísima para mi grupo y ahí se queda» — y eso es un resultado, no un fracaso.</p>
+          <ul class="tasks">
+            <li>Revisa las cinco preguntas y escribe la respuesta que te dio la evidencia, aunque no te guste.</li>
+            <li>Decide entre las tres salidas: seguir invirtiendo, congelarlo como herramienta del grupo, o parar.</li>
+            <li>Si sigues: la siguiente rebanada sale de las fricciones de la semana 3, no de las 18 ideas originales.</li>
+          </ul>
+          <p class="out"><b>Sales con:</b> una decisión escrita y fechada.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= CRITERIOS ================= -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">05 — Criterios de la semana 4</p>
+      <h2>Cómo saber si funcionó</h2>
+      <p>Definirlos ahora, antes de tener resultados, es lo que evita que después acomodes la vara a lo que te salió.</p>
+    </div>
+
+    <div class="decide">
+      <div class="dcard go">
+        <p class="eyebrow">Sigue si</p>
+        <ul>
+          <li>Alguien que no eres tú creó una quedada sin que se lo pidieras.</li>
+          <li>Al menos 6 de cada 10 invitados abrieron la ficha antes de ir.</li>
+          <li>Alguien te pidió que agregaras un sendero que falta.</li>
+          <li>Alguien te reportó un dato desactualizado — significa que le importa que esté bien.</li>
+          <li>Las fotos de la salida terminaron en la app, no solo en el chat.</li>
+        </ul>
+      </div>
+      <div class="dcard stop">
+        <p class="eyebrow">Párate y repiensa si</p>
+        <ul>
+          <li>Las tres quedadas las creaste tú.</li>
+          <li>La gente confirmó por el link pero siguió coordinando todo por WhatsApp igual.</li>
+          <li>Tuviste que empujar personalmente cada uso.</li>
+          <li>Nadie abrió la ficha; solo querían la hora y el punto de reunión.</li>
+          <li>La auditoría de la semana 1 salió bien: los datos que creías malos ya estaban cubiertos.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STACK ================= -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">06 — Herramientas</p>
+      <h2>Stack para una persona sola</h2>
+      <p>Criterio único: máxima velocidad para un builder con Claude Code, y cero riesgo de factura sorpresa mientras esto sea un proyecto de comunidad.</p>
+    </div>
+
+    <dl class="stack">
+      <div class="srow">
+        <dt>App</dt>
+        <dd><b>Next.js + TypeScript en Vercel</b><span>El link abre sin instalar nada, se ve bien previsualizado en WhatsApp y se puede añadir a la pantalla de inicio como PWA.</span></dd>
+      </div>
+      <div class="srow">
+        <dt>Datos</dt>
+        <dd><b>Supabase</b><span>Postgres con PostGIS para las consultas de «cerca de mí», autenticación por link mágico y almacenamiento de fotos. Un backend menos que escribir.</span></dd>
+      </div>
+      <div class="srow">
+        <dt>Mapas</dt>
+        <dd><b>MapLibre GL</b><span>Con tiles de OpenFreeMap o Protomaps. Gratis y sin medidor corriendo. Considera si de verdad necesitas un mapa en la v1 — una foto de la entrada y un link a Waze puede que resuelvan más.</span></dd>
+      </div>
+      <div class="srow">
+        <dt>Senderos</dt>
+        <dd><b>OpenStreetMap vía Overpass</b><span>Licencia ODbL: úsalo, pero atribuye. Complétalo con tus propias grabaciones GPX de los senderos que camines.</span></dd>
+      </div>
+      <div class="srow">
+        <dt>Después</dt>
+        <dd><b>Expo + React Native</b><span>Solo si el tracking en segundo plano resulta imprescindible, reutilizando la misma API. No en el mes 1.</span></dd>
+      </div>
+    </dl>
+
+    <div class="callout">
+      <p class="eyebrow">Lo que no necesitas todavía</p>
+      <p>Tracking GPS en segundo plano (es un infierno de permisos y batería), mapas offline, login social completo, notificaciones push nativas, panel de administración. Cada una de estas te cuesta una semana y ninguna responde ninguna de las cinco preguntas.</p>
+    </div>
+  </section>
+
+  <!-- ================= NO CONSTRUYAS ================= -->
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow">07 — Advertencias</p>
+      <h2>Lo que no deberías construir</h2>
+      <p>Tres de tus ideas pueden hacerle daño a alguien o meterte en un problema legal. Vale la pena decirlo con nombre y apellido antes de que estén a medio programar.</p>
+    </div>
+
+    <div class="nb">
+      <div class="nbitem">
+        <h3>Botón de SOS <span class="src">Idea 12</span></h3>
+        <p>En la mayoría de senderos panameños no hay señal celular — que es justamente donde la gente se pierde. Un botón de SOS que falla en silencio es peor que no tener botón, porque quien lo lleva camina como si tuviera un seguro que en realidad no tiene. El rescate de verdad pasa por radio satelital o un PLB, no por una app.</p>
+        <p class="instead"><b>En vez de eso:</b> deja el plan en tierra. Antes de salir compartes ruta, hora estimada de retorno y un contacto; si no marcas «volví» a esa hora, se le avisa a esa persona. Funciona sin cobertura, es honesto sobre lo que promete y sí lo puedes construir.</p>
+      </div>
+
+      <div class="nbitem">
+        <h3>Ranking de tiempos más rápidos <span class="src">Idea 9</span></h3>
+        <p>Un tablero de «quién subió más rápido» empuja a la gente a apurar terreno técnico, con mal clima o sin agua suficiente, para bajar un tiempo. En ciclismo, los segmentos cronometrados ya derivaron en muertes y demandas. En cerros panameños, con rescate limitado, el riesgo es mayor.</p>
+        <p class="instead"><b>En vez de eso:</b> celebra constancia, no velocidad. Cuántos cerros distintos, cuántos meses seguidos saliendo, cuántas salidas con gente nueva. Da el mismo tirón de gamificación sin premiar la imprudencia.</p>
+      </div>
+
+      <div class="nbitem">
+        <h3>Directorio de guías <span class="src">Idea 10</span></h3>
+        <p>Publicar el contacto de un guía es avalarlo implícitamente. Si alguien lo contrata por tu app y sale mal, el señalado eres tú. Necesitas verificación, algún respaldo formal y un canal de reportes antes del primer contacto publicado.</p>
+        <p class="instead"><b>En vez de eso:</b> deja que quien organiza la quedada mencione a su guía en el texto de la salida. La recomendación viaja igual, pero de persona a persona, no con tu sello.</p>
+      </div>
+
+      <div class="nbitem">
+        <h3>Tracks públicos con inicio y fin exactos <span class="src">Ideas 1 · 13</span></h3>
+        <p>Un track que arranca en la puerta de tu casa cada sábado a las 5 de la mañana publica dónde vives y a qué hora no estás. Es un problema de seguridad conocido en las apps de deporte.</p>
+        <p class="instead"><b>En vez de eso:</b> recorta por defecto los primeros y últimos cientos de metros de cualquier track publicado, con la opción de desactivarlo.</p>
+      </div>
+
+      <div class="nbitem">
+        <h3>Medallas físicas impresas en 3D <span class="src">Idea 7</span></h3>
+        <p>No es una funcionalidad, es un negocio de manufactura y logística: producir, empacar, cobrar, enviar, reponer. Es una idea encantadora y va a consumir más tiempo que toda la v1 junta.</p>
+        <p class="instead"><b>En vez de eso:</b> guárdala. Si en un año hay una comunidad activa, es una idea espectacular para entonces — y para ese momento vas a saber qué logro merece medalla.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NEXT ================= -->
+  <div class="next">
+    <p class="eyebrow">Empieza aquí</p>
+    <h2>Este fin de semana</h2>
+    <ol>
+      <li>Escribe la <strong>frase única</strong>: para quién es y qué hace.</li>
+      <li>Lista los <strong>15 senderos</strong> por nombre. De ciudad y de interior, mezclados.</li>
+      <li>Abre AllTrails y Wikiloc y busca <strong>los primeros cinco</strong>. Vas a saber en veinte minutos si la pregunta 2 se responde a tu favor.</li>
+      <li>Agenda <strong>tres conversaciones</strong> para la próxima semana. Empieza por quien organiza salidas, no por quien solo va.</li>
+    </ol>
+  </div>
+
+  <footer>
+    Origen: «Ideas app» · Google Drive · 18 ideas<br>
+    Plan de exploración · 4 semanas · Panamá
+  </footer>
+
+</div>
